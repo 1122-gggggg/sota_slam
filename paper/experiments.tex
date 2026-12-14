@@ -1,0 +1,139 @@
+\section{Stereo experiments}
+\label{sec:results}
+\paragraph{Queries.}
+We use the public training pairs of Middlebury v3 at quarter resolution~\cite{mid} and ETH3D low-resolution two-view stereo~\cite{eth}. A six-pixel grid samples left-image queries. We compute grayscale $9\times9$ zero-mean NCC at integer disparities, select three successive maxima with a separation of at least four pixels, and sort by disparity. We use the supplied disparity count on Middlebury and a fixed range of 96 disparities on ETH3D. Candidate construction precedes label filtering.
+
+We restrict evaluation to finite ground truth with non-occlusion mask value 255. A proposal is correct within one pixel. Separation makes this assignment unique. Other eligible queries are misses, including failures of the search range or proposal mechanism. Table~\ref{tab:pool} shows the resulting imbalance. The use of a reference validity mask defines a conditional benchmark. A deployment would need an independently defined eligible population. We use neither hidden test sets nor official leaderboard metrics.
+
+\begin{table}[t]
+\centering
+\caption{Fixed pools. Columns 1--3 count the true slot in order of increasing disparity. A miss has no correct proposal.}
+\label{tab:pool}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Pool & Pairs & 1 & 2 & 3 & Miss\\
+\midrule
+Middlebury & 15 & 23,266 & 35,856 & 18,984 & 26,572\\
+ETH3D & 27 & 67,370 & 30,737 & 5,485 & 46,289\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scorers.}
+Our primary scorer (SG) augments NCC features with left and right OpenCV semi-global block matching estimates~\cite{sgm}. A four-class gradient-boosted tree model~\cite{sklearn} is trained on the entire other dataset and frozen. It proposes the most probable in-list class and uses its probability without renormalizing away the miss class. We compare NCC alone (peak and winner margin), learned NCC features (Base), and Base augmented by a frozen Scene Flow HITNet~\cite{hit} at $320\times240$ (HIT). We also select the nearest proposal to this network's disparity, scored by inverse one plus distance. All policies return one of the same three NCC proposals or defer. This tests evidence for selection, with resolution and proposal constraints that preclude a comparison of native dense stereo systems.
+
+\paragraph{Protocol.}
+We use $p=0.5$, $\alpha=\beta=0.1$ unless varied. The grid is $\{0,0.005,\ldots,1,+\infty\}$ and slopes are $\{\pm2^h:h=-5,\ldots,3\}$. We allocate $\delta=0.05/(2\cdot6\cdot4)$ per pool, scorer and audit fraction for joint 95\% confidence within a repetition. The same coins pair methods across 20 repetitions. Bounds are computed separately for each repetition. There is no joint 95\% statement across all repetitions. We solve with HiGHS~\cite{huangfu} and evaluate exact expected counts on the remainder once the policy is fixed.
+
+\begin{table*}[t]
+\centering
+\caption{Coverage and errors on the unaudited remainder in percent. All rows use identical SG scores and risk budgets. $v^-$ is the certified minimum, $C$ the measured minimum (mean $\pm$ split standard deviation), $\bar C$ the query-weighted in-list mean, $E$ the largest in-list selective error and $F$ the miss acceptance rate. Each metric is computed per split before averaging. Matched preserves the shared lower bound on average coverage. Bold marks the largest measured minimum per pool.}
+\label{tab:primary}
+\small
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{lrrrrr@{\hspace{15pt}}rrrrr}
+\toprule
+&\multicolumn{5}{c}{Middlebury}&\multicolumn{5}{c}{ETH3D}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Policy & $v^-$& $C$ & $\bar C$ & $E$ & $F$ & $v^-$ & $C$ & $\bar C$ & $E$ & $F$\\
+\midrule
+Single cut &16.83& $21.73\pm0.48$ &41.79&0.76&6.21&44.76& $49.25\pm0.35$ &60.43&0.32&7.25\\
+Shared &17.16& $22.01\pm0.42$ &42.38&0.80&6.43&44.89& $49.35\pm0.32$ &60.54&0.32&7.33\\
+Matched &23.59& $29.32\pm1.07$ &42.36&0.50&6.46&50.53& $55.33\pm0.34$ &60.44&0.14&7.44\\
+Slot-wise &29.23& $\mathbf{34.00}\pm0.46$ &34.82&0.95&6.50&52.11& $\mathbf{57.01}\pm0.32$ &58.46&0.18&7.46\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\linewidth]{fig/slots.pdf}
+\caption{Mean coverage broken down by the \emph{true} slot, with SG scores. On Middlebury the shared policy favors slot 1. On ETH3D the same slot has the lowest coverage. Matched preserves much of the average while improving the least covered slot in both pools. The minimum of mean bars can differ from the mean of split minima in Table~\ref{tab:primary}.}
+\label{fig:slots}
+\end{figure*}
+
+\subsection{What changes when thresholds depend on the prediction?}
+Table~\ref{tab:primary} compares a single deterministic threshold selected by maximizing the certified minimum over feasible grid points, its randomized shared extension, and our two slot-dependent policies. The shared mixture improves on the single cut by less than 0.3 percentage points in both pools. Allowing the mixture to depend on the predicted slot improves measured minimum coverage over shared by 11.99 points on Middlebury and 7.65 points on ETH3D, using unrounded paired differences. Each of the 20 differences is positive on each pool.
+
+The cost is visible in Fig.~\ref{fig:slots}. On Middlebury, the slot-wise policy cuts slot 1 coverage from 61.8\% to 35.3\%, while increasing slot 3 from 22.0\% to 35.7\%. The in-list mean drops by 7.56 points. On ETH3D, the least covered state under shared selection is the \emph{most} frequent one. Its gain costs 2.08 points of average coverage. Thus frequency alone does not predict which state a shared threshold neglects.
+
+The matched variant in Eq.~\eqref{eq:matched} recovers much of this loss. Relative to shared, its paired minimum gains range from 4.46 to 8.82 points on Middlebury and 5.27 to 6.59 on ETH3D. Its average coverage changes by $-0.014$ and $-0.103$ points, respectively. The matched policy was examined after observing the average-coverage trade-off. This is a within-pool diagnostic and merits independent replication.
+
+\begin{table}[t]
+\centering
+\caption{Scorer comparisons with the same slot-wise audit. Each entry gives mean certified minimum / measured minimum / oracle minimum in percent. A zero measured minimum here means complete deferral. The oracle uses remainder labels.}
+\label{tab:score}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lcc}
+\toprule
+Score & Middlebury & ETH3D\\
+\midrule
+NCC peak &11.29 / 12.84 / 16.95 &0 / 0 / 26.04\\
+NCC margin &22.07 / 26.03 / 37.11 &30.84 / 34.54 / 44.67\\
+HIT distance &0 / 0 / 21.27 &0 / 0 / 4.59\\
+Base &24.68 / 28.98 / 34.88 &40.14 / 44.42 / 50.26\\
+HIT &25.33 / 29.65 / 35.23 &39.73 / 43.93 / 49.18\\
+SG &29.23 / 34.00 / 40.08 &52.11 / 57.01 / 63.93\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How much is lost to certification?}
+For each split we also solve the exact LP after revealing all remainder labels. This oracle uses the same policy class. For SG the mean oracle minimum is 40.08\% on Middlebury and 63.93\% on ETH3D (Table~\ref{tab:score}). The corresponding mean outer bounds are 54.05\% and 77.47\%. Thus the statistical intervals leave substantial room for improvement. The bounds treat uncertain counts separately even when they must sum to a known total. For weaker scores the inner LP sometimes certifies no positive minimum despite a positive oracle, particularly for raw peak confidence on ETH3D.
+
+Two controls isolate the cost of robustness. Substituting audit counts directly for unknown counts gives 39.49\% and 63.02\% minimum coverage for SG, but violates at least one budget on 12/20 and 9/20 splits. Conversely, charging the same exponential bound separately at each of the 202 grid thresholds reduces measured coverage to 32.67\% and 55.76\%. The prefix event avoids this extra penalty. The primary slot-wise policies violate neither constraint on the evaluated splits. These repetitions provide little resolution for estimating a rare failure probability.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\linewidth]{fig/audit.pdf}
+\caption{Audit probability sweep for SG across $\{10,15,20,35,50\}\%$. Shading spans the inner and outer LP optima per split before averaging; error bars show one split standard deviation. Dotted and dash-dotted curves overlay the certified lower bounds $v^-$ of CP-Holm-3D ($201^3$) and WSR-PPR.}
+\label{fig:audit}
+\end{figure*}
+
+\paragraph{Label cost.}
+Figure~\ref{fig:audit} shows that at $p=0.1$ the measured minima are still 29.85\% and 52.56\%. At this fraction, about 10,468 and 14,988 labels are needed in expectation. Auditing half the pool serves fewer total queries even when it improves coverage among those remaining. Label acquisition and the cost of deferral must therefore enter any application-specific choice of $p$.
+
+\paragraph{Missing proposals.}
+The largest selective error for SG is well below 10\% on both pools. This slack does not mean that the matcher can freely decide more often. Setting $\beta=1$ while retaining $\alpha=0.1$ raises the measured minimum to 42.22\% and 95.79\%, but acceptance on misses rises to 15.91\% and 77.91\%. On ETH3D the aggregate fraction wrong among all commitments consequently reaches 30.77\%. A miss constraint and a conditional error constraint serve different purposes.
+
+\begin{table*}[t]
+\centering
+\caption{External baselines on SG ($\alpha=\beta=0.10$, 20 splits; percent, except $L_{\mathrm{req}}$ in thousands). $v^-_{0.1}$ is at $p=0.10$; $v^-$, $C$, $\bar C$ and $\Delta C=\max_i c_i-\min_i c_i$ are at $p=0.50$. $L_{\mathrm{req}}$ is the smallest $pN_{\mathrm{pool}}$ on $p\in\{0.10,0.15,0.20,0.35,0.50\}$ certifying $v^-\ge25\%$ (M) and $49.5\%$ (E) with $0/20$ violations. $^*$Kalan-CC violates selective risk on $17/20$ splits at $p=0.10$ ($E=82.10\%$, $\Delta E=81.98\%$).}
+\label{tab:external}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrrr@{\hspace{12pt}}rrrrrr}
+\toprule
+&\multicolumn{6}{c}{Middlebury}&\multicolumn{6}{c}{ETH3D}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Method & $v^-_{0.1}$ & $v^-$ & $C$ & $\bar C$ & $\Delta C$ & $L_{\mathrm{req}}$ & $v^-_{0.1}$ & $v^-$ & $C$ & $\bar C$ & $\Delta C$ & $L_{\mathrm{req}}$\\
+\midrule
+LTT-FST~\cite{learn}                  & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & -- & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & --\\
+LTT-Holm~\cite{learn,clopper,holm}    & 14.81 & 19.54 & 24.18 & 45.89 & 42.75 & -- & 42.67 & 46.89 & 50.91 & 62.36 & 33.51 & --\\
+CP-Holm-3D ($21^3$)~\cite{clopper,holm} & 0.00 & 23.72 & 28.91 & 41.50 & 28.57 & -- & 34.87 & 51.01 & 55.27 & 57.57 & 16.99 & 52.5k\\
+CP-Holm-3D ($201^3$)~\cite{clopper,holm}& 0.00 & 28.04 & 32.60 & 34.92 & 6.27 & 36.6k & 0.00 & 50.57 & 55.00 & 56.67 & 13.20 & 52.5k\\
+WSR-PPR~\cite{waudby}                 & 19.25 & 27.12 & 32.25 & 33.32 & 2.54 & 36.6k & 35.07 & 50.26 & 55.14 & 57.17 & 18.35 & 52.5k\\
+Kalan-CC~\cite{kalan}                 & $1.35^*$ & 17.22 & 22.12 & 42.80 & 44.12 & -- & 30.26 & 46.88 & 52.05 & 61.24 & 27.86 & --\\
+Matched (ours)                        & 19.97 & 23.59 & 29.32 & 42.36 & 32.74 & -- & 43.94 & 50.53 & 55.33 & 60.44 & 15.01 & 52.5k\\
+Slot-wise (ours)                      & \textbf{22.81} & \textbf{29.23} & \textbf{34.00} & 34.82 & 1.85 & \textbf{15.7k} & \textbf{45.07} & \textbf{52.11} & \textbf{57.01} & 58.46 & 13.60 & \textbf{30.0k}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Comparison with external calibration baselines}
+Table~\ref{tab:external} benchmarks our prefix-martingale LP against four external methods on the identical 20 splits and budget $\delta$. All certified selective-risk methods attain $0/20$ violations everywhere. LTT-FST~\cite{learn} halts at $t=1$ and defers everywhere because empty extreme-tail cells make selective risk uncertifiable and non-monotone. Shared exact Clopper--Pearson + Holm step-down (LTT-Holm~\cite{learn,clopper,holm}) avoids this failure, yet sharing one threshold leaves slot disparities $\Delta C$ of 42.75\% and 33.51\% and misses both $v^-$ targets.
+
+Extending CP-Holm to 3D slot-wise triples exposes a resolution--multiplicity trade-off: a $21^3$ grid misses narrow high-confidence tails on Middlebury ($0\%$ at $p\le0.15$), whereas $201^3$ tests $8.12\times10^6$ triples and collapses to $0\%$ at $p=0.10$ on both pools (Fig.~\ref{fig:audit}). Conditioning on the audit count gives simple random sampling without replacement, allowing Waudby-Smith and Ramdas's Beta-Binomial PPR confidence sequence (WSR-PPR~\cite{waudby}) inside our LP; indexing by audit draws rather than score-sorted prefixes still loses 3.56 and 10.00 certified points at $p=0.10$ and requires $2.33\times$ ($36.6$k vs.\ $15.7$k) and $1.75\times$ ($52.5$k vs.\ $30.0$k) as many labels. Optimizing aggregate coverage under unconditional class-conditional error (Kalan-CC~\cite{kalan}) on our identical prefix box still neglects hard states: at $p=0.10$ on Middlebury it meets the unconditional bound on 20/20 splits while dropping $C$ to 2.16\% ($\Delta C=59.22\%$) and incurring $82.10\%$ selective error ($\Delta E=81.98\%$, failing Eq.~\eqref{eq:goal} on 17/20 splits). Across all other splits, Slot-wise keeps $E\le0.95\%$ and inter-class risk gap $\Delta E\le0.72\%$.
+
+\subsection{Limits of transfer}
+Pool guarantees can hide local failures. Averaging the primary policy's miss acceptance by image pair, 2 of 15 Middlebury pairs and 9 of 27 ETH3D pairs exceed 10\%. The largest ETH3D value is 40.25\% on \textit{forest\_2s}, which contains only 99 eligible misses before auditing. The unit of certification matters even within the observed images.
+
+We also test a distinct deployment scenario. We partition related scenes together into four folds, train Base on two folds across both datasets, calibrate empirically on one fold of the target dataset, and test on its remaining fold. Rotating folds and pooling the held-out decisions, the slot-wise rule achieves minima of 54.57\% and 55.90\% with miss acceptance of 11.09\% and 8.52\%. Middlebury exceeds the nominal budget. This exercise changes both training and calibration. It illustrates the danger of transporting a threshold to new scenes without a new audit.
+
+\section{Discussion and conclusion}
+A finite set of possible correspondences can support decisions at a stringent error budget even when the allowed coverage vanishes rapidly with range. For real image scores, the achieved coverage depends on which states a policy favors and how many proposals miss the truth. On the two measured pools, preserving an explicit lower bound on average coverage gives a useful compromise between mean and minimum retention.
+
+There are several limits to this interpretation. A slot is a relative disparity position, so balanced coverage across slots need not balance absolute depth, scene type or object boundaries. The Gaussian analysis models offset evidence and does not predict the empirical behavior of NCC or of the learned scorers. Our audit assumes reliable labels and independent audit draws. Region-based annotation, label noise, a change of scorer after auditing or a requirement on each realized reconstruction would require further analysis. Finally, the experiments concern correspondence decisions. They leave open how the change in retained matches affects downstream geometry.

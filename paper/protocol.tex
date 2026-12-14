@@ -1,0 +1,240 @@
+\section{Dataset construction and scorer features}
+\paragraph{Pools and scene grouping.}
+We construct two fixed query pools from public training pairs. For Middlebury v3~\text{(quarter resolution)}, we use all 15 training pairs and merge exposure or lighting variants of the same scene (\textit{MotorcycleE}$\to$\textit{Motorcycle}, \textit{PianoL}$\to$\textit{Piano}, \textit{PlaytableP}$\to$\textit{Playtable}), yielding 12 scene groups. Each pair uses its supplied disparity bound $D$ (\emph{ndisp} in \emph{calib.txt}). For ETH3D low-resolution two-view stereo, we use all 27 training pairs with ground truth, grouped by scene prefix into seven scene groups (\textit{delivery\_area}, \textit{electro}, \textit{facade}, \textit{forest}, \textit{playground}, \textit{terrace}, \textit{terrains}) with fixed search range $D=96$.
+
+\paragraph{Proposals and eligibility.}
+On each grayscale left image of height $h$ and width $w$, we sample queries on the six-pixel grid
+\begin{align}
+ y&\in\{9,15,\ldots,h-10\},\\
+ x&\in\{\max(28,\lfloor D/2\rfloor),\ldots,w-10\}.\nonumber
+\end{align}
+For $d\in\{0,\ldots,D-1\}$ with $x\ge d+8$, we compute $9\times9$ zero-mean normalized cross-correlation (NCC) between left and right windows, clamping the standard-deviation product from below at $1.0$ and clipping values to $[-1,1]$. We greedily pick three peak disparities, suppressing $|d-d^*|<4$ pixels after each selection, and sort the three proposals in increasing disparity order ($d_1<d_2<d_3$). After extracting all image features, we filter to queries with finite raw floating-point ground truth (\emph{disp0GT.pfm}) and non-occlusion mask value $255$ (\emph{mask0nocc.png}). A proposal is marked correct when $|d_j-d_{\mathrm{gt}}|\le1$ pixel; the 4-pixel separation guarantees at most one correct slot. Remaining eligible queries receive state $\varnothing$ (miss). This yields 104,678 queries on Middlebury and 149,881 on ETH3D (254,559 total).
+
+\paragraph{Feature definitions and training.}
+All policies compare scores across the same three proposals per query:
+\begin{itemize}
+ \item \emph{Base} (28 features): four query-level summaries (left $9\times9$ intensity standard deviation, global NCC peak, fourth-peak NCC after suppressing the three proposals, and count of disparities within $0.05$ of the global peak) plus eight per-slot features for $j\in\{1,2,3\}$: slot NCC $s_j$, normalized disparity $d_j/D$, local prominence $s_j-\max(\mathrm{NCC}(d_j-1),\mathrm{NCC}(d_j+1))$, left--right winner discrepancy $|d_j-d_R(y,x-d_j)|$, right-winner score gap $\max_d\mathrm{NCC}_R(y,x-d_j,d)-s_j$, deviation from a $3\times3$ median filter over raw left winners on the query grid, right $9\times9$ intensity standard deviation, and center-pixel absolute intensity difference.
+ \item \emph{SG} (39 features): Base augmented with 11 features from left-to-right ($q_{\mathrm{SG}}$) and horizontally flipped right-to-left ($b_{\mathrm{SG}}$) OpenCV \emph{StereoSGBM} (\emph{minDisparity}=0, \emph{numDisparities} rounded up to a multiple of 16, \emph{blockSize}=5, $P_1=200$, $P_2=800$, \emph{disp12MaxDiff}=1, \emph{preFilterCap}=31, \emph{uniquenessRatio}=5, \emph{speckleWindowSize}=0): $q_{\mathrm{SG}}$, $\mathbb{I}[q_{\mathrm{SG}}<0]$, and for each $j\in\{1,2,3\}$, $|d_j-q_{\mathrm{SG}}|$, $|d_j-b_{\mathrm{SG}}(y,x-d_j)|$, and $\mathbb{I}[b_{\mathrm{SG}}(y,x-d_j)<0]$.
+ \item \emph{HIT} (35 features): Base augmented with 7 features from frozen Scene Flow HITNet (\emph{hitnet\_small.onnx}, SHA-256 prefix \emph{67df2f91798a169a}) run on RGB pairs resized to $320\times240$ and scaled by $w/320$: $q_{\mathrm{HIT}}$, $|q_{\mathrm{HIT}}-d_j|$, and $|b_{\mathrm{HIT}}(y,x-d_j)-d_j|$ for $j\in\{1,2,3\}$.
+ \item \emph{Unlearned scorers}: NCC peak selects the highest-NCC slot with confidence $(s_{(3)}+1)/2$; NCC margin uses $(s_{(3)}-s_{(2)})/2$; HIT distance selects $\arg\min_j|q_{\mathrm{HIT}}-d_j|$ with confidence $(1+\min_j|q_{\mathrm{HIT}}-d_j|)^{-1}$.
+\end{itemize}
+Each learned scorer fits a four-class \emph{HistGradientBoostingClassifier} (\emph{max\_iter}=80, \emph{max\_leaf\_nodes}=15, \emph{early\_stopping}=False, \emph{learning\_rate}=0.1, \emph{l2\_regularization}=1.0, \emph{random\_state}=77) on all queries of the opposite dataset and freezes it before auditing.
+
+\section{Additional experimental diagnostics and external baselines}
+\begin{table*}[t]
+\centering
+\caption{Budget sweep for the slot-wise SG policy at $p=0.5$ over 20 splits (percent, except mean LP support count). $E$ is the largest in-list selective error, $F$ the miss acceptance rate, and Total err the overall error fraction among all committed queries. On ETH3D, $E=0.42\%\ll5\%$, so only $\beta=0.20$ binds at $(\alpha,\beta)=(0.05,0.20)$ and $(0.20,0.20)$.}
+\label{tab:supp_budgets}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{ccrrrrrrrr@{\hspace{9pt}}rrrrrrrr}
+\toprule
+&&\multicolumn{8}{c}{Middlebury}&\multicolumn{8}{c}{ETH3D}\\
+\cmidrule(lr){3-10}\cmidrule(lr){11-18}
+$\alpha$ & $\beta$ & $v^-$ & $C$ & $V_{\mathcal T}$ & $v^+$ & $E$ & $F$ & Total & Supp & $v^-$ & $C$ & $V_{\mathcal T}$ & $v^+$ & $E$ & $F$ & Total & Supp\\
+\midrule
+0.05 & 0.05 & 20.10 & 23.67 & 33.15 & 45.41 & 0.47 & 2.82 & 4.09 & 6.00 & 40.85 & 44.96 & 52.53 & 62.97 & 0.07 & 3.27 & 3.12 & 6.00\\
+0.10 & 0.10 & 29.23 & 34.00 & 40.08 & 54.05 & 0.95 & 6.50 & 6.61 & 6.00 & 52.11 & 57.01 & 63.93 & 77.47 & 0.18 & 7.46 & 5.50 & 6.00\\
+0.15 & 0.15 & 33.71 & 39.08 & 45.86 & 61.69 & 4.25 & 10.61 & 10.09 & 6.00 & 60.15 & 65.69 & 74.33 & 88.41 & 0.28 & 11.72 & 7.41 & 6.00\\
+0.20 & 0.20 & 37.79 & 43.63 & 51.17 & 68.15 & 14.52 & 14.89 & 14.59 & 6.25 & 66.65 & 72.78 & 81.39 & 93.01 & 0.42 & 15.98 & 9.08 & 6.00\\
+0.05 & 0.20 & 35.01 & 40.45 & 43.37 & 56.63 & 3.11 & 13.38 & 11.48 & 6.00 & 66.65 & 72.78 & 81.39 & 93.01 & 0.42 & 15.98 & 9.08 & 6.00\\
+0.10 & 1.00 & 36.60 & 42.22 & 45.78 & 61.42 & 7.30 & 15.91 & 13.77 & 6.00 & 74.65 & 95.79 & 98.32 & 100.00 & 8.17 & 77.91 & 30.77 & 4.05\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Budget sweep and LP sparsity.}
+Table~\ref{tab:supp_budgets} reports the full sweep across error and miss budgets for the slot-wise SG policy at $p=0.5$. Across all budget pairs and both datasets, the mean number of positive mixture weights in the HiGHS solution stays between $4.05$ and $6.25$, confirming the LP extreme-point sparsity bound ($\le 9$ positive weights) from Sec.~4.3 of the main paper. Tightening $\alpha$ while relaxing $\beta$ to $0.20$ demonstrates that the miss constraint drives retention on both pools when scores already separate in-list slots well.
+
+\begin{table*}[t]
+\centering
+\caption{Audit probability $p$ and statistical bound comparison for slot-wise SG at $\alpha=\beta=0.10$ (percent, 20 splits). Prefix uses the simultaneous martingale envelope; Union adds a $\log|\mathcal T|$ correction across the 202 grid thresholds; Raw substitutes observed audit counts without concentration bounds and reports the number of violating splits.}
+\label{tab:supp_guard}
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{rlrrrrr@{\hspace{14pt}}rrrrr}
+\toprule
+&&\multicolumn{5}{c}{Middlebury}&\multicolumn{5}{c}{ETH3D}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+$p$ & Bound & $v^-$ & $C$ & $E$ & $F$ & Fail & $v^-$ & $C$ & $E$ & $F$ & Fail\\
+\midrule
+0.10 & Prefix & 22.81 & 29.85 & 0.69 & 4.69 & 0/20 & 45.07 & 52.56 & 0.14 & 5.78 & 0/20\\
+0.10 & Union  & 19.63 & 26.95 & 0.62 & 3.97 & 0/20 & 40.48 & 48.79 & 0.14 & 5.06 & 0/20\\
+0.10 & Raw    & --    & 39.43 & 4.32 & 10.35 & 16/20 & --   & 62.98 & 0.27 & 10.31 & 16/20\\
+\midrule
+0.20 & Prefix & 26.72 & 32.44 & 0.90 & 5.85 & 0/20 & 49.50 & 55.47 & 0.17 & 6.90 & 0/20\\
+0.20 & Union  & 24.48 & 30.94 & 0.80 & 5.16 & 0/20 & 46.85 & 53.77 & 0.15 & 6.22 & 0/20\\
+0.20 & Raw    & --    & 39.51 & 2.91 & 10.19 & 15/20 & --   & 63.19 & 0.26 & 10.13 & 15/20\\
+\midrule
+0.35 & Prefix & 28.73 & 33.69 & 0.94 & 6.33 & 0/20 & 51.64 & 56.78 & 0.18 & 7.38 & 0/20\\
+0.35 & Union  & 26.69 & 32.29 & 0.89 & 5.73 & 0/20 & 49.46 & 55.43 & 0.17 & 6.86 & 0/20\\
+0.35 & Raw    & --    & 39.49 & 2.35 & 10.09 & 13/20 & --   & 62.91 & 0.27 & 10.07 & 14/20\\
+\midrule
+0.50 & Prefix & 29.23 & 34.00 & 0.95 & 6.50 & 0/20 & 52.11 & 57.01 & 0.18 & 7.46 & 0/20\\
+0.50 & Union  & 27.31 & 32.67 & 0.91 & 5.89 & 0/20 & 50.03 & 55.76 & 0.17 & 6.99 & 0/20\\
+0.50 & Raw    & --    & 39.49 & 2.44 & 10.05 & 12/20 & --   & 63.02 & 0.26 & 10.01 & 9/20\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Audit fractions and statistical guards.}
+Table~\ref{tab:supp_guard} expands Sec.~5.2 and Fig.~4 of the main paper. Without concentration bounds (Raw), plug-in calibration violates at least one budget on 9 to 16 out of 20 splits across all audit fractions. Both Prefix and Union enforce zero violations in every split, while the simultaneous prefix bound avoids the $\log|\mathcal T|$ union penalty and recovers 1.25 to 3.77 percentage points of measured minimum coverage over Union.
+
+\begin{table}[t]
+\centering
+\caption{All image pairs whose mean miss acceptance exceeds 10\% under the primary SG slot-wise policy ($p=0.5$, $\alpha=\beta=0.10$, 20 splits). $n$ and Misses are pool counts prior to auditing.}
+\label{tab:supp_pairs}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrr}
+\toprule
+Pool & Pair & $n$ & Misses & $F$ (\%)\\
+\midrule
+Middlebury & \textit{Recycle} & 8,283 & 1,577 & 12.05\\
+Middlebury & \textit{Piano}   & 7,810 & 1,717 & 12.02\\
+\midrule
+ETH3D & \textit{forest\_2s}     & 2,965 & 99    & 40.25\\
+ETH3D & \textit{forest\_1s}     & 3,064 & 182   & 28.20\\
+ETH3D & \textit{playground\_1l} & 5,347 & 382   & 20.33\\
+ETH3D & \textit{playground\_1s} & 2,475 & 81    & 20.22\\
+ETH3D & \textit{terrace\_2s}    & 3,967 & 486   & 15.23\\
+ETH3D & \textit{terrains\_1l}   & 10,275 & 4,412 & 11.45\\
+ETH3D & \textit{playground\_2s} & 3,244 & 503   & 11.16\\
+ETH3D & \textit{terrains\_2l}   & 7,046 & 4,151 & 10.43\\
+ETH3D & \textit{playground\_3l} & 4,470 & 622   & 10.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Per-pair heterogeneity.}
+Table~\ref{tab:supp_pairs} lists every image pair in Table~3 of the main paper whose 20-split mean miss acceptance $F$ under the primary SG slot-wise rule exceeds the pool-wide 10\% target (2 of 15 pairs on Middlebury; 9 of 27 pairs on ETH3D). Because Lemma~1 certifies the pooled remainder, an individual pair with few misses or an atypical appearance distribution—such as \textit{forest\_2s} with only 99 misses—can substantially exceed the pool-level bound.
+
+\begin{table*}[t]
+\centering
+\caption{Grouped four-fold cross-validation at $\alpha=\beta=0.10$ without concentration guards (percent, pooled over four held-out folds). \emph{Transfer} calibrates on an unseen scene fold; \emph{Blocks} calibrates on alternating $60\times60$-pixel checkerboard tiles within the held-out scenes. \emph{Learned} trains Base features on the remaining two folds across both datasets.}
+\label{tab:supp_transfer}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llrrrr@{\hspace{14pt}}rrrr}
+\toprule
+&&\multicolumn{4}{c}{Middlebury}&\multicolumn{4}{c}{ETH3D}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Protocol & Policy & $C$ & $\bar C$ & $E$ & $F$ & $C$ & $\bar C$ & $E$ & $F$\\
+\midrule
+Blocks   & NCC peak (shared)   & 16.48 & 17.53 & 7.51 & 11.02 & 13.40 & 25.99 & 3.61 & 4.91\\
+Blocks   & NCC gap (shared)    & 35.76 & 36.32 & 1.66 & 10.00 & 35.17 & 49.36 & 2.00 & 10.12\\
+Blocks   & Learned (pooled)    & 45.17 & 52.77 & 0.65 & 10.03 & 64.90 & 75.86 & 4.89 & 9.61\\
+Blocks   & Learned (shared)    & 45.17 & 52.77 & 0.65 & 10.03 & 64.25 & 75.48 & 4.71 & 9.31\\
+Blocks   & Learned (slot-wise) & 52.27 & 54.37 & 0.68 & 10.16 & 73.02 & 73.21 & 4.02 & 9.84\\
+\midrule
+Transfer & NCC peak (shared)   & 15.66 & 16.66 & 6.50 & 10.31 & 12.23 & 15.45 & 20.17 & 3.37\\
+Transfer & NCC gap (shared)    & 37.54 & 38.14 & 1.96 & 10.75 & 25.66 & 49.63 & 1.98 & 11.21\\
+Transfer & Learned (pooled)    & 49.05 & 56.85 & 0.65 & 10.98 & 40.50 & 72.08 & 6.46 & 11.14\\
+Transfer & Learned (shared)    & 49.05 & 56.85 & 0.65 & 10.98 & 40.50 & 72.08 & 6.46 & 11.14\\
+Transfer & Learned (slot-wise) & 54.57 & 57.22 & 0.78 & 11.09 & 55.90 & 66.58 & 3.96 & 8.52\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Grouped four-fold transfer and spatial blocks.}
+Table~\ref{tab:supp_transfer} details the cross-scene transfer diagnostic summarized in Sec.~5.3 of the main paper. The 12 Middlebury groups and 7 ETH3D groups are each split into four scene-disjoint folds. For each held-out fold $i$, the Base classifier trains on folds $(i+2)\bmod 4$ and $(i+3)\bmod 4$ across both datasets. Empirical LP calibration (without martingale guards) runs either on the unseen scene fold $(i+1)\bmod 4$ (\emph{Transfer}) or on alternating $60\times60$-pixel checkerboard tiles inside fold $i$ (\emph{Blocks}). Under transfer, miss acceptance reaches $11.09\%$ on Middlebury for the slot-wise rule (and $20.17\%$ in-list selective error for NCC peak on ETH3D), whereas within-scene block calibration keeps $E\le7.51\%$ and $F\approx10\%$.
+
+\paragraph{External calibration and abstention baselines.}
+We implement four published external baselines on the identical 20 audit splits and family error budget $\delta=0.05/48$ (with $\alpha=\beta=0.10$). First, for any audited cell count $a$ drawn with probability $p$ from an unknown remainder $r=M-a$, exact Clopper--Pearson inversion returns the largest integer $L_{\mathrm{CP}}\ge0$ with $\prob(\mathrm{Bin}(a+L_{\mathrm{CP}}-1,p)\ge a)\le\eta$ and the smallest integer $U_{\mathrm{CP}}\ge0$ with $\prob(\mathrm{Bin}(a+U_{\mathrm{CP}}+1,p)\le a)\le\eta$, yielding $1-\eta$ one-sided remainder intervals via exact regularized incomplete Beta tails. \emph{LTT-FST} tests shared thresholds sequentially from $t=1.0$ downward at single-threshold budget $\delta/22$ and stops at the first failure. \emph{LTT-Holm} allocates $0.20\delta$ to the four state totals, $0.15\delta$ to the $3\times201$ shared acceptance lower bounds, and $0.65\delta$ to Holm step-down across the 201 shared hypotheses. \emph{CP-Holm-3D} tests all $M_H=m^3$ deterministic slot-wise triples $(t_1,t_2,t_3)$ ($m\in\{21,201\}$) using exact Holm fixed-point iteration $k\leftarrow G(0.70\delta/(M_H-k))$, where $G(\eta)$ counts triples satisfying all three selective-risk and one miss constraints at $\eta/12$, alongside $0.16\delta$ for state totals and $0.14\delta$ for $9m$ in-list coverage lower bounds. Second, conditioning on the observed audit total $t_{\mathrm{aud}}$ turns the audit subset into a simple random sample without replacement of size $t_{\mathrm{aud}}$ from the pool of size $N_{\mathrm{pool}}$; \emph{WSR-PPR} applies Waudby-Smith and Ramdas's Beta(1,1)-Binomial prior-posterior-ratio supermartingale $R_{t_{\mathrm{aud}}}(M)=[(t_{\mathrm{aud}}+1)\,\prob_{\mathrm{Hypergeom}(N_{\mathrm{pool}},M,t_{\mathrm{aud}})}(a)]^{-1}$ across the $12\times201+4=2{,}416$ binary indicators ($\eta=\delta/2416$) inside the same slot-wise LP. Third, \emph{Kalan-CC} solves on our identical prefix-martingale box by maximizing aggregate certified hits $\sum_{i=1}^3\sum_{j=1}^3 D_{ij}^-(w)$ subject to unconditional class-conditional error $\sum_{j\ne i} D_{ij}^+(w)\le\alpha N_i^-$ ($i=1,2,3$) and miss acceptance $\sum_j D_{\varnothing j}^+(w)\le\beta N_\varnothing^-$.
+
+\begin{table*}[t]
+\centering
+\caption{Full audit-fraction sweep for external baselines on SG ($\alpha=\beta=0.10$, 20 splits, percent). $E$ is worst-class selective error, $\Delta C$ is inter-slot coverage disparity, $\Delta E$ is inter-class selective risk gap, and Fail counts splits violating Eq.~(2) of the main paper.}
+\label{tab:supp_ext_p}
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrrrrr@{\hspace{8pt}}rrrrrr}
+\toprule
+&&\multicolumn{6}{c}{Middlebury}&\multicolumn{6}{c}{ETH3D}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+$p$ & Method & $v^-$ & $C$ & $\Delta C$ & $E$ & $\Delta E$ & Fail & $v^-$ & $C$ & $\Delta C$ & $E$ & $\Delta E$ & Fail\\
+\midrule
+0.10 & LTT-Holm             & 14.81 & 21.45 & 39.15 & 0.73 & 0.50 & 0/20 & 42.67 & 49.04 & 32.53 & 0.30 & 0.23 & 0/20\\
+0.10 & CP-Holm-3D ($21^3$)  & 0.00  & 0.00  & 0.00  & 0.00 & 0.00 & 0/20 & 34.87 & 40.94 & 46.88 & 0.48 & 0.48 & 0/20\\
+0.10 & CP-Holm-3D ($201^3$) & 0.00  & 0.00  & 0.00  & 0.00 & 0.00 & 0/20 & 0.00  & 0.00  & 0.00  & 0.00 & 0.00 & 0/20\\
+0.10 & WSR-PPR              & 19.25 & 25.45 & 3.88  & 0.64 & 0.41 & 0/20 & 35.07 & 41.19 & 41.98 & 0.31 & 0.27 & 0/20\\
+0.10 & Kalan-CC             & 1.35  & 2.16  & 59.22 & 82.10 & 81.98 & 17/20 & 30.26 & 48.33 & 26.85 & 0.18 & 0.12 & 0/20\\
+0.10 & Matched (ours)       & 19.97 & 27.38 & 15.08 & 0.53 & 0.31 & 0/20 & 43.94 & 51.32 & 20.80 & 0.13 & 0.06 & 0/20\\
+0.10 & Slot-wise (ours)     & 22.81 & 29.85 & 2.64  & 0.69 & 0.49 & 0/20 & 45.07 & 52.56 & 21.16 & 0.14 & 0.06 & 0/20\\
+\midrule
+0.15 & LTT-Holm             & 16.69 & 22.64 & 40.59 & 0.81 & 0.57 & 0/20 & 44.39 & 49.91 & 32.96 & 0.33 & 0.26 & 0/20\\
+0.15 & CP-Holm-3D ($21^3$)  & 0.00  & 0.00  & 0.00  & 0.00 & 0.00 & 0/20 & 46.92 & 52.59 & 21.24 & 0.13 & 0.06 & 0/20\\
+0.15 & CP-Holm-3D ($201^3$) & 22.83 & 29.49 & 2.87  & 0.56 & 0.38 & 0/20 & 43.83 & 49.61 & 33.24 & 0.22 & 0.18 & 0/20\\
+0.15 & WSR-PPR              & 22.62 & 28.86 & 3.14  & 0.69 & 0.51 & 0/20 & 45.14 & 51.52 & 25.43 & 0.14 & 0.08 & 0/20\\
+0.15 & Kalan-CC             & 9.32  & 13.27 & 47.87 & 21.28 & 21.10 & 5/20 & 36.92 & 51.73 & 24.45 & 0.19 & 0.12 & 0/20\\
+0.15 & Matched (ours)       & 18.53 & 25.35 & 29.37 & 0.46 & 0.19 & 0/20 & 46.94 & 53.35 & 18.69 & 0.13 & 0.05 & 0/20\\
+0.15 & Slot-wise (ours)     & 25.38 & 31.58 & 2.69  & 0.86 & 0.67 & 0/20 & 47.88 & 54.36 & 18.98 & 0.16 & 0.07 & 0/20\\
+\midrule
+0.20 & LTT-Holm             & 17.63 & 23.21 & 41.29 & 0.88 & 0.62 & 0/20 & 45.29 & 50.30 & 33.13 & 0.34 & 0.27 & 0/20\\
+0.20 & CP-Holm-3D ($21^3$)  & 4.65  & 6.23  & 11.02 & 0.20 & 0.12 & 0/20 & 48.48 & 53.67 & 20.33 & 0.14 & 0.07 & 0/20\\
+0.20 & CP-Holm-3D ($201^3$) & 24.99 & 31.15 & 2.03  & 0.68 & 0.48 & 0/20 & 47.96 & 53.40 & 16.12 & 0.14 & 0.07 & 0/20\\
+0.20 & WSR-PPR              & 24.32 & 30.35 & 2.91  & 0.77 & 0.58 & 0/20 & 47.32 & 53.17 & 22.08 & 0.15 & 0.07 & 0/20\\
+0.20 & Kalan-CC             & 13.75 & 18.89 & 43.49 & 5.73 & 5.50 & 1/20 & 39.66 & 52.08 & 25.55 & 0.22 & 0.15 & 0/20\\
+0.20 & Matched (ours)       & 20.73 & 27.76 & 29.40 & 0.46 & 0.16 & 0/20 & 48.31 & 54.18 & 16.54 & 0.13 & 0.04 & 0/20\\
+0.20 & Slot-wise (ours)     & 26.72 & 32.44 & 2.40  & 0.90 & 0.70 & 0/20 & 49.50 & 55.47 & 16.87 & 0.17 & 0.08 & 0/20\\
+\midrule
+0.35 & LTT-Holm             & 19.15 & 23.94 & 42.39 & 0.94 & 0.67 & 0/20 & 46.56 & 50.81 & 33.41 & 0.38 & 0.29 & 0/20\\
+0.35 & CP-Holm-3D ($21^3$)  & 21.12 & 26.16 & 31.31 & 0.53 & 0.22 & 0/20 & 50.49 & 55.02 & 16.46 & 0.16 & 0.09 & 0/20\\
+0.35 & CP-Holm-3D ($201^3$) & 27.32 & 32.51 & 5.15  & 0.78 & 0.56 & 0/20 & 50.07 & 54.75 & 13.57 & 0.16 & 0.08 & 0/20\\
+0.35 & WSR-PPR              & 26.58 & 31.93 & 2.46  & 0.87 & 0.67 & 0/20 & 49.75 & 54.83 & 18.73 & 0.17 & 0.08 & 0/20\\
+0.35 & Kalan-CC             & 16.70 & 21.67 & 41.75 & 0.82 & 0.57 & 0/20 & 45.08 & 52.29 & 27.14 & 0.27 & 0.19 & 0/20\\
+0.35 & Matched (ours)       & 23.48 & 29.48 & 30.20 & 0.47 & 0.13 & 0/20 & 50.08 & 55.13 & 15.23 & 0.14 & 0.04 & 0/20\\
+0.35 & Slot-wise (ours)     & 28.73 & 33.69 & 1.90  & 0.94 & 0.71 & 0/20 & 51.64 & 56.78 & 14.15 & 0.18 & 0.10 & 0/20\\
+\midrule
+0.50 & LTT-Holm             & 19.54 & 24.18 & 42.75 & 0.98 & 0.70 & 0/20 & 46.89 & 50.91 & 33.51 & 0.39 & 0.30 & 0/20\\
+0.50 & CP-Holm-3D ($21^3$)  & 23.72 & 28.91 & 28.57 & 0.49 & 0.15 & 0/20 & 51.01 & 55.27 & 16.99 & 0.16 & 0.08 & 0/20\\
+0.50 & CP-Holm-3D ($201^3$) & 28.04 & 32.60 & 6.27  & 0.83 & 0.62 & 0/20 & 50.57 & 55.00 & 13.20 & 0.16 & 0.08 & 0/20\\
+0.50 & WSR-PPR              & 27.12 & 32.25 & 2.54  & 0.89 & 0.68 & 0/20 & 50.26 & 55.14 & 18.35 & 0.16 & 0.08 & 0/20\\
+0.50 & Kalan-CC             & 17.22 & 22.12 & 44.12 & 0.78 & 0.50 & 0/20 & 46.88 & 52.05 & 27.86 & 0.27 & 0.19 & 0/20\\
+0.50 & Matched (ours)       & 23.59 & 29.32 & 32.74 & 0.50 & 0.17 & 0/20 & 50.53 & 55.33 & 15.01 & 0.14 & 0.05 & 0/20\\
+0.50 & Slot-wise (ours)     & 29.23 & 34.00 & 1.85  & 0.95 & 0.72 & 0/20 & 52.11 & 57.01 & 13.60 & 0.18 & 0.10 & 0/20\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{External baseline comparison on Base and HIT scorers at $p=0.50$, $\alpha=\beta=0.10$ (20 splits, percent). LTT-FST defers completely ($0\%$) in all cases. Slot-wise achieves the highest measured worst-slot coverage $C$ across both scorers and pools.}
+\label{tab:supp_ext_scorers}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llrrrrr@{\hspace{10pt}}rrrrr}
+\toprule
+&&\multicolumn{5}{c}{Middlebury}&\multicolumn{5}{c}{ETH3D}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Scorer & Method & $v^-$ & $C$ & $\bar C$ & $\Delta C$ & $E$ & $v^-$ & $C$ & $\bar C$ & $\Delta C$ & $E$\\
+\midrule
+Base & LTT-Holm             & 16.19 & 20.38 & 36.56 & 30.76 & 1.68 & 40.39 & 44.07 & 47.67 & 17.50 & 1.64\\
+Base & CP-Holm-3D ($21^3$)  & 14.57 & 18.52 & 32.46 & 27.60 & 0.92 & 38.37 & 43.37 & 44.85 & 11.55 & 1.06\\
+Base & CP-Holm-3D ($201^3$) & 23.29 & 27.51 & 29.08 & 4.24  & 1.28 & 39.02 & 43.03 & 44.27 & 12.53 & 1.04\\
+Base & WSR-PPR              & 22.61 & 27.33 & 28.30 & 2.31  & 1.35 & 38.02 & 42.45 & 44.11 & 15.74 & 1.02\\
+Base & Kalan-CC             & 14.58 & 19.03 & 33.72 & 27.21 & 1.22 & 29.10 & 41.70 & 46.41 & 12.24 & 2.48\\
+Base & Matched (ours)       & 18.85 & 24.04 & 33.56 & 21.47 & 0.90 & 40.02 & 44.28 & 45.76 & 12.18 & 1.24\\
+Base & Slot-wise (ours)     & 24.68 & 28.98 & 29.75 & 1.84  & 1.48 & 40.14 & 44.42 & 45.70 & 12.19 & 1.18\\
+\midrule
+HIT  & LTT-Holm             & 16.27 & 20.42 & 37.27 & 34.04 & 1.82 & 38.38 & 41.89 & 47.20 & 23.74 & 1.72\\
+HIT  & CP-Holm-3D ($21^3$)  & 21.83 & 26.89 & 33.03 & 17.90 & 0.66 & 38.62 & 42.31 & 44.89 & 14.57 & 1.01\\
+HIT  & CP-Holm-3D ($201^3$) & 24.14 & 28.44 & 29.60 & 2.73  & 1.00 & 38.84 & 42.74 & 44.02 & 11.32 & 0.78\\
+HIT  & WSR-PPR              & 23.27 & 27.99 & 29.01 & 2.48  & 1.05 & 37.90 & 42.28 & 43.91 & 15.22 & 0.82\\
+HIT  & Kalan-CC             & 15.70 & 20.21 & 34.46 & 32.64 & 1.74 & 32.01 & 41.56 & 46.01 & 13.37 & 2.19\\
+HIT  & Matched (ours)       & 20.57 & 25.79 & 34.12 & 22.78 & 0.78 & 39.64 & 43.84 & 45.26 & 11.54 & 0.86\\
+HIT  & Slot-wise (ours)     & 25.33 & 29.65 & 30.43 & 1.94  & 1.24 & 39.73 & 43.93 & 45.18 & 11.54 & 0.83\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Multi-$p$ and multi-scorer consistency.}
+Tables~\ref{tab:supp_ext_p} and~\ref{tab:supp_ext_scorers} extend Table~5 of the main paper across all five audit fractions and across the Base and HIT scorers. On Base and HIT at $p=0.50$, Slot-wise attains the highest measured worst-slot coverage $C$ in all four scorer--pool combinations ($28.98\%$ and $44.42\%$ on Base; $29.65\%$ and $43.93\%$ on HIT) and beats all slot-wise external baselines on $v^-$ (Kalan-CC also records $1/20$ selective-risk violation on Middlebury HIT). On ETH3D Base, 1D LTT-Holm edges $v^-$ by $0.25$ points ($40.39\%$ vs.\ $40.14\%$) because it tests only 201 shared thresholds, yet delivers lower measured $C$ ($44.07\%$ vs.\ $44.42\%$) and higher slot disparity $\Delta C$ ($17.50\%$ vs.\ $12.19\%$).
+
+\section{Reproducibility guide}
+All numerical certificates and stereo experiments run deterministically on a single-thread CPU (\emph{OMP\_NUM\_THREADS=1}, \emph{OPENBLAS\_NUM\_THREADS=1}, \emph{MKL\_NUM\_THREADS=1}, \emph{cv2.setNumThreads(1)}) with fixed seeds:
+\begin{itemize}
+ \item \emph{exact\_gate.py} produces \emph{results/exact\_gate.json} using exact rational interval arithmetic ($0.30837412618 < V < 0.30837412642$); \emph{three\_state.py} and \emph{finite\_range.py} produce \emph{results/three\_state.json} and \emph{results/finite\_range.json} (Fig.~2).
+ \item \emph{bench/stereo.py} builds the 42 per-scene caches and \emph{bench/cache/scenes.json}; \emph{bench/audit.py}, \emph{bench/strong.py}, and \emph{bench/deep.py} train the frozen Base, SG, and HIT scorers (\emph{random\_state=77}).
+ \item \emph{bench/frontier.py} runs the 20-split audit grid (seeds \emph{41100+j}, $\delta=0.05/48$) into \emph{bench/results/frontier.json} and \emph{frontier\_mean.json} (Table~4, Fig.~4); \emph{bench/external\_baselines.py} evaluates all external baselines into \emph{external\_baselines.json} and \emph{external\_mean.json} (Table~5, Fig.~4); \emph{bench/diagnostics.py} writes \emph{diagnostics.json} (Table~3, Fig.~3); \emph{bench/bridge.py} writes \emph{bridge.json} (seeds \emph{101000+j}, Table~1 in Sec.~4.4); \emph{bench/evaluate.py} writes \emph{summary.json} (Table~\ref{tab:supp_transfer}); \emph{bench/figures.py} regenerates all four PDFs in \emph{paper/fig/}.
+\end{itemize}

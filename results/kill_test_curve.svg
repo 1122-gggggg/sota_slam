@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 414" font-family="system-ui, sans-serif">
+<rect width="880" height="414" fill="#ffffff"/>
+<text x="234.0" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Random transforms</text>
+<line x1="64" y1="328.0" x2="404" y2="328.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="332.0" text-anchor="end" font-size="11" fill="#4b5563">0%</text>
+<line x1="64" y1="261.0" x2="404" y2="261.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="265.0" text-anchor="end" font-size="11" fill="#4b5563">25%</text>
+<line x1="64" y1="194.0" x2="404" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="198.0" text-anchor="end" font-size="11" fill="#4b5563">50%</text>
+<line x1="64" y1="127.0" x2="404" y2="127.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="131.0" text-anchor="end" font-size="11" fill="#4b5563">75%</text>
+<line x1="64" y1="60.0" x2="404" y2="60.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="64.0" text-anchor="end" font-size="11" fill="#4b5563">100%</text>
+<line x1="64.0" y1="60" x2="64.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="64.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">0%</text>
+<line x1="177.3" y1="60" x2="177.3" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="177.3" y="346" text-anchor="middle" font-size="11" fill="#4b5563">20%</text>
+<line x1="234.0" y1="60" x2="234.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="234.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">30%</text>
+<line x1="290.7" y1="60" x2="290.7" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="290.7" y="346" text-anchor="middle" font-size="11" fill="#4b5563">40%</text>
+<line x1="347.3" y1="60" x2="347.3" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="347.3" y="346" text-anchor="middle" font-size="11" fill="#4b5563">50%</text>
+<line x1="404.0" y1="60" x2="404.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="404.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">60%</text>
+<rect x="64" y="60" width="340" height="268" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="234.0" y="372" text-anchor="middle" font-size="12" fill="#374151">Target outlier fraction</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="64.0,60.0 177.3,60.0 234.0,60.0 290.7,60.0 347.3,60.0 404.0,60.0"/>
+<circle cx="64.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="177.3" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="234.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="290.7" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="347.3" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="404.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="64.0,60.0 177.3,60.0 234.0,60.0 290.7,60.0 347.3,60.0 404.0,60.0"/>
+<circle cx="64.0" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="177.3" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="234.0" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="290.7" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="347.3" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="404.0" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="64.0,60.0 177.3,60.0 234.0,60.0 290.7,60.0 347.3,60.0 404.0,60.0"/>
+<circle cx="64.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="177.3" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="234.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="290.7" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="347.3" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="404.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="64.0,60.0 177.3,104.7 234.0,104.7 290.7,127.0 347.3,149.3 404.0,149.3"/>
+<circle cx="64.0" cy="60.0" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="177.3" cy="104.7" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="234.0" cy="104.7" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="290.7" cy="127.0" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="347.3" cy="149.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="404.0" cy="149.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="4,3" points="64.0,60.0 177.3,328.0 234.0,328.0 290.7,328.0 347.3,328.0 404.0,328.0"/>
+<circle cx="64.0" cy="60.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="177.3" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="234.0" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="290.7" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="347.3" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="404.0" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<text x="646.0" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Shared 4 m longitudinal shift</text>
+<line x1="476" y1="328.0" x2="816" y2="328.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="468" y="332.0" text-anchor="end" font-size="11" fill="#4b5563">0%</text>
+<line x1="476" y1="261.0" x2="816" y2="261.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="468" y="265.0" text-anchor="end" font-size="11" fill="#4b5563">25%</text>
+<line x1="476" y1="194.0" x2="816" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="468" y="198.0" text-anchor="end" font-size="11" fill="#4b5563">50%</text>
+<line x1="476" y1="127.0" x2="816" y2="127.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="468" y="131.0" text-anchor="end" font-size="11" fill="#4b5563">75%</text>
+<line x1="476" y1="60.0" x2="816" y2="60.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="468" y="64.0" text-anchor="end" font-size="11" fill="#4b5563">100%</text>
+<line x1="476.0" y1="60" x2="476.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="476.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">0%</text>
+<line x1="589.3" y1="60" x2="589.3" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="589.3" y="346" text-anchor="middle" font-size="11" fill="#4b5563">20%</text>
+<line x1="646.0" y1="60" x2="646.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="646.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">30%</text>
+<line x1="702.7" y1="60" x2="702.7" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="702.7" y="346" text-anchor="middle" font-size="11" fill="#4b5563">40%</text>
+<line x1="759.3" y1="60" x2="759.3" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="759.3" y="346" text-anchor="middle" font-size="11" fill="#4b5563">50%</text>
+<line x1="816.0" y1="60" x2="816.0" y2="328" stroke="#f3f4f6" stroke-width="1"/>
+<text x="816.0" y="346" text-anchor="middle" font-size="11" fill="#4b5563">60%</text>
+<rect x="476" y="60" width="340" height="268" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+<text x="646.0" y="372" text-anchor="middle" font-size="12" fill="#374151">Target outlier fraction</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="476.0,60.0 589.3,60.0 646.0,60.0 702.7,60.0 759.3,60.0 816.0,60.0"/>
+<circle cx="476.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="589.3" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="646.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="702.7" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="759.3" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<circle cx="816.0" cy="60.0" r="7" stroke="#dc2626" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="476.0,60.0 589.3,60.0 646.0,82.3 702.7,149.3 759.3,328.0 816.0,328.0"/>
+<circle cx="476.0" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="589.3" cy="60.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="646.0" cy="82.3" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="702.7" cy="149.3" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="759.3" cy="328.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<circle cx="816.0" cy="328.0" r="3" stroke="#2563eb" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="476.0,60.0 589.3,60.0 646.0,60.0 702.7,60.0 759.3,60.0 816.0,60.0"/>
+<circle cx="476.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="589.3" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="646.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="702.7" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="759.3" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<circle cx="816.0" cy="60.0" r="5" stroke="#16a34a" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="476.0,60.0 589.3,82.3 646.0,82.3 702.7,82.3 759.3,82.3 816.0,82.3"/>
+<circle cx="476.0" cy="60.0" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="589.3" cy="82.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="646.0" cy="82.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="702.7" cy="82.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="759.3" cy="82.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<circle cx="816.0" cy="82.3" r="4" stroke="#d97706" stroke-width="1.7" fill="none"/>
+<polyline fill="none" stroke="#9ca3af" stroke-width="2.5" stroke-dasharray="4,3" points="476.0,60.0 589.3,328.0 646.0,328.0 702.7,328.0 759.3,328.0 816.0,328.0"/>
+<circle cx="476.0" cy="60.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="589.3" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="646.0" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="702.7" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="759.3" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<circle cx="816.0" cy="328.0" r="2" stroke="#9ca3af" stroke-width="1.7" fill="none"/>
+<line x1="175" y1="395" x2="193" y2="395" stroke="#dc2626" stroke-width="3"/>
+<circle cx="184" cy="395" r="7" fill="none" stroke="#dc2626" stroke-width="1.7"/>
+<text x="198" y="399" font-size="11" font-weight="600" fill="#1f2937">MH-proxy</text>
+<line x1="287" y1="395" x2="305" y2="395" stroke="#2563eb" stroke-width="3"/>
+<circle cx="296" cy="395" r="3" fill="none" stroke="#2563eb" stroke-width="1.7"/>
+<text x="310" y="399" font-size="11" font-weight="600" fill="#1f2937">GNC-GM</text>
+<line x1="399" y1="395" x2="417" y2="395" stroke="#16a34a" stroke-width="3"/>
+<circle cx="408" cy="395" r="5" fill="none" stroke="#16a34a" stroke-width="1.7"/>
+<text x="422" y="399" font-size="11" font-weight="600" fill="#1f2937">PCM</text>
+<line x1="511" y1="395" x2="529" y2="395" stroke="#d97706" stroke-width="3"/>
+<circle cx="520" cy="395" r="4" fill="none" stroke="#d97706" stroke-width="1.7"/>
+<text x="534" y="399" font-size="11" font-weight="600" fill="#1f2937">IPC-proxy</text>
+<line x1="623" y1="395" x2="641" y2="395" stroke="#9ca3af" stroke-width="3"/>
+<circle cx="632" cy="395" r="2" fill="none" stroke="#9ca3af" stroke-width="1.7"/>
+<text x="646" y="399" font-size="11" font-weight="600" fill="#1f2937">L2</text>
+<text x="18" y="187" transform="rotate(-90 18 187)" font-size="12" text-anchor="middle">Success (%)</text>
+<text x="440" y="43" text-anchor="middle" font-size="10" fill="#475569">12 trials per point &#183; ATE &#8804; 0.5 m &#183; concentric circles indicate ties</text>
+</svg>

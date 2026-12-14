@@ -1,0 +1,139 @@
+[
+  {
+    "label": "calibrated",
+    "seed": 90201,
+    "tau": 1.0,
+    "n": 1000000,
+    "decisions": 834267,
+    "coverage": 0.834267,
+    "errors": 8452,
+    "conditional": 0.010131049172507123,
+    "wilson95": [
+      0.009918405733670083,
+      0.010348203883484152
+    ]
+  },
+  {
+    "label": "bridge_20pct_low",
+    "seed": 90201,
+    "tau": 1.0,
+    "n": 1000000,
+    "decisions": 985907,
+    "coverage": 0.985907,
+    "errors": 39093,
+    "conditional": 0.03965181300061771,
+    "wilson95": [
+      0.03926841237037249,
+      0.04003880099095509
+    ]
+  },
+  {
+    "label": "period_5pct_low",
+    "seed": 90201,
+    "tau": 1.0,
+    "n": 1000000,
+    "decisions": 743380,
+    "coverage": 0.74338,
+    "errors": 7782,
+    "conditional": 0.010468401086927278,
+    "wilson95": [
+      0.010239552523216152,
+      0.010702308989767874
+    ]
+  },
+  {
+    "label": "period_5pct_high",
+    "seed": 90201,
+    "tau": 1.0,
+    "n": 1000000,
+    "decisions": 894793,
+    "coverage": 0.894793,
+    "errors": 9259,
+    "conditional": 0.010347644650773978,
+    "wilson95": [
+      0.010140060614688884,
+      0.01055943294702714
+    ]
+  },
+  {
+    "label": "bounded_1.2",
+    "seed": 90201,
+    "tau": 1.0,
+    "n": 1000000,
+    "decisions": 358717,
+    "coverage": 0.358717,
+    "errors": 402,
+    "conditional": 0.0011206605764432687,
+    "wilson95": [
+      0.0010163854982906382,
+      0.0012356204223450888
+    ]
+  },
+  {
+    "label": "calibrated",
+    "seed": 90202,
+    "tau": 1.2,
+    "n": 1000000,
+    "decisions": 305175,
+    "coverage": 0.305175,
+    "errors": 3086,
+    "conditional": 0.010112230687310559,
+    "wilson95": [
+      0.009763377143283,
+      0.010473417220634364
+    ]
+  },
+  {
+    "label": "bridge_20pct_low",
+    "seed": 90202,
+    "tau": 1.2,
+    "n": 1000000,
+    "decisions": 820315,
+    "coverage": 0.820315,
+    "errors": 36419,
+    "conditional": 0.044396359934903054,
+    "wilson95": [
+      0.043952760973181466,
+      0.04484422597555399
+    ]
+  },
+  {
+    "label": "period_5pct_low",
+    "seed": 90202,
+    "tau": 1.2,
+    "n": 1000000,
+    "decisions": 0,
+    "coverage": 0.0,
+    "errors": 0,
+    "conditional": null,
+    "wilson95": null
+  },
+  {
+    "label": "period_5pct_high",
+    "seed": 90202,
+    "tau": 1.2,
+    "n": 1000000,
+    "decisions": 526065,
+    "coverage": 0.526065,
+    "errors": 5418,
+    "conditional": 0.010299107524735536,
+    "wilson95": [
+      0.010029838492726251,
+      0.010575528342460484
+    ]
+  },
+  {
+    "label": "bounded_1.2",
+    "seed": 90202,
+    "tau": 1.2,
+    "n": 1000000,
+    "decisions": 305175,
+    "coverage": 0.305175,
+    "errors": 3086,
+    "conditional": 0.010112230687310559,
+    "wilson95": [
+      0.009763377143283,
+      0.010473417220634364
+    ]
+  }
+]

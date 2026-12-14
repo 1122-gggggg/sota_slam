@@ -1,0 +1,43 @@
+\subsection{When sharing thresholds precludes decisions}
+\label{sec:bridge}
+We can connect the policy family to the unrestricted optimum in Sec.~\ref{sec:model}. In the scalar model let the predictor round to the nearest allowed integer. Use the distance to the closest decision boundary (a half-integer between adjacent labels) as confidence, capped at one. This score increases with distance into an exterior decision region. It has the same local scale for every site.
+
+\begin{proposition}[Shared confidence obstruction]
+\label{prop:obstruction}
+For $L\ge1$ and the above predictor, every shared nondecreasing acceptance function with positive minimum coverage has selective error at state zero at least
+\begin{equation}
+ 1-\left(\sum_{l=-L}^{L}e^{-l^2/(2\sigma^2)}\right)^{-1}.
+ \label{eq:obstruction}
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof.}
+Let $h(u)$ be the probability of accepting at observation $u$. On $|u|<1/2$ it is even, and the prediction is zero. For each allowed $l$, the observation $l+u$ predicts $l$ and has at least the confidence at $u$. Hence $h(l+u)\ge h(u)$. With $\phi_\sigma$ the noise density, the probability under state zero of outputting $l$ is at least
+\begin{align}
+ &\int_{-1/2}^{1/2} h(u)\phi_\sigma(l+u)\,du \nonumber\\
+ &\quad=e^{-l^2/(2\sigma^2)}
+ \int_{-1/2}^{1/2}h(u)\phi_\sigma(u)
+ \cosh(lu/\sigma^2)\,du \nonumber\\
+ &\quad\ge e^{-l^2/(2\sigma^2)} f_0 .
+\end{align}
+Sum over $l$ and divide by $c_0>0$. \hfill$\square$
+
+For $L=1$ and $\sigma=0.34$, the lower bound already exceeds 2.57\%. Thus at 1\% risk a shared mixture has zero optimal minimum coverage, even with population counts. In contrast, two cutoffs on the same confidence implement the unrestricted optimum from Fig.~\ref{fig:law}. Use $0.5-0.13344$ for the central prediction and $1.00615-0.5$ for the exterior predictions, up to rounding. The policy exploits a difference in how much evidence is needed for different predictions. The result concerns this specific confidence function. A scorer that encodes the slot-dependent cutoffs in its output could use a single threshold.
+
+\paragraph{From population to audit.}
+We integrate the three Gaussian distributions over the score bins of the experimental grid. The population LP achieves $30.8311\%$ with separate mixtures and zero with a shared mixture. The unrestricted value is $30.8374\%$. We then sample balanced synthetic pools from these exact cell probabilities and independently audit half in expectation. We use $\delta=0.05$ per synthetic experiment, with the same conservative stream count as for stereo. Table~\ref{tab:bridge} shows a substantial price for estimating rare errors. At 10,000 observations per state, the conservative policy never achieves positive minimum coverage in 20 repetitions. Even with one million observations per state, the measured minimum remains almost six points below the population optimum. Good score resolution alone is insufficient for a useful audit.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic three-state audit at 1\% risk. The first two percentages average over all 20 splits, including zeros. The last column counts splits with positive minimum coverage.}
+\label{tab:bridge}
+\small
+\begin{tabular}{rrrr}
+\toprule
+Per state & Certified & Measured & Positive\\
+\midrule
+10,000 & 0.00 & 0.00 & 0/20\\
+100,000 & 1.49 & 1.60 & 4/20\\
+1,000,000 & 24.01 & 24.97 & 20/20\\
+\bottomrule
+\end{tabular}
+\end{table}

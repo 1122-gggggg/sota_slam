@@ -1,0 +1,407 @@
+[
+  {
+    "m": 2,
+    "overlap": {
+      "both": 53622,
+      "tree_only": 439,
+      "posterior_only": 5320,
+      "different_candidate_when_posterior_accepts": 0
+    },
+    "sigma": 0.65,
+    "tau": 1.0,
+    "seed": 20270101,
+    "grid": 12,
+    "copies": 2,
+    "analytic_relative_bound": 6.997151351434572e-14,
+    "floor": 0.002759547662086739,
+    "band": {
+      "threshold": 0.026104246114110694,
+      "lower": 0.48503796438320884,
+      "upper": 0.5084268780401066,
+      "estimate": 0.5009833333333333,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 54061,
+      "coverage": 0.45050833333333334,
+      "errors": 451,
+      "error_if_decided": 0.008342427998002257,
+      "wilson95": [
+        0.007609879858389094,
+        0.009144843440127224
+      ]
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 27732,
+      "coverage": 0.2311,
+      "errors": 168,
+      "error_if_decided": 0.006057983556901774,
+      "wilson95": [
+        0.005210623638488861,
+        0.0070421670087772595
+      ]
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 36616,
+      "coverage": 0.3051333333333333,
+      "errors": 181,
+      "error_if_decided": 0.004943194232029714,
+      "wilson95": [
+        0.004274931928194248,
+        0.005715320466319415
+      ]
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 58942,
+      "coverage": 0.49118333333333336,
+      "errors": 548,
+      "error_if_decided": 0.009297275287570832,
+      "wilson95": [
+        0.0085538275036518,
+        0.01010468057090064
+      ]
+    }
+  },
+  {
+    "m": 3,
+    "overlap": {
+      "both": 53181,
+      "tree_only": 436,
+      "posterior_only": 12587,
+      "different_candidate_when_posterior_accepts": 0
+    },
+    "sigma": 0.65,
+    "tau": 1.0,
+    "seed": 20270102,
+    "grid": 14,
+    "copies": 2,
+    "analytic_relative_bound": 2.1736915768056652e-13,
+    "floor": 0.001807926915660719,
+    "band": {
+      "threshold": 0.030506606593080625,
+      "lower": 0.5447712977165422,
+      "upper": 0.5673434297452169,
+      "estimate": 0.5604666666666667,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 53617,
+      "coverage": 0.4468083333333333,
+      "errors": 391,
+      "error_if_decided": 0.007292463211294925,
+      "wilson95": [
+        0.006606736699622792,
+        0.00804878599343674
+      ]
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 21690,
+      "coverage": 0.18075,
+      "errors": 120,
+      "error_if_decided": 0.005532503457814661,
+      "wilson95": [
+        0.004629143004857521,
+        0.006610980570469358
+      ]
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 41940,
+      "coverage": 0.3495,
+      "errors": 182,
+      "error_if_decided": 0.004339532665712923,
+      "wilson95": [
+        0.0037542336779794643,
+        0.005015622539931114
+      ]
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 65768,
+      "coverage": 0.5480666666666667,
+      "errors": 620,
+      "error_if_decided": 0.009427076997932125,
+      "wilson95": [
+        0.008716657820659598,
+        0.010194800810150596
+      ]
+    }
+  },
+  {
+    "m": 12,
+    "overlap": {
+      "both": 72943,
+      "tree_only": 464,
+      "posterior_only": 33755,
+      "different_candidate_when_posterior_accepts": 3479
+    },
+    "sigma": 0.65,
+    "tau": 0.5,
+    "seed": 20270103,
+    "grid": 27,
+    "copies": 1,
+    "analytic_relative_bound": 1.7655464347656974e-12,
+    "floor": 5.722266835179252e-07,
+    "band": {
+      "threshold": 0.09212346205307519,
+      "lower": 0.8848962977165422,
+      "upper": 0.9043150497422374,
+      "estimate": 0.8990333333333334,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 73407,
+      "coverage": 0.611725,
+      "errors": 353,
+      "error_if_decided": 0.004808805699728909,
+      "wilson95": [
+        0.004333621737253718,
+        0.005335814611856581
+      ]
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 88021,
+      "coverage": 0.7335083333333333,
+      "errors": 596,
+      "error_if_decided": 0.0067711114393156175,
+      "wilson95": [
+        0.0062504573188251426,
+        0.0073348151906417
+      ]
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 82448,
+      "coverage": 0.6870666666666667,
+      "errors": 133,
+      "error_if_decided": 0.001613137977876965,
+      "wilson95": [
+        0.0013614496983711047,
+        0.001911266277965971
+      ]
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 106698,
+      "coverage": 0.88915,
+      "errors": 941,
+      "error_if_decided": 0.008819284335226527,
+      "wilson95": [
+        0.00827569895093635,
+        0.009398236503574945
+      ]
+    }
+  },
+  {
+    "m": 12,
+    "overlap": {
+      "both": 37813,
+      "tree_only": 471,
+      "posterior_only": 29611,
+      "different_candidate_when_posterior_accepts": 1269
+    },
+    "sigma": 0.65,
+    "tau": 1.0,
+    "seed": 20270104,
+    "grid": 26,
+    "copies": 2,
+    "analytic_relative_bound": 9.605316919686707e-13,
+    "floor": 0.0008806082690331087,
+    "band": {
+      "threshold": 0.03175024393883704,
+      "lower": 0.5554046310498756,
+      "upper": 0.577985584503433,
+      "estimate": 0.5712166666666667,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 38284,
+      "coverage": 0.31903333333333334,
+      "errors": 256,
+      "error_if_decided": 0.006686866576115349,
+      "wilson95": [
+        0.005918520285672315,
+        0.00755420210259529
+      ]
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 5349,
+      "coverage": 0.044575,
+      "errors": 20,
+      "error_if_decided": 0.003739016638624042,
+      "wilson95": [
+        0.0024218066883599804,
+        0.005768508522349253
+      ]
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 42635,
+      "coverage": 0.3552916666666667,
+      "errors": 182,
+      "error_if_decided": 0.004268793244986514,
+      "wilson95": [
+        0.0036930189008964427,
+        0.004933891358284598
+      ]
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 67424,
+      "coverage": 0.5618666666666666,
+      "errors": 666,
+      "error_if_decided": 0.009877788324632179,
+      "wilson95": [
+        0.00915873575763522,
+        0.010652686793040895
+      ]
+    }
+  },
+  {
+    "m": 12,
+    "overlap": {
+      "both": 1329,
+      "tree_only": 19,
+      "posterior_only": 6467,
+      "different_candidate_when_posterior_accepts": 7
+    },
+    "sigma": 0.65,
+    "tau": 1.2,
+    "seed": 20270105,
+    "grid": 26,
+    "copies": 2,
+    "analytic_relative_bound": 7.998946364931156e-13,
+    "floor": 0.00875151180048421,
+    "band": {
+      "threshold": 0.010905591676993497,
+      "lower": 0.060004631049875516,
+      "upper": 0.10675140263954415,
+      "estimate": 0.07705,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 1348,
+      "coverage": 0.011233333333333333,
+      "errors": 9,
+      "error_if_decided": 0.0066765578635014835,
+      "wilson95": [
+        0.0035165076558155437,
+        0.01264031212373757
+      ]
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 0,
+      "coverage": 0.0,
+      "errors": 0,
+      "error_if_decided": null,
+      "wilson95": null
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 4783,
+      "coverage": 0.039858333333333336,
+      "errors": 40,
+      "error_if_decided": 0.008362952122099102,
+      "wilson95": [
+        0.006147734626380613,
+        0.011367250890050019
+      ]
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 7796,
+      "coverage": 0.06496666666666667,
+      "errors": 77,
+      "error_if_decided": 0.009876859928168292,
+      "wilson95": [
+        0.007910392963142979,
+        0.01232610282385718
+      ]
+    }
+  },
+  {
+    "m": 12,
+    "overlap": {
+      "both": 0,
+      "tree_only": 0,
+      "posterior_only": 0,
+      "different_candidate_when_posterior_accepts": 0
+    },
+    "sigma": 0.85,
+    "tau": 1.2,
+    "seed": 20270106,
+    "grid": 20,
+    "copies": 2,
+    "analytic_relative_bound": 9.096062762412256e-13,
+    "floor": 0.010469651550009364,
+    "band": {
+      "threshold": -1.0,
+      "lower": 0.0,
+      "upper": 0.0,
+      "estimate": 0.0,
+      "calibration_n": 120000,
+      "delta": 0.008333333333333333,
+      "alpha": 0.01,
+      "numerical": 1e-09
+    },
+    "tree": {
+      "n": 120000,
+      "decisions": 0,
+      "coverage": 0.0,
+      "errors": 0,
+      "error_if_decided": null,
+      "wilson95": null
+    },
+    "direct": {
+      "n": 120000,
+      "decisions": 0,
+      "coverage": 0.0,
+      "errors": 0,
+      "error_if_decided": null,
+      "wilson95": null
+    },
+    "pointwise": {
+      "n": 120000,
+      "decisions": 0,
+      "coverage": 0.0,
+      "errors": 0,
+      "error_if_decided": null,
+      "wilson95": null
+    },
+    "calibrated": {
+      "n": 120000,
+      "decisions": 0,
+      "coverage": 0.0,
+      "errors": 0,
+      "error_if_decided": null,
+      "wilson95": null
+    }
+  }
+]

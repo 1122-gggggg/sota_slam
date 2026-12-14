@@ -1,0 +1,24 @@
+# Virtual environments and Python caches
+.paper-env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local datasets, model weights, and binary feature caches
+bench/data/
+bench/cache/*
+!bench/cache/scenes.json
+
+# Scratch directories
+tmp/
+output/
+
+# LaTeX build intermediates and scratch sample
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.brf
+paper/*.synctex.gz
+paper/sample.*

@@ -1,0 +1,67 @@
+\section{Auditing a finite pool of correspondences}
+\label{sec:method}
+Consider a fixed pool of queries. For each query a frozen scorer proposes a slot $j\in\{1,\ldots,K_0\}$ and a confidence $q\in[0,1]$. The true state $i$ is an in-list slot or $\varnothing$. For the experiments $K_0=3$. We label each query with independent probability $p$ and deploy on the remainder. All scores, states and eligibility decisions are fixed before drawing these coins. They may exhibit arbitrary spatial dependence.
+
+For the remainder, $\prob_i$ now samples one query uniformly from state $i$ and includes the randomization of the policy. The purpose of sampling labels is to certify performance on these particular remaining queries. This design is suitable when an offline batch can be partially checked. It gives no guarantee for a future frame.
+
+\subsection{An unknown linear program}
+Let $\mathcal T$ be a finite threshold grid containing zero and $+\infty$. For a predicted slot $j$, draw $t$ from a probability vector $w_j$ on $\mathcal T$. Return $j$ when $q\ge t$ and defer otherwise. Equivalently, the acceptance probability is a nondecreasing step function of confidence, with jumps $w_{jt}$. This represents every such function on the grid, with any unused probability assigned to infinity. A shared policy constrains all $w_j$ to be identical. Neither policy sees the true state.
+
+Let $N_i$ count remaining queries in state $i$, and $C_{ijt}$ count those with prediction $j$ and score at least $t$. Define the linear functional
+\begin{equation}
+ D_{ij}(C,w)=\sum_{t\in\mathcal T}w_{jt}C_{ijt}.
+\end{equation}
+It gives the expected number of decisions in cell $(i,j)$. The coverage in Eq.~\eqref{eq:goal} is $\sum_jD_{ij}/N_i$, and the correct mass is $D_{ii}/N_i$ for in-list states. Thus optimizing the worst coverage under the error constraints would be a linear program (LP) if we knew the remainder labels. We call its optimum $V_{\mathcal T}$. We assume positive state sizes for reporting conditional performance. An empty required state precludes a positive reported certificate.
+
+\subsection{From audited counts to remaining counts}
+For each true state and prediction, conceptually order all its queries by decreasing $q$ with a fixed tie breaking rule. Add one stream per true state for its total. There are $S=(K_0+1)^2$ streams. A particular threshold corresponds to a prefix ending at a score boundary. We can count the audited queries in this prefix even though its length is unknown.
+
+Write $A_n$ for the number audited in the first $n$ positions of one stream. For a nonzero slope $\lambda$, let
+\begin{align}
+ \psi_p(\lambda)&=\log(1-p+p e^\lambda),\\
+ M_n(\lambda)&=\exp\{\lambda A_n-n\psi_p(\lambda)\}.
+\end{align}
+Conditional on the pool, $M_n$ is a nonnegative mean-one martingale with respect to the coins in this stream. Fix a finite set $\mathcal H$ of positive and negative slopes and put $B=\log(S|\mathcal H|/\delta)$. For an observed audit count $a$ set
+\begin{align}
+ d_\lambda(a)&=(\lambda a-B)/\psi_p(\lambda)-a,\\
+ L(a)&=\max\{0,\max_{\lambda\in\mathcal H:\lambda>0}d_\lambda(a)\},\\
+ U(a)&=\min_{\lambda\in\mathcal H:\lambda<0}d_\lambda(a).
+\end{align}
+
+\begin{lemma}[Simultaneous remainder counts]\label{lem:count}
+With probability at least $1-\delta$ over the audit, every prefix of every stream has remaining count in $[L(A_n),U(A_n)]$.
+\end{lemma}
+\noindent\textit{Proof.}
+Ville's inequality~\cite{howard} bounds the probability of ever crossing $e^B$ by $e^{-B}$ for each stream and slope. A union bound suffices despite overlapping streams. Off this exceptional event $\lambda A_n-n\psi_p(\lambda)\le B$ for every prefix. Substitute $n=A_n+(n-A_n)$ and divide according to the sign of $\psi_p(\lambda)$, which is the sign of $\lambda$. \hfill$\square$
+
+Denote the resulting cell bounds by $C^-,C^+$ and the total bounds by $N^-,N^+$. The infinite threshold has both counts exactly zero. The event is uniform over thresholds and hence over mixtures chosen after inspecting the audit.
+
+\subsection{Simultaneous policy and optimum bounds}
+Write $D^\pm_{ij}=D_{ij}(C^\pm,w)$. In the inner LP we maximize $v\in[0,1]$ over the policy simplices subject to
+\begin{align}
+ \sum_j D^-_{ij}&\ge v N_i^+,\label{eq:cov}\\
+ (1-\alpha)\sum_{j\ne i}D^+_{ij}&\le\alpha D^-_{ii},\label{eq:risk}\\
+ \sum_jD^+_{\varnothing j}&\le\beta N_{\varnothing}^-.\label{eq:null}
+\end{align}
+The first two lines apply to every in-list state. The outer LP exchanges all $+$ and $-$ superscripts. If a required lower total vanishes we may conservatively return one for the upper endpoint. Always deferring makes the inner LP feasible.
+
+\begin{theorem}[Audit certificate]\label{thm:audit}
+On the event of Lemma~\ref{lem:count}, an inner optimizer satisfies the risk and miss budgets and achieves minimum coverage at least its objective $v^-$. For the same policy family,
+\begin{equation}
+ v^-\le V_{\mathcal T}\le v^+,
+\end{equation}
+where $v^+$ is the outer optimum. The conclusion holds simultaneously over budget pairs, and for either shared or separate mixtures.
+\end{theorem}
+\noindent\textit{Proof.}
+Nonnegative mixing gives $D^-_{ij}\le D_{ij}\le D^+_{ij}$. Substitution shows that each inner feasible point is feasible for the unknown LP and that each feasible point of that LP is outer feasible. In particular Eq.~\eqref{eq:risk} bounds the wrong mass by $\alpha/(1-\alpha)$ times the correct mass. The event is independent of budget choices. \hfill$\square$
+
+\paragraph{Preserving average coverage.}
+The smallest coverage can improve at the expense of many other matches. Let $w^s$ solve the shared inner LP and define $H(w)=\sum_{i\ne\varnothing,j}D^-_{ij}$. Our \emph{matched} variant solves the separate inner LP with one extra constraint,
+\begin{equation}
+ H(w)\ge H(w^s).
+ \label{eq:matched}
+\end{equation}
+Copying the shared policy into every slot proves feasibility. Since $\sum_{i\ne\varnothing}N_i^+$ is common, this preserves a lower bound on the fraction of in-list queries accepted. Actual averages may differ. The constraint is valid on the same event even though its right side is data dependent.
+
+\paragraph{Complexity and interpretation.}
+After binning, suffix sums form the tables. With three slots and 202 thresholds, the separate inner LP has 607 variables, three simplex equalities and seven substantive inequalities. At an extreme point with $0<v<1$, at most nine mixture entries need be positive, since the active equalities and inequalities must determine the positive entries and $v$. The matched LP adds at most one. Deployment can store just these jumps. The guarantee concerns probabilities under the policy. It does not bound the realized error fraction of one draw of all decisions, or guarantee that any given match is correct.

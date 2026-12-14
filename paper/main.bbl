@@ -1,0 +1,113 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Angelopoulos et~al.(2021)Angelopoulos, Bates, Cand{\`e}s, Jordan, and Lei]{learn}
+Anastasios~N. Angelopoulos, Stephen Bates, Emmanuel~J. Cand{\`e}s, Michael~I. Jordan, and Lihua Lei.
+\newblock Learn then test: Calibrating predictive algorithms to achieve risk control.
+\newblock \emph{arXiv:2110.01052}, 2021.
+
+\bibitem[Chen et~al.(2023)Chen, Wang, and Mordohai]{chen}
+Liyan Chen, Weihan Wang, and Philippos Mordohai.
+\newblock Learning the distribution of errors in stereo matching for joint disparity and uncertainty estimation.
+\newblock In \emph{CVPR}, 2023.
+
+\bibitem[Clopper and Pearson(1934)]{clopper}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of the binomial.
+\newblock \emph{Biometrika}, 26\penalty0 (4):\penalty0 404--413, 1934.
+
+\bibitem[Franc et~al.(2023)Franc, Pr{\r{u}}{\v{s}}a, and Vor{\'a}{\v{c}}ek]{franc}
+Vojt{\v{e}}ch Franc, Daniel Pr{\r{u}}{\v{s}}a, and V{\'a}clav Vor{\'a}{\v{c}}ek.
+\newblock Optimal strategies for reject option classifiers.
+\newblock \emph{JMLR}, 24\penalty0 (11):\penalty0 1--49, 2023.
+
+\bibitem[Gupta and Gupta(2026)]{gupta}
+Saurabh~Kumar Gupta and Abhishek~K. Gupta.
+\newblock Error minimizing measurements and maximum acceptance in asymmetric postselected discrimination between two quantum states.
+\newblock \emph{arXiv:2612.09628}, 2026.
+
+\bibitem[Hirschm{\"u}ller(2008)]{sgm}
+Heiko Hirschm{\"u}ller.
+\newblock Stereo processing by semiglobal matching and mutual information.
+\newblock \emph{IEEE TPAMI}, 30\penalty0 (2):\penalty0 328--341, 2008.
+
+\bibitem[Holm(1979)]{holm}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
+
+\bibitem[Howard et~al.(2020)Howard, Ramdas, McAuliffe, and Sekhon]{howard}
+Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
+\newblock Time-uniform {Chernoff} bounds via nonnegative supermartingales.
+\newblock \emph{Probability Surveys}, 17:\penalty0 257--317, 2020.
+
+\bibitem[Hu and Mordohai(2012)]{hu}
+Xiaoyan Hu and Philippos Mordohai.
+\newblock A quantitative evaluation of confidence measures for stereo vision.
+\newblock \emph{IEEE TPAMI}, 34\penalty0 (11):\penalty0 2121--2133, 2012.
+
+\bibitem[Huangfu and Hall(2018)]{huangfu}
+Q. Huangfu and J.~A.~J. Hall.
+\newblock Parallelizing the dual revised simplex method.
+\newblock \emph{Mathematical Programming Computation}, 10:\penalty0 119--142, 2018.
+
+\bibitem[Jones et~al.(2021)Jones, Sagawa, Koh, Kumar, and Liang]{jones}
+Erik Jones, Shiori Sagawa, Pang~Wei Koh, Ananya Kumar, and Percy Liang.
+\newblock Selective classification can magnify disparities across groups.
+\newblock In \emph{ICLR}, 2021.
+
+\bibitem[Kalan et~al.(2026)Kalan, Deng, and Hamidi]{kalan}
+Mohammadreza~M. Kalan, Yuyang Deng, and Sanaz Hamidi.
+\newblock Classification with abstention under class-conditional error constraints.
+\newblock \emph{arXiv:2609.22632}, 2026.
+
+\bibitem[Kondo(2005)]{kondo}
+Kentaro Kondo.
+\newblock The accurate optimal-success/error-rate calculations applied to the realizations of the reliable and short-period integer ambiguity resolution in carrier-phase {GPS/GNSS} positioning.
+\newblock \emph{arXiv:cs/0508008}, 2005.
+
+\bibitem[Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot, and Duchesnay]{sklearn}
+Fabian Pedregosa, Ga{\"e}l Varoquaux, Alexandre Gramfort, Vincent Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau, Matthieu Brucher, Matthieu Perrot, and {\'E}douard Duchesnay.
+\newblock Scikit-learn: Machine learning in {Python}.
+\newblock \emph{JMLR}, 12:\penalty0 2825--2830, 2011.
+
+\bibitem[Poggi et~al.(2017)Poggi, Tosi, and Mattoccia]{poggi}
+Matteo Poggi, Fabio Tosi, and Stefano Mattoccia.
+\newblock Quantitative evaluation of confidence measures in a machine learning world.
+\newblock In \emph{ICCV}, 2017.
+
+\bibitem[Regula et~al.(2024)Regula, Lami, and Wilde]{regula}
+Bartosz Regula, Ludovico Lami, and Mark~M. Wilde.
+\newblock Postselected quantum hypothesis testing.
+\newblock \emph{IEEE Transactions on Information Theory}, 70\penalty0 (5), 2024.
+
+\bibitem[Scharstein et~al.(2014)Scharstein, Hirschm{\"u}ller, Kitajima, Krathwohl, Ne{\v{s}}i{\'c}, Wang, and Westling]{mid}
+Daniel Scharstein, Heiko Hirschm{\"u}ller, York Kitajima, Greg Krathwohl, Nera Ne{\v{s}}i{\'c}, Xi Wang, and Porter Westling.
+\newblock High-resolution stereo datasets with subpixel-accurate ground truth.
+\newblock In \emph{GCPR}, 2014.
+
+\bibitem[Sch{\"o}ps et~al.(2017)Sch{\"o}ps, Sch{\"o}nberger, Galliani, Sattler, Schindler, Pollefeys, and Geiger]{eth}
+Thomas Sch{\"o}ps, Johannes~L. Sch{\"o}nberger, Silvano Galliani, Torsten Sattler, Konrad Schindler, Marc Pollefeys, and Andreas Geiger.
+\newblock A multi-view stereo benchmark with high-resolution images and multi-camera videos.
+\newblock In \emph{CVPR}, 2017.
+
+\bibitem[Tankovich et~al.(2021)Tankovich, H{\"a}ne, Zhang, Kowdle, Fanello, and Bouaziz]{hit}
+Vladimir Tankovich, Christian H{\"a}ne, Yinda Zhang, Adarsh Kowdle, Sean Fanello, and Sofien Bouaziz.
+\newblock {HITNet}: Hierarchical iterative tile refinement network for real-time stereo matching.
+\newblock In \emph{CVPR}, 2021.
+
+\bibitem[Teunissen(2003)]{teunissen}
+Peter J.~G. Teunissen.
+\newblock Integer aperture {GNSS} ambiguity resolution.
+\newblock \emph{Artificial Satellites}, 38\penalty0 (3):\penalty0 79--88, 2003.
+
+\bibitem[Waudby-Smith and Ramdas(2020)]{waudby}
+Ian Waudby-Smith and Aaditya Ramdas.
+\newblock Confidence sequences for sampling without replacement.
+\newblock In \emph{NeurIPS}, 2020.
+
+\end{thebibliography}

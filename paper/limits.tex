@@ -1,0 +1,82 @@
+\section{Coverage under state-wise error constraints}
+\label{sec:model}
+Let $k$ range over a finite set $K$ of possible correct matches. A rule outputs a label $J\in K$ or defers ($J=\bot$). Write $\prob_k$ for probability conditional on state $k$, including any randomization of the rule. Define
+\begin{equation}
+ c_k=\prob_k(J\ne\bot),\qquad f_k=\prob_k(J=k).
+\end{equation}
+For $0<\alpha<1$ and $b=(1-\alpha)^{-1}$, our target is
+\begin{equation}
+ V=\sup_{\text{rules}}\min_{k\in K}c_k
+ \quad\text{subject to}\quad c_k\le b f_k\quad(k\in K).
+ \label{eq:goal}
+\end{equation}
+For $c_k>0$ the constraint is exactly $1-f_k/c_k\le\alpha$. At zero coverage the linear constraint holds and conditional error is undefined. An optional state $\varnothing$ denotes a miss, for which we add $c_{\varnothing}\le\beta$ and exclude it from the minimum. Requiring the same conditional error bound there would force zero acceptance on every miss.
+
+\subsection{An idealized correspondence model}
+A repetitive pattern may leave several integer-period offsets compatible with local appearance. Suppose an independent estimate of the offset, expressed in periods, has additive Gaussian error. For a vector of offsets with fixed positive definite noise covariance, whitening gives
+\begin{equation}
+ X\sim\calN(k,I_m),\quad 
+ k\in K_R=\{l\in\Lambda:\norm{l}\le R\},
+\end{equation}
+where $\Lambda$ is a fixed full-rank lattice in $\bbR^m$. There is no miss in this model. The full observation is available, the dimension is fixed, and $V(R,\alpha)$ optimizes over all measurable randomized rules. The whitened radius measures the extent of the ambiguity in noise units.
+
+Define a decreasing lattice sum and a transition budget
+\begin{equation}
+ T(a)=\sum_{v\in\Lambda}e^{-a\norm{v}^2/2},\qquad
+ \alpha_*=1-1/T(1).
+ \label{eq:theta}
+\end{equation}
+On an unbounded lattice, the sum of likelihoods relative to a proposed site $l$ is at least $T(1)$ for every observation. Pairing $v$ with $-v$ gives this inequality, with equality at $X=l$. A finite boundary removes some of these competitors. The effect on the worst state extends all the way to the center.
+
+\begin{theorem}[Finite-range coverage]\label{thm:law}
+For every finite $R\ge0$ and every $\alpha>0$ in the stated range, $V(R,\alpha)>0$. As $R\to\infty$,
+\begin{align}
+ V(R,\alpha)&=\Theta(1) &&(\alpha>\alpha_*),\\
+ V(R,\alpha)&=\Theta(R^{-m}) &&(\alpha=\alpha_*).
+\end{align}
+If $0<\alpha<\alpha_*$, let $a_*>1$ solve $T(a_*)=b$. Then
+\begin{equation}
+ \lim_{R\to\infty}\frac{-\log V(R,\alpha)}{R^2}
+ =\frac{a_*(a_*-1)}{2}.
+ \label{eq:rate}
+\end{equation}
+\end{theorem}
+
+The sum converges locally uniformly for $a>0$ and decreases strictly to one, so the root is unique. We give the main steps here and all estimates in the supplement.
+
+\paragraph{Construction.}
+For $a\ge1$, return $l$ in a ball centered at $al$ of radius
+\begin{equation}
+ r_l=r\exp\left\{\frac{a(a-1)}{2m}(\norm{l}^2-R^2)\right\}
+ \label{eq:radii}
+\end{equation}
+and defer elsewhere. Choose $2r$ smaller than $a$ times the shortest lattice length. The shift improves separation but favors exterior sites unevenly. The volumes in Eq.~\eqref{eq:radii} cancel precisely this imbalance. With $\phi$ the standard Gaussian density, the relative masses at the centers satisfy
+\begin{equation}
+ \frac{r_l^m\phi(al-k)}{r_k^m\phi(ak-k)}
+ = e^{-a\norm{l-k}^2/2}.
+ \label{eq:cancel}
+\end{equation}
+For fixed $R$, choose $T(a)<b$ and shrink $r$. Integrating preserves the strict bound for all states. Above the transition one can use $a=1$ and a constant small radius. Below it take any $a>a_*$ and $r=R^{-2}$. The integrand varies by a factor $1+o(1)$ within every ball, and the smallest correct mass has exponential rate at most $a(a-1)/2$. At equality a shift $a=1+R^{-2}$ compensates the second-order integration error of a radius $\epsilon/R$ for small fixed $\epsilon>0$.
+
+\paragraph{Converse.}
+Let $p_l(x)$ be the probability of output $l$ and take nonnegative weights $w_k$. Put $G(x)=\sum_k w_k\phi(x-k)$. Every feasible rule satisfies
+\begin{equation}
+ 0\le\int\sum_l p_l(x)
+ [b w_l\phi(x-l)-G(x)]\,dx .
+ \label{eq:dual}
+\end{equation}
+Below the transition, take $1<a<a_*$ and $w_k=\exp(-(a-1)\norm{k}^2/2)$. Some fixed neighborhood of each interior site already contributes more than $b$ times its weighted likelihood to $G$, uniformly in $x$. In particular the site at zero incurs a negative term proportional to $f_0$. Completing the square places the maximizing weighted site near $x/a$. Thus positive terms can only occur for $\norm{x}\ge aR-O(1)$, where their integral has Gaussian exponent $a(a-1)/2$. Sending $a$ up to $a_*$ proves the matching rate.
+
+At equality, use a taper $w_l=(1-\norm{l}^2/R^2)_+^{m+2}$ and replace $b$ by $b+R^{-2}$ in the integral. This makes its lower bound proportional to $R^{m-2}\min_k c_k$. At depth $s$ from the boundary, pairing offsets bounds the positive part relative to the site's weighted density by $O(s^{-2})$ on a ball of radius $O(s^{-1})$ for sufficiently large $s$. The taper cancels the depth dependence on integration. The whole integral is $O(R^{-2})$, giving the critical order.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\linewidth]{fig/law.pdf}
+\caption{An offset observation with standard deviation 0.34 periods. (a) Correct decision mass under each density is shaded in color. Gray bands mark deferral. (b) Bounds on the optimal log coverage rate for $2L+1$ offsets. Both bounds approach the value in Eq.~\eqref{eq:rate} after scaling by $1/0.34^2$. The curves use Gaussian integrals and inequalities, independent of stereo data.}
+\label{fig:law}
+\end{figure*}
+
+\subsection{How costly is a wider search?}
+Take $Y=k+\calN(0,\sigma^2)$, $k=-L,\ldots,L$, with $\sigma=0.34$ and $\alpha=0.01$. Then $\alpha_*\simeq0.02578$. At $L=1$ the optimal rule returns zero for $|Y|<0.13344$ and the sign for $|Y|>1.00615$, deferring between these regions (Fig.~\ref{fig:law}a). Both error constraints up to symmetry bind. The minimum coverage is $30.84\%$, attained at zero, whereas the outer states each reach $49.78\%$. A pointwise dual certificate in the supplement establishes the threshold structure.
+
+In contrast, for growing $L$, $R=L/\sigma$ and $\Lambda=\sigma^{-1}\bbZ$. The rate per $L^2$ is $1.17742$. At $L=1024$ numerical lower and upper bounds on $-\log V/L^2$ are $1.17396$ and $1.17745$ (Fig.~\ref{fig:law}b). Positive coverage can thus have little operational value. The proof allows arbitrarily fine observation precision and exponentially small regions. Real scores have finite resolution. We next retain Eq.~\eqref{eq:goal} and replace the observation model by a finite table of score-dependent outcomes.

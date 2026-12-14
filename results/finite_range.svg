@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" font-family="Arial, sans-serif">
+<title>Finite integer decisions below and at the risk floor</title>
+<rect width="1080" height="470" fill="white"/>
+<text x="34" y="34" fill="#182d43" font-size="23" font-weight="700" text-anchor="start">What happens when the candidate range grows?</text>
+<text x="34" y="59" fill="#415769" font-size="15" font-weight="400" text-anchor="start">Gaussian noise SD 0.34 periods    /    integer candidates −L to L    /    conditional error controlled for every candidate</text>
+<text x="34" y="101" fill="#182d43" font-size="17" font-weight="700" text-anchor="start">A    Below the floor   ·   1% error limit</text>
+<text x="557" y="101" fill="#182d43" font-size="17" font-weight="700" text-anchor="start">B    At the floor   ·   2.578% error limit</text>
+<text x="34" y="125" fill="#415769" font-size="14" font-weight="400" text-anchor="start">Decay rate  −log(V) / L²</text>
+<text x="557" y="125" fill="#415769" font-size="14" font-weight="400" text-anchor="start">Worst-state coverage V   ·   logarithmic scale</text>
+<polygon points="82.000,346.999 141.000,275.557 200.000,243.229 259.000,228.301 318.000,221.213 377.000,217.777 436.000,216.087 495.000,215.251 495.000,214.413 436.000,214.395 377.000,214.328 318.000,214.085 259.000,213.203 200.000,210.041 141.000,198.836 82.000,159.632" fill="#e1f1f0" stroke="none" stroke-width="2.2"/>
+<line x1="82" y1="353.0" x2="495.0" y2="353.0" stroke="#d8e2e8" />
+<text x="72" y="357.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.6</text>
+<line x1="82" y1="305.0" x2="495.0" y2="305.0" stroke="#d8e2e8" />
+<text x="72" y="309.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.8</text>
+<line x1="82" y1="257.0" x2="495.0" y2="257.0" stroke="#d8e2e8" />
+<text x="72" y="261.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">1.0</text>
+<line x1="82" y1="209.0" x2="495.0" y2="209.0" stroke="#d8e2e8" />
+<text x="72" y="213.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">1.2</text>
+<line x1="82" y1="161.00000000000003" x2="495.0" y2="161.00000000000003" stroke="#d8e2e8" />
+<text x="72" y="165.00000000000003" fill="#415769" font-size="13" font-weight="400" text-anchor="end">1.4</text>
+<text x="82.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">8</text>
+<text x="141.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">16</text>
+<text x="200.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">32</text>
+<text x="259.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">64</text>
+<text x="318.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">128</text>
+<text x="377.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">256</text>
+<text x="436.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">512</text>
+<text x="495.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">1024</text>
+<text x="289" y="400" fill="#182d43" font-size="14" font-weight="400" text-anchor="middle">Candidate radius L</text>
+<polyline points="82.000,346.999 141.000,275.557 200.000,243.229 259.000,228.301 318.000,221.213 377.000,217.777 436.000,216.087 495.000,215.251" fill="none" stroke="#116e75" stroke-width="2.2"/>
+<polyline points="82.000,159.632 141.000,198.836 200.000,210.041 259.000,213.203 318.000,214.085 377.000,214.328 436.000,214.395 495.000,214.413" fill="none" stroke="#116e75" stroke-width="2.2"/>
+<line x1="82" y1="214.4194974687423" x2="495.0" y2="214.4194974687423" stroke="#b34723" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="491.0" y="201.4194974687423" fill="#b34723" font-size="14" font-weight="700" text-anchor="end">Limit 1.17742</text>
+<polygon points="616.000,286.072 675.000,301.391 734.000,316.736 793.000,332.086 852.000,347.438 911.000,362.790 970.000,378.143 1029.000,393.495 1029.000,286.087 970.000,270.757 911.000,255.450 852.000,240.190 793.000,225.025 734.000,210.056 675.000,195.480 616.000,181.613" fill="#e1f1f0" stroke="none" stroke-width="2.2"/>
+<line x1="616" y1="149.0" x2="1029.0" y2="149.0" stroke="#d8e2e8" />
+<text x="606" y="153.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">1</text>
+<line x1="616" y1="200.0" x2="1029.0" y2="200.0" stroke="#d8e2e8" />
+<text x="606" y="204.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.1</text>
+<line x1="616" y1="251.0" x2="1029.0" y2="251.0" stroke="#d8e2e8" />
+<text x="606" y="255.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.01</text>
+<line x1="616" y1="302.0" x2="1029.0" y2="302.0" stroke="#d8e2e8" />
+<text x="606" y="306.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.001</text>
+<line x1="616" y1="353.0" x2="1029.0" y2="353.0" stroke="#d8e2e8" />
+<text x="606" y="357.0" fill="#415769" font-size="13" font-weight="400" text-anchor="end">0.0001</text>
+<text x="616.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">8</text>
+<text x="675.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">16</text>
+<text x="734.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">32</text>
+<text x="793.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">64</text>
+<text x="852.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">128</text>
+<text x="911.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">256</text>
+<text x="970.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">512</text>
+<text x="1029.0" y="376" fill="#415769" font-size="13" font-weight="400" text-anchor="middle">1024</text>
+<text x="823" y="400" fill="#182d43" font-size="14" font-weight="400" text-anchor="middle">Candidate radius L</text>
+<polyline points="616.000,286.072 675.000,301.391 734.000,316.736 793.000,332.086 852.000,347.438 911.000,362.790 970.000,378.143 1029.000,393.495" fill="none" stroke="#116e75" stroke-width="2.2"/>
+<polyline points="616.000,181.613 675.000,195.480 734.000,210.056 793.000,225.025 852.000,240.190 911.000,255.450 970.000,270.757 1029.000,286.087" fill="none" stroke="#116e75" stroke-width="2.2"/>
+<circle cx="616.0" cy="285.4737468874856" r="4.3" fill="#b34723" stroke="white" stroke-width="1"/>
+<circle cx="675.0" cy="300.8079303270073" r="4.3" fill="#b34723" stroke="white" stroke-width="1"/>
+<circle cx="734.0" cy="316.1558705310847" r="4.3" fill="#b34723" stroke="white" stroke-width="1"/>
+<circle cx="793.0" cy="331.5072527289308" r="4.3" fill="#b34723" stroke="white" stroke-width="1"/>
+<line x1="34" y1="416" x2="1046" y2="416" stroke="#d8e2e8" />
+<rect x="43" y="432" width="26" height="14" fill="#e1f1f0" stroke="#116e75"/>
+<text x="81" y="444" fill="#182d43" font-size="14" font-weight="400" text-anchor="start">Analytic bounds</text>
+<line x1="270" y1="439" x2="304" y2="439" stroke="#b34723" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="315" y="444" fill="#182d43" font-size="14" font-weight="400" text-anchor="start">Predicted limit</text>
+<circle cx="569" cy="439" r="4" fill="#b34723"/>
+<text x="583" y="444" fill="#182d43" font-size="14" font-weight="400" text-anchor="start">Coverage of explicit intervals by direct integration</text>
+</svg>

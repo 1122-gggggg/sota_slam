@@ -1,0 +1,136 @@
+{
+  "seed": 2026,
+  "two_pass": [
+    {
+      "m": 1,
+      "tau": 0.5,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 7.9745222282890005,
+      "predicted": 3.342022488145052e-05,
+      "observed": 0.0001
+    },
+    {
+      "m": 16,
+      "tau": 0.5,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 7.998400479840056,
+      "predicted": 3.177844527640467e-05,
+      "observed": 0.0
+    },
+    {
+      "m": 1,
+      "tau": 2.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 1.9996001199600142,
+      "predicted": 0.15870363839946736,
+      "observed": 0.1618
+    },
+    {
+      "m": 16,
+      "tau": 2.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 1.9999750004687404,
+      "predicted": 0.1586582785277061,
+      "observed": 0.1592
+    },
+    {
+      "m": 1,
+      "tau": 4.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 0.9999500037496875,
+      "predicted": 0.30854633975408985,
+      "observed": 0.3098
+    },
+    {
+      "m": 16,
+      "tau": 4.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 0.9999968750146483,
+      "predicted": 0.30853808882569633,
+      "observed": 0.3064
+    },
+    {
+      "m": 1,
+      "tau": 8.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 0.49999375011718505,
+      "predicted": 0.4012948826327574,
+      "observed": 0.40615
+    },
+    {
+      "m": 16,
+      "tau": 8.0,
+      "sigma": 0.04,
+      "delta": 4.0,
+      "n": 20000,
+      "distance": 0.4999996093754578,
+      "predicted": 0.4012937498381062,
+      "observed": 0.4028
+    }
+  ],
+  "geometry_seed": 1000,
+  "warehouse": [
+    {
+      "anisotropy": 1,
+      "shift": "shared",
+      "trusted": false,
+      "distance": 20.319067401548683
+    },
+    {
+      "anisotropy": 1,
+      "shift": "shared",
+      "trusted": true,
+      "distance": 152.4234937727297
+    },
+    {
+      "anisotropy": 1,
+      "shift": "mixed",
+      "trusted": false,
+      "distance": 199.09944875115212
+    },
+    {
+      "anisotropy": 1,
+      "shift": "mixed",
+      "trusted": true,
+      "distance": 239.22455445780625
+    },
+    {
+      "anisotropy": 5,
+      "shift": "shared",
+      "trusted": false,
+      "distance": 5.359382797982767
+    },
+    {
+      "anisotropy": 5,
+      "shift": "shared",
+      "trusted": true,
+      "distance": 65.62170823224355
+    },
+    {
+      "anisotropy": 5,
+      "shift": "mixed",
+      "trusted": false,
+      "distance": 86.22155177485128
+    },
+    {
+      "anisotropy": 5,
+      "shift": "mixed",
+      "trusted": true,
+      "distance": 110.29241631069875
+    }
+  ]
+}

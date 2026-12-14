@@ -1,0 +1,119 @@
+\section{Proof of the finite-range law}
+We use the notation of Theorem 1 in the paper. The lattice, dimension and budget stay fixed as the whitened radius $R$ increases. The density $\phi$ is standard Gaussian in dimension $m$. Constants in comparisons may depend on the fixed parameters. For a randomized rule let $p_l(x)$ denote its conditional probability of outputting $l$ at observation $x$. We have $\sum_l p_l(x)\le1$ and
+\begin{align}
+ P_k(l)&=\int p_l(x)\phi(x-k)\,dx,\\
+ f_k&=P_k(k),\qquad c_k=\sum_l P_k(l).
+\end{align}
+The sums run over $K_R$ unless specified. We use the requirement $bf_k\ge c_k$ with $b=(1-\alpha)^{-1}$ at every site. No weighting of the constraints by a prior is required.
+
+\subsection{Lower bounds in all three regimes}
+Let $d>0$ be the shortest nonzero lattice length and $\omega_m$ the unit-ball volume. Use the decision balls of the paper with $2r<ad$ and $a\ge1$. For $U_l$ uniform on the radius-$r_l$ ball about zero put
+\begin{equation}
+ H_{kl}=\ex\exp\{- (al-k)\cdot U_l-\norm{U_l}^2/2\}.
+\end{equation}
+The probability of output $l$ under $k$ is $\omega_m r_l^m\phi(al-k)H_{kl}$. Expanding the square gives
+\begin{align}
+ \frac{P_k(l)}{P_k(k)}&=e^{-a\norm{l-k}^2/2}\frac{H_{kl}}{H_{kk}},\\
+ f_k&=\omega_m r^m\phi(0)H_{kk}\nonumber\\
+ &\quad\cdot\exp\!\left\{\frac{a-1}{2}(\norm{k}^2-aR^2)\right\}.
+ \label{eq:correct}
+\end{align}
+Fix any finite $R$. Choose $a>1$ with $T(a)<b$, possible since $T(a)\to1$. As $r\downarrow0$, all $H_{kl}$ approach one uniformly on the finite set. Summing the first expression proves feasibility for small $r$, and the second proves a strictly positive minimum. This argument also works for any nonempty finite subset inside the ball.
+
+For $\alpha<\alpha_*$ take fixed $a>a_*$ and $r=R^{-2}$ for large $R$. Since $\norm{al-k}\le(a+1)R$, the logarithm of the integrand defining $H_{kl}$ is uniformly $O(1/R)$. Hence feasibility holds eventually. Equation~\eqref{eq:correct} and $c_k\ge f_k$ give
+\begin{equation}
+ \limsup_{R\to\infty}(-\log V)/R^2\le a(a-1)/2.
+\end{equation}
+Let $a\downarrow a_*$. For $\alpha>\alpha_*$ take $a=1$. Now $H_{kl}/H_{kk}\le\exp(\norm{l-k}r+r^2/2)$. The product of this bound and the Gaussian lattice weight is summable uniformly over $0<r<\min(1,d/2)$. Dominated convergence gives a feasible fixed $r$ since $T(1)<b$. The minimum correct mass is then constant.
+
+For $\alpha=\alpha_*$, set $a=1+R^{-2}$, $r=\epsilon/R$ and $v=l-k\ne0$. For $R\ge\max(1,1/d)$,
+\begin{equation}
+ \norm{al-k}\le\norm{v}+1/R\le2\norm{v}.
+\end{equation}
+By symmetry of $U_l$ and $\cosh z\le e^{z^2/2}$, $H_{kl}\le\exp(2r^2\norm{v}^2)$. Symmetry also gives $H_{kk}\ge\exp(-r^2/2)$. Choose a fixed positive $\epsilon$ with
+\begin{equation}
+ \epsilon^2\left(2+\frac{1}{2d^2}\right)<1/2.
+\end{equation}
+For all large $R$ the balls are disjoint and the wrong-to-correct ratios are bounded by $e^{-\norm{v}^2/2}$. Summing proves $c_k/f_k\le T(1)=b$. Equation~\eqref{eq:correct} gives $\min_k f_k\gtrsim R^{-m}$.
+
+\subsection{Exponential converse}
+For any $w_k\ge0$, let $G(x)=\sum_k w_k\phi(x-k)$. Feasibility implies
+\begin{align}
+ 0&\le\sum_k w_k(bf_k-c_k)\nonumber\\
+ &=\int\sum_l p_l(x)[bw_l\phi(x-l)-G(x)]\,dx.
+ \label{eq:payoff}
+\end{align}
+Take $1<a<a_*$, $w_k=\exp(-(a-1)\norm{k}^2/2)$. Choose a fixed $h$ with $T_h(a)=\sum_{v\in\Lambda:\norm{v}\le h}e^{-a\norm{v}^2/2}>b$. For $\norm{l}\le R-h$,
+\begin{align}
+ \frac{G(x)}{w_l\phi(x-l)}
+ &\ge\sum_{\norm{v}\le h}e^{-a\norm{v}^2/2+v\cdot(x-al)}\nonumber\\
+ &\ge T_h(a)
+\end{align}
+by pairing $v$ and $-v$. In particular the integrated contribution from $l=0$ is at most $-(T_h(a)-b)f_0$. Completing the square gives
+\begin{align}
+ w_l\phi(x-l)&=\phi(0)\exp\!\left(-\frac{a-1}{2a}\norm{x}^2\right)\nonumber\\
+ &\quad\cdot\exp\!\left(-\frac a2\norm{l-x/a}^2\right).
+\end{align}
+Let $\rho$ be a covering radius of $\Lambda$. If $\norm{x}\le a(R-h-\rho)$ a closest lattice point to $x/a$ lies in $K_{R-h}$. Its weighted density is maximal and its bracket in Eq.~\eqref{eq:payoff} is nonpositive. Every other bracket is therefore nonpositive there. Outside this region the total of the positive terms is bounded by $b\phi(0)e^{-(a-1)\norm{x}^2/(2a)}$ since the decision probabilities sum to at most one. For $R\ge h+\rho$, write $z=\sqrt{a(a-1)}(R-h-\rho)$. Integrating and using $\min c_k\le c_0\le bf_0$ yields
+\begin{equation}
+ V\le\frac{b^2}{T_h(a)-b}
+ \left(\frac{a}{a-1}\right)^{m/2}\prob(\chi_m\ge z),
+\end{equation}
+where $\chi_m$ is the norm of a standard Gaussian. Its log tail is $-z^2/2+O(\log z)$ as $z\to\infty$. The lower limit of the rate is at least $a(a-1)/2$. Let $a\uparrow a_*$.
+
+\subsection{Critical converse}
+At $b=T(1)$ put $\eta=R^{-2}$ and $w_l=(1-\norm{l}^2/R^2)_+^{m+2}$. For $w_l>0$ write $Q_l(u)=G(l+u)/(w_l\phi(u))$. We have
+\begin{align}
+ \frac{\eta}{b}(\min_k c_k)\sum_k w_k
+ &\le \sum_k w_k((b+\eta)f_k-c_k)\nonumber\\
+ &\le\sum_{l:w_l>0}w_l I_l,\label{eq:taper}\\
+ I_l&=\int\phi(u)[b+\eta-Q_l(u)]_+\,du.\nonumber
+\end{align}
+The first inequality uses feasibility and $f_k\ge c_k/b$. The second drops negative contributions and uses $p_l\le1$.
+
+Put $s=R-\norm{l}$ and $g_l=\nabla\log w(l)$ using the continuous extension of the weights. On the radius-$s/2$ ball about $l$, differentiating $\log w$ gives
+\begin{equation}
+ -(m+2)\left(\frac{2I_m}{R^2-\norm{x}^2}
+ +\frac{4xx^\top}{(R^2-\norm{x}^2)^2}\right)
+\end{equation}
+for its Hessian. Its norm is bounded by $2A/s^2$ for a constant $A$, as $R^2-\norm{x}^2\ge Rs/2$. A Taylor lower bound on the log weight ratio and symmetric pairing give
+\begin{align}
+ Q_l(u)&\ge\sum_{\norm{v}\le s/2}e^{-\norm{v}^2/2-A\norm{v}^2/s^2}
+ \cosh\big(v\cdot(u+g_l)\big)\nonumber\\
+ &\ge b-B/s^2+D\norm{u+g_l}^2
+ \label{eq:curvature}
+\end{align}
+for constants $B,D>0$ and $s\ge s_0$ large enough. Indeed, the missing Gaussian tail is at most $4s^{-2}\sum_v\norm{v}^2 e^{-\norm{v}^2/2}$. The exponential penalty costs at most $A/s^2$ times the same second moment. Choose $s_0$ to include a lattice basis in the sum. The corresponding weights are bounded below by positive constants. The quadratic terms of $\cosh$ along these basis vectors give a positive definite form.
+
+As $\eta\le s^{-2}$, the positive part in $I_l$ has height $O(s^{-2})$ and is supported in a ball of radius $O(s^{-1})$ by Eq.~\eqref{eq:curvature}. Bounding the Gaussian density by its maximum gives $I_l=O(s^{-m-2})$. Since $w_l\le(2s/R)^{m+2}$, each weighted term is $O(R^{-m-2})$. For $0<s<s_0$ use $I_l\le b+\eta$ with the same weight estimate. The ball contains $O(R^m)$ lattice points and $\sum_k w_k\asymp R^m$, the lower bound following from the points inside $R/2$. Thus the last sum in Eq.~\eqref{eq:taper} is $O(R^{-2})$. Dividing by the left prefactor proves $\min_k c_k=O(R^{-m})$ uniformly over rules. Together with the construction and the trivial bound $V\le1$ this completes Theorem 1. \hfill$\square$
+
+\section{A rational three-state certificate}
+Let $\sigma=0.34$, $\alpha=0.01$, $\xi=\alpha/(1-\alpha)=1/99$ and $Q(z)=\prob(\calN(0,\sigma^2)>z)$. Consider a central gate $|y|<a$ and exterior gates $|y|>t$ returning the sign, with $0<a<t$. Write $e_k=c_k-f_k$. By symmetry we need four masses,
+\begin{align}
+ f_0&=1-2Q(a),\quad e_0=2Q(t),\quad f_1=Q(t-1),\\
+ e_1&=Q(1-a)-Q(1+a)+Q(1+t).\nonumber
+\end{align}
+Solving $e_i=\xi f_i$ for both states numerically gives $a\simeq0.133440425285$ and $t\simeq1.006149988236$. The following enclosure does not require an exact root.
+
+For any feasible rule and $u,v\ge0$ an upper bound on the minimum coverage is
+\begin{equation}
+ c_0+u(\xi f_0-e_0)+v\sum_{k=\pm1}(\xi f_k-e_k).
+ \label{eq:three}
+\end{equation}
+Maximize this functional pointwise, dividing by the density of state zero. Put $A(y)=\exp((y-1/2)/\sigma^2)$. On $y\ge0$ the score of $+1$ dominates that of $-1$. The remaining scores are
+\begin{align}
+ S_0&=1+u\xi-v[A(y)+A(-y)],\\
+ S_+&=1-u+v[\xi A(y)-A(-y)],\qquad S_\bot=0.
+\end{align}
+Choose the two displayed numerical cutoffs as exact terminating decimals for the dual, and set
+\begin{align}
+ G&=\xi A(t)-A(-t),\qquad u=1+vG,\\
+ v&=(1+\xi)/(A(a)+A(-a)-\xi G).
+\end{align}
+We obtain $u\simeq22.4023$, $v\simeq26.5800$. The central score decreases through zero at $a$, the exterior score increases through zero at $t$, and reflection handles the other half-line. Thus the gate specified by the dual cutoffs maximizes Eq.~\eqref{eq:three} over all rules, including randomized ones. Its value is an upper bound even if that gate is infeasible. If both error constraints bind with $c_1\ge c_0$ and these signs hold, the corresponding gate is optimal.
+
+For a feasible lower bound we use $a=0.133440425185$ and $t=1.006149988312$. Both feasibility inequalities hold strictly and $c_1>c_0$. Evaluating the lower and upper bounds with outward rounding gives
+\begin{equation}
+ 0.30837412618 < V < 0.30837412642 .
+\end{equation}
+The script \emph{exact\_gate.py} uses rational arithmetic. It encloses $\pi$ via $16\arctan(1/5)-4\arctan(1/239)$ using 40 terms and the first omitted term, and encloses the square root by integer square roots. For $x\in[0,18]$ it brackets $e^{-x}$ by partial sums of degrees 119 and 120. The series tail is alternating with decreasing magnitudes there. Integrating the corresponding expansion for $e^{-xu^2}$ on $[0,1]$ adds a factor $1/(2j+1)$ at degree $j$ and bounds the Gaussian CDF. All numerical arguments are checked against the range. The other numerical experiments use floating point.

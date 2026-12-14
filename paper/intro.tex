@@ -1,0 +1,38 @@
+\begin{abstract}
+A stereo matcher can achieve a low error rate by accepting almost exclusively when the correct disparity occupies a favored position in its candidate list. We ask how often it can decide for \emph{each} possible position, with an error budget conditional on deciding in that state. We give two answers. For Gaussian offset observations on a finite lattice, every positive budget permits positive worst-state coverage. As the search radius grows, optimal coverage exhibits constant, polynomial and exponential regimes. We derive the critical order and the exact subcritical exponent. For arbitrary frozen image scores, we audit random queries and optimize a mixture of thresholds for each predicted position. Simultaneous count bounds certify coverage and risk on the unaudited remainder, including a separate constraint for missing candidates. On 254,559 queries from Middlebury and ETH3D, with half audited in expectation and 10\% budgets, separate thresholds raise mean minimum coverage from 22.01\% to 34.00\% and from 49.35\% to 57.01\%, respectively. Constraining the lower bound on average coverage retains gains of 7.31 and 5.98 percentage points, and simultaneous prefix bounds cut the labels needed to certify target worst-slot coverage by $1.75\times$--$2.33\times$ relative to multiple-testing and without-replacement baselines. These guarantees concern a fixed pool and can fail on individual images.
+\end{abstract}
+
+\section{Introduction}
+Consider the three disparity proposals in Fig.~\ref{fig:piano}.
+A wrong patch has normalized cross-correlation (NCC) above 0.98.
+A confidence filter may learn to reject this case. Over a collection of images, however, it may also reject nearly every case in which a particular alternative is correct. A single overall risk--coverage curve does not identify which possibilities have effectively disappeared from the reconstruction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\linewidth]{fig/piano.pdf}
+\caption{A query at $(248,255)$ in Middlebury Piano~\cite{mid}. The reference disparity is 22.92 pixels. The first proposal (circle) is within one pixel. The middle proposal (cross) wins by NCC. The bottom row shows $25\times25$ neighborhoods around the $9\times9$ matching windows.}
+\label{fig:piano}
+\end{figure}
+
+We study the decision after proposal generation. Sort the proposals by increasing disparity. A \emph{state} records which slot contains a correct match, with a separate state for a miss. This partition has a geometric interpretation. With three proposals, the first and last slots represent opposite ends of the proposed depth ordering. It also survives a change of confidence score. A state is latent when the matcher decides. Penalizing errors per predicted slot would answer a different question, since the matcher controls its predictions.
+
+We require that, for every in-list state, the fraction of decisions that are wrong stays within budget. We maximize the smallest probability of deciding across these states. This protects against abandoning one alternative to improve performance on the others. There is a second failure mode. On a query with no correct proposal, any commitment is wrong. We separately limit how often the matcher accepts such queries.
+
+Two obstacles arise. First, even with a known observation model, a stringent accuracy requirement can drive coverage close to zero. For an idealized repetitive pattern with noisy offset evidence, we show how the size of the finite search range determines this loss. Moving decision regions outward and varying their volumes gives feasible rules that a translation-invariant construction would miss. A weighted converse shows exactly how expensive this freedom becomes with increasing range.
+
+Second, appearance scores seldom come with known state-conditional distributions. We address this obstacle for a batch of already acquired images, as in offline matching with a label budget. We derive a simultaneous interval for the best minimum coverage in a family of monotone policies. The lower endpoint comes with an implementable randomized policy. An audit label can inform many candidate thresholds without a separate statistical penalty for each threshold.
+
+The two analyses share a constrained decision problem. The first characterizes its optimum over all observations in a specified noise model. The second bounds its optimum over policies acting on arbitrary fixed scores. We test the latter on real images, including a comparison at a common lower bound on average coverage and a study of failures across scenes.
+
+\section{Related work}
+\paragraph{Stereo confidence.}
+Classical confidence measures evaluate peak strength, ambiguity and consistency~\cite{hu}. Learned confidence and predictive error distributions use further image evidence~\cite{poggi,chen}. Such scores can rank proposed matches for our method. We keep the proposals and score fixed when measuring the effect of a policy. Our evaluation targets the probability of retaining a match conditional on the true proposal position. It complements dense disparity error and global sparsification measures.
+
+\paragraph{Selection and conditional error.}
+Optimal reject-option strategies characterize randomized selection under aggregate risk criteria~\cite{franc}. Selective classification can magnify disparities across groups~\cite{jones}. Class-conditional constraints can also bound the probability of a wrong decision given the class~\cite{kalan}. Conditioning further on acceptance changes the constraint from a bound on an error mass to a bound on its ratio to coverage. Postselected discrimination studies such ratios and acceptance, including for two quantum states~\cite{regula,gupta}. We impose a common prescribed budget on each state and optimize the worst acceptance probability over many alternatives.
+
+\paragraph{Integer decisions.}
+Integer aperture estimation permits undecided outcomes~\cite{teunissen}. Kondo~\cite{kondo} analyzes posterior thresholds for Gaussian integer ambiguities. These results motivate our lattice model. In that model the largest normalized likelihood at a lattice center involves a Gaussian lattice sum. We study how the same sum controls finite-range minimax coverage when decision regions can vary across sites and no prior is imposed.
+
+\paragraph{Calibration.}
+Risk calibration by testing candidate predictors~\cite{learn} and time-uniform bounds based on nonnegative supermartingales~\cite{howard} provide tools for adaptive selection. Finite-population confidence sequences also support sampling without replacement~\cite{waudby}. Here independent audit coins act on a fixed population. The sequence index is the rank within a latent confusion-table cell. We invert a bound on the number audited to bound the number left, then optimize an entire policy on that event.

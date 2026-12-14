@@ -1,0 +1,4284 @@
+[
+  {
+    "seed": 10000,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.054737581926104076,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05473758188912677,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10037,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06572267332189832,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0657226733223365,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10074,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.2540869626516027,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08050239412398225,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10111,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.24679541264919402,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09317845478170644,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10148,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11033901171261101,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.11033901171007819,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10185,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07309975779225006,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07299718610647016,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10222,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.0491192653356975,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.04970864073876545,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10259,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09695120346763396,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09695120346440764,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10296,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.13595912565238777,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.13609572261829753,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10333,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05911012048030163,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05956293094471747,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10370,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09663656806720386,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06732810617716066,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10407,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.2429517353388984,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06329012604378643,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10444,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09860721592345514,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09860721610844726,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10481,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11845191250204058,
+      "success": true,
+      "inlier_recall": 0.1875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0912847876978041,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10518,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09057107506721139,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09057107605055162,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10555,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1943611724163544,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.052381233570689946,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10592,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.10294742332382152,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1029474234332086,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10629,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.10431644388042176,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07142629319554251,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10666,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07202620079738045,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07052727463850669,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10703,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07912729780783093,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07912729783538135,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10740,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1685623751165056,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07490841490020148,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10777,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.13284088512851366,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09413531867536439,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10814,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1307088596535497,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06886896871673319,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10851,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07018133981608858,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07973301832670879,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10888,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08279699233118797,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08178153179807188,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10925,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09648399887237527,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09648399887098752,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10962,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.24644227244383637,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06906809094288453,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10999,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.2344282908357194,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09067980422559546,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11036,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06391118674486418,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06391118659823333,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11073,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.33934422574816886,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07251145491860984,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11110,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1041657343848304,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.10416573431356863,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11147,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.14772734765368134,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08955039184461058,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11184,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07087925837226909,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07087925860191473,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11221,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07503888149066294,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07114715997130852,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11258,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05087925709508228,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05087925709439359,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11295,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06687911545554338,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.066879115466982,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11332,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1544660205074915,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0657635931071548,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11369,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.17251243564492633,
+      "success": true,
+      "inlier_recall": 0.125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06675237035099067,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11406,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08186380043386084,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08271698713791328,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11443,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11087031102719969,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.11087031102582942,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11480,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.4454599897770896,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0980945411235708,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11517,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.24088748687257275,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07487948683627942,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11554,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05100118133143079,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.051001178923526166,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11591,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09143823823242023,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09143823888637495,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11628,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11870837374664685,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08125384320944193,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11665,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07717089766873472,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0771708977392552,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11702,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.0770418905160901,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07704189051387024,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11739,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.074805674666213,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07392355823233274,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11776,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07722286386869674,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07722286391282694,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11813,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.13281291258223699,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08680673253175063,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11850,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.21147812132012545,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07843969608955917,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11887,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.19849591083190415,
+      "success": true,
+      "inlier_recall": 0.125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06937797687450657,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11924,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08309331962575656,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08309331962036923,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11961,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06382269535114185,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06382269595385223,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11998,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05524205847423971,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05524205864865384,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12035,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06169613548452234,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.061696135514217654,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12072,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06860425912928218,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06799252363033076,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12109,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1833767041902043,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09267580761608224,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12146,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08191600501575326,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08190333867068313,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12183,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.22509668855305912,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09310754684104317,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12220,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.26393260920092704,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0775712382360992,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12257,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08309938245817211,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07021762791544775,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12294,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.0928529443301419,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06639569625640213,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12331,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.12333804341998283,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.12333804337267748,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12368,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07839001160146973,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07839001129948041,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12405,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.053367375778443214,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.053367375909681956,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12442,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.15348211416230184,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07143803804981654,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12479,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07402289505918065,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07402289649685166,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12516,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05834030135044466,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05834030135044528,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12553,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08328515840992205,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0838410243191776,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12590,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.416688325223181,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.059030722496674966,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12627,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09147217094181918,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09147217094329592,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12664,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06321072029000284,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06210052312668825,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12701,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.10139888465254114,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.10139888500652038,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12738,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.18723063215714653,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.12855296752591097,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12775,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05857889553690725,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05857889553456929,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12812,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08434837784443089,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08434837784935369,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12849,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.09103834781914555,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08588280241558165,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12886,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.05415224785028847,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05384019764182706,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12923,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08339067894456126,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06597273435488672,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12960,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08681319174467421,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08681319174570593,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12997,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07480146695850391,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07480146698186722,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13034,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.056603247465214446,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.056603247463633835,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13071,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.20502146048732903,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07289522810728616,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13108,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.156279355541862,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06348158512101766,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13145,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06458876332623116,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06458876315879228,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13182,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11292650511885714,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.11292650503456404,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13219,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.0795457324790386,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07908898553509754,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13256,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.062362321082579816,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0623623210584576,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13293,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.2597198889625817,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.09016209647670008,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13330,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.14114925536165246,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.07223762025021226,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13367,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11222705174281836,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.05388372098190276,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13404,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.1194400779835553,
+      "success": true,
+      "inlier_recall": 0.0625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0560828043168996,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13441,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.07855515294498071,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0785551528638826,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13478,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.08578509682488723,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08578509682562392,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13515,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06317710225705993,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06236215305284011,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13552,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.18908715501189255,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.0762211622010658,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13589,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.06378023421420588,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.06381060473630162,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13626,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11877716405700504,
+      "success": true,
+      "inlier_recall": 0.0,
+      "outlier_precision": 0.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.08037234062698768,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13663,
+    "anisotropy": 1,
+    "shared": {
+      "ate_rmse": 0.11255131148017337,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.11026123670655817,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10000,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.15979095405570007,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.13500200328009757,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10037,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.20592260931025083,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.19309088831948826,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10074,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0825428544505846,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.5833333333333334,
+      "false_positive_rate": 0.45454545454545453,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          46
+        ],
+        [
+          5,
+          47
+        ],
+        [
+          7,
+          47
+        ],
+        [
+          7,
+          48
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.2045536896281545,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10111,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17717503674943128,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16373505690876694,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10148,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2320645533053224,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20117239257371683,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10185,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.21720501039427928,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20914473399392886,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10222,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.15649048128720966,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15020261199899207,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10259,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8146748563226583,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.8571428571428571,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.25551047542424343,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10296,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.6659487341571017,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.8571428571428571,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.2417686892753675,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10333,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.722756409021782,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16726711618911652,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10370,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.113479189006401,
+      "success": false,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 0.8333333333333334,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.22708248820904764,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10407,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16793714311959484,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16762231667778,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10444,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.20869817592027076,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21209873478818436,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10481,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8276388524630531,
+      "success": false,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 0.9,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.1590780837977537,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10518,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2780705438566394,
+      "success": true,
+      "inlier_recall": 0.1875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21359972855306558,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10555,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2218290962692556,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.14505288569953842,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10592,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.23208164656512903,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20901928233758169,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10629,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.23089935278665796,
+      "success": true,
+      "inlier_recall": 0.125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20335960997873737,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10666,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.22086364007954565,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.22023784627353765,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10703,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0884430216413714,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.7,
+      "false_positive_rate": 0.2727272727272727,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ],
+        [
+          7,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.21480546859870384,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10740,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.29431492410044224,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2564916095474545,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10777,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.21042585760513052,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21607444550259006,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10814,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.7049676954203632,
+      "success": false,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 0.8181818181818182,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.1719344384918263,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10851,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.1171018079087158,
+      "success": false,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 0.7142857142857143,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          3,
+          46
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.12611276342053154,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10888,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.18185156233240365,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2171269948427836,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10925,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2751676433750255,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2522264607421884,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10962,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.19647772191770144,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.19185631827927113,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 10999,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.21758703671137716,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21726907665795545,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11036,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.19270390283701758,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1928801543576494,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11073,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17311948373323738,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1622139614997891,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11110,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.716490042143213,
+      "success": false,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 0.9,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.19861704069898817,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11147,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2337144619842063,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20936715376964343,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11184,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.9745911556835742,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.875,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16950427981081817,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11221,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16275478886770134,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16052092736315715,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11258,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.1169837286444388,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.8571428571428571,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.19441261390267564,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11295,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.7080777767016609,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.875,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.19883162525328874,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11332,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.059927811515498,
+      "success": false,
+      "inlier_recall": 0.625,
+      "outlier_precision": 0.7692307692307693,
+      "false_positive_rate": 0.2727272727272727,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ],
+        [
+          7,
+          48
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.1637721085818635,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11369,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.23993526516780483,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21001285134117909,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11406,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.23599522710476895,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2485820871100484,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11443,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.22910628047116724,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20306240146242363,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11480,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.22387730964749092,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21243328591778998,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11517,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.26656885581722894,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20540141816291377,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11554,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17884985106943194,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15233541050180488,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11591,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17484895493563204,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.17373470096701915,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11628,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0140056219089857,
+      "success": false,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 0.8181818181818182,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          5,
+          46
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.18556560979953102,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11665,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.18295797765316105,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16880034158032084,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11702,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2016839787507215,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1975506621550225,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11739,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8663796220637788,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.875,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.17886553869209612,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11776,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.21013321080555403,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2281141896036448,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11813,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.02339781605554,
+      "success": false,
+      "inlier_recall": 0.25,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.2658544912792458,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11850,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.6710830625423005,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.13354725395010328,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11887,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.1315499376283604,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.7272727272727273,
+      "false_positive_rate": 0.2727272727272727,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          46
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.18310290328465806,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11924,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.24519931267535477,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20224196894691748,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11961,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17764667647934887,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.18222739003728788,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 11998,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.7242047892597353,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.14576798451465162,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12035,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2131368032232935,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.20615368542509763,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12072,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.7181568162824761,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.15593415757232812,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12109,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0637619678298826,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.875,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16494966939350908,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12146,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16100556428214902,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.18377736712002918,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12183,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2476932469512041,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2387641089785119,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12220,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.1937634469289205,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.17618606930392292,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12257,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.19492113702566674,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.18731709180334966,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12294,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8862255528549754,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.75,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.17793797167772987,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12331,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.19904203114305236,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.19356711631515347,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12368,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17096514228681084,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15459561634739147,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12405,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17158897397170547,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15523210070096075,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12442,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.22303258790304337,
+      "success": true,
+      "inlier_recall": 0.25,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15469280362583385,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12479,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2784651260902802,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16690750355119865,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12516,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16202132752095558,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.16938436681087776,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12553,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.25215793167820233,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.24758445636163356,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12590,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.18078617781540862,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1737765291734447,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12627,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.31553249563242947,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.2348059641663855,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12664,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.19404035276532658,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.18631854385257157,
+      "success": true,
+      "inlier_recall": 0.75,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12701,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.20937141951008223,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.21342802196065244,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12738,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.9787879151548711,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.8571428571428571,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.21287869836273227,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12775,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8873563598800657,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.14626058887788185,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12812,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.019877165174367,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.6666666666666666,
+      "false_positive_rate": 0.2727272727272727,
+      "accepted_false": [
+        [
+          4,
+          46
+        ],
+        [
+          3,
+          46
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.2410987806678136,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12849,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.6357012686190255,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.875,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.1576301808200068,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12886,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.1581426876000119,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.12988433527933557,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12923,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.2135359918622513,
+      "success": true,
+      "inlier_recall": 0.5,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.19949897675236472,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12960,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.24231148939698258,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.22471288037635886,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 12997,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16734991834292928,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15105656396038564,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13034,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.1677215861123295,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15578587434053856,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13071,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.1480478970846018,
+      "success": false,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 0.8181818181818182,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16731952074472098,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13108,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0388689203455443,
+      "success": false,
+      "inlier_recall": 0.375,
+      "outlier_precision": 0.8571428571428571,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.14873210284760624,
+      "success": true,
+      "inlier_recall": 0.875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13145,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.9312562538207962,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16762146205281656,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13182,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.31608216944975387,
+      "success": true,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1918241287396756,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13219,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.16973686719086556,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.15600627566553366,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13256,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.1665327332200952,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.13928193871420316,
+      "success": true,
+      "inlier_recall": 1.0,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13293,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.033921964712981,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.18478283043952073,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13330,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.8775515858848328,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          7,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.16727526032736623,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13367,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.6431758170588383,
+      "success": false,
+      "inlier_recall": 0.5,
+      "outlier_precision": 0.8888888888888888,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          6,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.15642744524035476,
+      "success": true,
+      "inlier_recall": 0.9375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13404,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.1806924588818637,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.14659618619524364,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13441,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.20316064615070697,
+      "success": true,
+      "inlier_recall": 0.5625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.1899629344262764,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13478,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.17349423010550155,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.18218011950591903,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13515,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.1933392281944721,
+      "success": false,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 0.7777777777777778,
+      "false_positive_rate": 0.18181818181818182,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          5,
+          46
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.24507928470910822,
+      "success": true,
+      "inlier_recall": 0.8125,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13552,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.2904267974976138,
+      "success": false,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 0.625,
+      "false_positive_rate": 0.2727272727272727,
+      "accepted_false": [
+        [
+          6,
+          47
+        ],
+        [
+          3,
+          46
+        ],
+        [
+          7,
+          48
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.17605549407313892,
+      "success": true,
+      "inlier_recall": 0.4375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13589,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.0605947331530023,
+      "success": false,
+      "inlier_recall": 0.3125,
+      "outlier_precision": 0.8333333333333334,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          5,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.15242827483371527,
+      "success": true,
+      "inlier_recall": 0.6875,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  },
+  {
+    "seed": 13626,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 1.256106464688888,
+      "success": false,
+      "inlier_recall": 0.25,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          7,
+          47
+        ]
+      ]
+    },
+    "mixed": {
+      "ate_rmse": 0.9880952835378065,
+      "success": false,
+      "inlier_recall": 0.25,
+      "outlier_precision": 0.8,
+      "false_positive_rate": 0.09090909090909091,
+      "accepted_false": [
+        [
+          8,
+          48
+        ]
+      ]
+    }
+  },
+  {
+    "seed": 13663,
+    "anisotropy": 5,
+    "shared": {
+      "ate_rmse": 0.24785694703557926,
+      "success": true,
+      "inlier_recall": 0.375,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    },
+    "mixed": {
+      "ate_rmse": 0.22036912570279077,
+      "success": true,
+      "inlier_recall": 0.625,
+      "outlier_precision": 1.0,
+      "false_positive_rate": 0.0,
+      "accepted_false": []
+    }
+  }
+]

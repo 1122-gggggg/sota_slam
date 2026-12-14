@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 463" font-family="Arial, sans-serif">
+<title>Conditional risk and the upper bound on joint coverage</title>
+<rect width="1000" height="463" fill="white"/>
+<text x="38" y="35" fill="#142e42" font-size="24" text-anchor="start" font-weight="700">How often can a full decision be made?</text>
+<text x="38" y="62" fill="#466077" font-size="15" text-anchor="start" font-weight="400">4 m period   /   0.85 m local noise   /   1.20 m shared drift   /   1% conditional error limit</text>
+<text x="38" y="104" fill="#142e42" font-size="17" text-anchor="start" font-weight="700">A    Infimum of conditional error</text>
+<text x="529" y="104" fill="#142e42" font-size="17" text-anchor="start" font-weight="700">B    Upper bound on decision probability</text>
+<rect x="138.7" width="249.60000000000002" y="145" height="220" fill="#e5f4f3"/>
+<line x1="88" x2="478" y1="365.0" y2="365.0" stroke="#dce3e6" />
+<text x="78" y="369.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">0.96%</text>
+<line x1="88" x2="478" y1="333.57142857142856" y2="333.57142857142856" stroke="#dce3e6" />
+<text x="78" y="337.57142857142856" fill="#466077" font-size="13" text-anchor="end" font-weight="400">0.98%</text>
+<line x1="88" x2="478" y1="302.1428571428571" y2="302.1428571428571" stroke="#dce3e6" />
+<text x="78" y="306.1428571428571" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.00%</text>
+<line x1="88" x2="478" y1="270.71428571428567" y2="270.71428571428567" stroke="#dce3e6" />
+<text x="78" y="274.71428571428567" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.02%</text>
+<line x1="88" x2="478" y1="239.2857142857142" y2="239.2857142857142" stroke="#dce3e6" />
+<text x="78" y="243.2857142857142" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.04%</text>
+<line x1="88" x2="478" y1="207.85714285714272" y2="207.85714285714272" stroke="#dce3e6" />
+<text x="78" y="211.85714285714272" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.06%</text>
+<line x1="88" x2="478" y1="176.42857142857127" y2="176.42857142857127" stroke="#dce3e6" />
+<text x="78" y="180.42857142857127" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.08%</text>
+<line x1="88" x2="478" y1="144.99999999999983" y2="144.99999999999983" stroke="#dce3e6" />
+<text x="78" y="148.99999999999983" fill="#466077" font-size="13" text-anchor="end" font-weight="400">1.10%</text>
+<line x1="88.0" x2="88.0" y1="365" y2="370" stroke="#466077" />
+<text x="88.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<line x1="142.6" x2="142.6" y1="365" y2="370" stroke="#466077" />
+<text x="142.6" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">17</text>
+<line x1="228.4" x2="228.4" y1="365" y2="370" stroke="#466077" />
+<text x="228.4" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">28</text>
+<line x1="322.0" x2="322.0" y1="365" y2="370" stroke="#466077" />
+<text x="322.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">40</text>
+<line x1="384.4" x2="384.4" y1="365" y2="370" stroke="#466077" />
+<text x="384.4" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">48</text>
+<line x1="478.0" x2="478.0" y1="365" y2="370" stroke="#466077" />
+<text x="478.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">60</text>
+<text x="283" y="409" fill="#142e42" font-size="14" text-anchor="middle" font-weight="400">Number of loop closures per decision</text>
+<line x1="88" x2="478" y1="302.1428571428571" y2="302.1428571428571" stroke="#b34424" stroke-dasharray="5 4" stroke-width="1.8"/>
+<text x="259.6" y="135" fill="#006f73" font-size="13" text-anchor="middle" font-weight="400">Positive coverage possible</text>
+<circle cx="142.6" cy="306.50852469448375" r="3.7" fill="#006f73"/>
+<circle cx="228.4" cy="345.1721387629504" r="3.7" fill="#006f73"/>
+<circle cx="384.4" cy="305.3426597109912" r="3.7" fill="#006f73"/>
+<polyline points="88.000,165.373 95.800,200.472 103.600,228.340 111.400,250.777 119.200,269.030 127.000,283.993 134.800,296.322 142.600,306.509 150.400,314.931 158.200,321.881 166.000,327.593 173.800,332.250 181.600,336.004 189.400,338.978 197.200,341.273 205.000,342.974 212.800,344.152 220.600,344.868 228.400,345.172 236.200,345.110 244.000,344.718 251.800,344.030 259.600,343.075 267.400,341.877 275.200,340.459 283.000,338.839 290.800,337.036 298.600,335.065 306.400,332.939 314.200,330.671 322.000,328.270 329.800,325.749 337.600,323.114 345.400,320.375 353.200,317.538 361.000,314.611 368.800,311.599 376.600,308.508 384.400,305.343 392.200,302.108 400.000,298.808 407.800,295.447 415.600,292.028 423.400,288.555 431.200,285.031 439.000,281.459 446.800,277.840 454.600,274.179 462.400,270.476 470.200,266.735 478.000,262.956" fill="none" stroke="#006f73" stroke-width="2.5"/>
+<rect x="620.7" width="249.5999999999999" y="145" height="220" fill="#e5f4f3"/>
+<line x1="570" x2="960" y1="145.0" y2="145.0" stroke="#dce3e6" />
+<text x="560" y="149.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">-70</tspan></text>
+<line x1="570" x2="960" y1="189.0" y2="189.0" stroke="#dce3e6" />
+<text x="560" y="193.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">-56</tspan></text>
+<line x1="570" x2="960" y1="233.0" y2="233.0" stroke="#dce3e6" />
+<text x="560" y="237.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">-42</tspan></text>
+<line x1="570" x2="960" y1="277.0" y2="277.0" stroke="#dce3e6" />
+<text x="560" y="281.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">-28</tspan></text>
+<line x1="570" x2="960" y1="321.0" y2="321.0" stroke="#dce3e6" />
+<text x="560" y="325.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">-14</tspan></text>
+<line x1="570" x2="960" y1="365.0" y2="365.0" stroke="#dce3e6" />
+<text x="560" y="369.0" fill="#466077" font-size="13" text-anchor="end" font-weight="400">10<tspan dy="-5" font-size="10">0</tspan></text>
+<line x1="570.0" x2="570.0" y1="365" y2="370" stroke="#466077" />
+<text x="570.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">10</text>
+<line x1="624.6" x2="624.6" y1="365" y2="370" stroke="#466077" />
+<text x="624.6" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">17</text>
+<line x1="710.4" x2="710.4" y1="365" y2="370" stroke="#466077" />
+<text x="710.4" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">28</text>
+<line x1="804.0" x2="804.0" y1="365" y2="370" stroke="#466077" />
+<text x="804.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">40</text>
+<line x1="866.4" x2="866.4" y1="365" y2="370" stroke="#466077" />
+<text x="866.4" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">48</text>
+<line x1="960.0" x2="960.0" y1="365" y2="370" stroke="#466077" />
+<text x="960.0" y="386" fill="#466077" font-size="13" text-anchor="middle" font-weight="400">60</text>
+<text x="765" y="409" fill="#142e42" font-size="14" text-anchor="middle" font-weight="400">Number of loop closures per decision</text>
+<text x="741.6" y="135" fill="#006f73" font-size="13" text-anchor="middle" font-weight="400">Upper bound below 3 × 10⁻¹⁶</text>
+<circle cx="624.6" cy="303.0567541236153" r="3.7" fill="#006f73"/>
+<circle cx="648.0" cy="315.85555653777175" r="3.7" fill="#006f73"/>
+<circle cx="866.4" cy="166.27560430702616" r="3.7" fill="#006f73"/>
+<polyline points="624.600,303.057 632.400,312.537 640.200,315.144 648.000,315.856 655.800,315.650 663.600,314.886 671.400,313.730 679.200,312.274 687.000,310.569 694.800,308.646 702.600,306.525 710.400,304.217 718.200,301.726 726.000,299.054 733.800,296.196 741.600,293.148 749.400,289.899 757.200,286.435 765.000,282.740 772.800,278.790 780.600,274.557 788.400,270.004 796.200,265.083 804.000,259.731 811.800,253.861 819.600,247.354 827.400,240.035 835.200,231.635 843.000,221.705 850.800,209.414 858.600,192.902 866.400,166.276" fill="none" stroke="#006f73" stroke-width="2.5"/>
+<text x="38" y="444" fill="#466077" font-size="14" text-anchor="start" font-weight="400">Shading marks the feasible group sizes 17–48. Outside this range the coverage limit is zero, omitted on the logarithmic axis.</text>
+</svg>
