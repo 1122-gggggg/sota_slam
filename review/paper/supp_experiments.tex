@@ -1,0 +1,150 @@
+\section{Extended Experimental Details and Tables}
+\label{app:exp}
+
+\subsection{Dataset Construction, Checksums, and Protocol}
+\label{app:data}
+All evaluations run deterministically on single-thread CPU (\texttt{OMP\_NUM\_THREADS=1}, \texttt{OPENBLAS\_NUM\_THREADS=1}, \texttt{MKL\_NUM\_THREADS=1}). Table~\ref{tab:supp_digests} lists the seven public data archives and model weights with their SHA-256 digests.
+
+\begin{table}[t]
+\centering
+\caption{Local archive and checkpoint SHA-256 prefixes (full digests in \texttt{review/REPRODUCE.md}).}
+\label{tab:supp_digests}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llr}
+\toprule
+Dataset / Model & Archive / File & SHA-256 prefix\\
+\midrule
+Middlebury v3 Q~\cite{mid} & \texttt{MiddEval3-data-Q.zip} & \texttt{a1411f283b523541}\\
+Middlebury v3 GT~\cite{mid} & \texttt{MiddEval3-GT0-Q.zip} & \texttt{489b6a4015951a3c}\\
+ETH3D stereo~\cite{eth} & \texttt{two\_view\_training.7z} & \texttt{cb7683a01ba03775}\\
+ETH3D GT~\cite{eth} & \texttt{two\_view\_training\_gt.7z} & \texttt{e440f7ec4444dfd2}\\
+Mobile 2021~\cite{mid2021} & \texttt{middlebury2021-all.zip} & \texttt{1b60af93fb338112}\\
+Middlebury 2006~\cite{mid2006} & \texttt{middlebury2006-third.zip} & \texttt{d09a8f6a63cd85a0}\\
+S$^2$M$^2$-S~\cite{s2m2} & \texttt{CH128NTR1.pth} & \texttt{93f7177d8159d666}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pools and eligibility.}
+\begin{itemize}
+ \item \textbf{Middlebury v3 Q (M):} All 15 training pairs (12 scene groups), quarter resolution, 6-pixel query grid ($y\in\{9,15,\ldots,h-10\}$, $x\in\{\max(28,\lfloor D/2\rfloor),\ldots,w-10\}$), supplied disparity bound $D$. Eligible queries require finite \texttt{disp0GT.pfm} and \texttt{mask0nocc.png} $=255$ (118,400 grid / 104,678 eligible).
+ \item \textbf{ETH3D (E):} All 27 two-view training pairs (7 scene groups), $D=96$, same non-occlusion and finite-GT eligibility (250,823 grid / 149,881 eligible).
+ \item \textbf{Mobile 2021 (H):} All 24 pairs (11 scene groups), half scale via \texttt{cv2.pyrDown} RGB and subsampled \texttt{disp0.pfm[::2,::2]/2}, $D=\lceil\text{ndisp}/2\rceil$, finite left ground truth (no non-occlusion mask supplied; 313,998 grid / 291,869 eligible). SG features are trained on the union of M and E only.
+ \item \textbf{Middlebury 2006 ThirdSize (T):} All 21 pairs, default single-exposure views 1 and 5, $D=96$, 6-pixel grid restricted to $x\ge 50$, \texttt{disp1.png}$/3 > 0$ (76,759 grid / 74,286 eligible; lacks \texttt{doffs} so pixel yield $\le 1\text{ px}$ is reported).
+\end{itemize}
+Relative depth accuracy uses the calibrated baseline offset $d_{\mathrm{offs}}$ (\texttt{doffs}): $|d-\hat d|/(\hat d+d_{\mathrm{offs}})\le 0.05$ with $d+d_{\mathrm{offs}}>0$ and $\hat d+d_{\mathrm{offs}}>0$. S$^2$M$^2$-S uses frozen upstream commit \texttt{cbb5d169981e3086be1f959db5a8a0f139adcb17} (\cite{s2m2}; pretraining overlap unknown). Per-experiment failure budget is $\delta = 0.05/48$; no joint family claim is made across distinct experiments or target choices.
+
+\subsection{Extended Same-LP Control and Target Sweep}
+\label{app:controls}
+Table~\ref{tab:supp_controls} gives the full audit-fraction comparison on the original SG eligible-only splits (seeds 41100--41119, $\alpha=\beta=10\%$). Same-LP Exact CP matches or exceeds Prefix+LP at every $p\ge 10\%$ and attains the $25\%$ / $49.5\%$ targets on more splits ($20/20$ vs.\ $14/20$ at Middlebury $p=15\%$; $18/20$ vs.\ $12/20$ at ETH3D $p=20\%$). Prefix+LP has a slight edge only at very sparse audits ($p=5\%$ on ETH3D: $30.23\%$ vs.\ $27.27\%$).
+
+\begin{table*}[t]
+\centering
+\caption{Full audit-fraction sweep for Same-LP controls on original SG eligible-only splits ($\alpha{=}\beta{=}10\%$, $\delta{=}0.05/48$, 20 splits; \%). $R$ counts splits reaching $v^-\ge 25\%$ (Middlebury) or $49.5\%$ (ETH3D). $^*$Margins assume known eligible column totals.}
+\label{tab:supp_controls}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{rlrrrrrrrrrrrr}
+\toprule
+&&\multicolumn{6}{c}{Middlebury v3}&\multicolumn{6}{c}{ETH3D}\\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+$p$ & Bound & $v^-$ & $C$ & $W$ & $\bar C$ & $R$ & Fail & $v^-$ & $C$ & $W$ & $\bar C$ & $R$ & Fail\\
+\midrule
+0.05 & Prefix & 16.58 & 25.00 & 24.85 & 35.12 & 0/20 & 0 & 30.23 & 37.80 & 37.75 & 52.84 & 0/20 & 0\\
+0.05 & Exact CP & 16.71 & 24.83 & 24.67 & 35.74 & 0/20 & 0 & 27.27 & 33.40 & 33.36 & 51.31 & 0/20 & 0\\
+0.10 & Prefix & 22.81 & 29.85 & 29.65 & 34.49 & 0/20 & 0 & 45.07 & 52.56 & 52.50 & 56.83 & 0/20 & 0\\
+0.10 & Exact CP & 23.47 & 30.00 & 29.79 & 35.02 & 0/20 & 0 & 45.99 & 52.81 & 52.76 & 57.11 & 0/20 & 0\\
+0.10 & Exact CP+Margins$^*$ & 25.35 & 29.38 & 29.17 & 34.44 & 13/20 & 0 & 48.96 & 53.12 & 53.07 & 57.33 & 6/20 & 0\\
+0.15 & Prefix & 25.38 & 31.58 & 31.34 & 34.47 & 14/20 & 0 & 47.88 & 54.36 & 54.31 & 57.62 & 0/20 & 0\\
+0.15 & Exact CP & 26.14 & 32.01 & 31.76 & 34.60 & 20/20 & 0 & 48.77 & 54.77 & 54.71 & 57.76 & 2/20 & 0\\
+0.20 & Prefix & 26.72 & 32.44 & 32.16 & 34.44 & 20/20 & 0 & 49.50 & 55.47 & 55.41 & 57.88 & 12/20 & 0\\
+0.20 & Exact CP & 27.39 & 32.86 & 32.58 & 34.62 & 20/20 & 0 & 50.29 & 55.77 & 55.72 & 57.96 & 18/20 & 0\\
+0.35 & Prefix & 28.73 & 33.69 & 33.39 & 34.64 & 20/20 & 0 & 51.64 & 56.78 & 56.72 & 58.26 & 20/20 & 0\\
+0.35 & Exact CP & 29.23 & 33.84 & 33.53 & 34.93 & 20/20 & 0 & 52.34 & 57.04 & 56.98 & 58.47 & 20/20 & 0\\
+0.50 & Prefix & 29.23 & 34.00 & 33.69 & 34.82 & 20/20 & 0 & 52.11 & 57.01 & 56.96 & 58.46 & 20/20 & 0\\
+0.50 & Exact CP & 29.71 & 34.09 & 33.78 & 35.14 & 20/20 & 0 & 52.80 & 57.27 & 57.22 & 58.65 & 20/20 & 0\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Native Continuous \texorpdfstring{S$^2$M$^2$-S}{S2M2-S} Disparity Bands}
+\label{app:native}
+Table~\ref{tab:supp_native} reports native continuous S$^2$M$^2$-S disparity evaluation across per-image far/medium/near tertile bands (error defined by relative depth error $>5\%$, no miss state). On Middlebury v3 and Mobile~2021, unfiltered errors are small ($0.98\%, 0.87\%, 0.78\%$ on M; $3.15\%, 1.86\%, 1.51\%$ on H), allowing $100\%$ acceptance. On ETH3D, the far band suffers $19.30\%$ unfiltered error and $61.42\%$ of clipped confidences equal $1.0$, causing both shared and separate rules (and the discrete oracle) to abstain completely at $\alpha=5\%$. Exploratory cross-scale consistency breaks these confidence ties and recovers $C=32.19\%$ at $p=10\%$, $\alpha=5\%$, while reducing average coverage ($41.39\%\to 34.66\%$).
+
+\begin{table*}[!t]
+\centering
+\caption{Native continuous S$^2$M$^2$-S tertile-band calibration ($\alpha\in\{5\%,10\%\}$, 20 splits; \%). Raw clipped confidence forces $0\%$ coverage and $0\%$ oracle on ETH3D; exploratory cross-scale consistency breaks ties at $1.0$ but lowers mean coverage under separate thresholding.}
+\label{tab:supp_native}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+Pool & Score & Policy & $p$ & $\alpha$ & $v^-$ & $C$ & $\bar C$ & Oracle $C$ & Depth yield\\
+\midrule
+Middlebury v3 & Clipped conf. & Shared / Sep. & 0.10 & 5 & 100.00 & 100.00 & 100.00 & 100.00 & 99.12\\
+Mobile 2021   & Clipped conf. & Shared / Sep. & 0.10 & 5 & 100.00 & 100.00 & 100.00 & 100.00 & 97.83\\
+ETH3D         & Clipped conf. & Shared / Sep. & 0.10 & 5 & 0.00   & 0.00   & 0.00   & 0.00   & 0.00\\
+ETH3D         & Clipped conf. & Shared / Sep. & 0.50 & 10 & 0.00  & 0.00   & 0.00   & 0.00   & 0.00\\
+\midrule
+ETH3D & Cross-scale & Shared   & 0.10 & 5  & 24.25 & 30.94 & 41.39 & 49.90 & 40.69\\
+ETH3D & Cross-scale & Separate & 0.10 & 5  & 26.12 & 32.19 & 34.66 & 58.41 & 34.17\\
+ETH3D & Cross-scale & Shared / Sep. & 0.10 & 10 & 48.57 & 58.92 & 85.00 & 72.22 / 72.88 & 81.19\\
+ETH3D & Cross-scale & Shared   & 0.50 & 5  & 31.96 & 36.20 & 48.44 & 50.22 & 47.26\\
+ETH3D & Cross-scale & Separate & 0.50 & 5  & 38.01 & 42.54 & 43.26 & 58.41 & 42.36\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Guarded Three-Cut Control and Full-Pool Oracle}
+\label{app:guarded}
+In \texttt{guarded\_cuts.py}, we tested an exact $O(m^2\log m)$ deterministic three-cut solver (\texttt{cut3}) constrained to improve the certified lower bound on $W$ relative to the shared three-cut anchor without lowering certified or observed depth-point yield. Across all $480$ trials (3 datasets $\times$ 2 scorers $\times$ 4 audit fractions $\times$ 20 splits), the guarded policy fell back to the shared anchor on $480/480$ splits ($0\%$ changed). Solving the deterministic full-pool oracle (\texttt{oracle\_tradeoff.json}) under matched depth-point yield reveals genuine latent headroom for SG ($26.75\%\to 32.02\%$ on M, $52.45\%\to 59.42\%$ on E, $66.87\%\to 68.60\%$ on H), confirming that the barrier lies in finite-audit statistical slack rather than oracle infeasibility.
+
+\subsection{Extended Candidate-Expansion Sweep and Pair Heterogeneity}
+\label{app:odds}
+\begin{table*}[!t]
+\centering
+\caption{Audit-fraction ($p\in\{5\%,20\%,50\%\}$ at $\alpha{=}10\%$) and strict-risk ($\alpha{=}1\%$ at $p\in\{10\%,50\%\}$) summary for candidate expansion (20 splits; \%). Zero constraint or lower-bound violations occurred across all settings.}
+\label{tab:supp_odds_sweep}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lr@{\hspace{10pt}}rrrr@{\hspace{10pt}}rrrr@{\hspace{10pt}}rrrr}
+\toprule
+&&\multicolumn{4}{c}{$\alpha{=}10\%, p{=}5\%$ ($W$)}&\multicolumn{4}{c}{$\alpha{=}10\%, p{=}20\%$ ($W$)}&\multicolumn{4}{c}{$\alpha{=}10\%, p{=}50\%$ ($W$)}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Pool & $K$ & Cell & Pooled & D-Sh & D-Menu & Cell & Pooled & D-Sh & D-Menu & Cell & Pooled & D-Sh & D-Menu\\
+\midrule
+Mid v3 & 3 & 66.81 & \textbf{86.31} & 85.98 & 85.98 & 87.27 & \textbf{91.90} & 91.84 & 91.84 & 89.92 & \textbf{92.54} & 92.52 & 92.52\\
+       & 5 & 4.88  & \textbf{77.99} & 77.61 & 77.61 & 73.98 & \textbf{87.06} & 86.83 & 86.83 & 81.06 & \textbf{88.14} & 88.09 & 88.09\\
+       & 7 & 0.00  & 1.39  & 60.89 & \textbf{62.04} & 38.43 & \textbf{82.60} & 82.46 & 82.46 & 68.34 & \textbf{84.73} & 84.69 & 84.69\\
+\midrule
+ETH3D  & 3 & 63.31 & \textbf{95.76} & 95.73 & 95.73 & 77.51 & \textbf{96.74} & 96.71 & 96.71 & 82.50 & \textbf{96.81} & \textbf{96.81} & \textbf{96.81}\\
+       & 5 & 0.00  & 0.00  & 0.00  & 0.00  & 8.86  & 0.00  & \textbf{95.88} & \textbf{95.88} & 28.52 & \textbf{96.46} & 96.44 & 96.44\\
+       & 7 & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & \textbf{44.84}\\
+\midrule
+Mobile & 3 & 88.96 & \textbf{93.67} & 93.64 & 93.64 & 93.00 & \textbf{94.86} & 94.85 & 94.85 & 93.31 & \textbf{94.98} & \textbf{94.98} & \textbf{94.98}\\
+       & 5 & 78.01 & \textbf{89.90} & 89.84 & 89.84 & 86.75 & \textbf{91.66} & 91.63 & 91.63 & 88.87 & \textbf{92.01} & 91.97 & 91.97\\
+       & 7 & 0.00  & \textbf{85.54} & 85.45 & 85.45 & 79.98 & \textbf{88.23} & 88.18 & 88.18 & 83.51 & \textbf{88.57} & 88.55 & 88.55\\
+\midrule
+Mid 06 & 3 & 70.05 & \textbf{95.27} & 95.17 & 95.17 & 93.12 & \textbf{97.52} & 97.49 & 97.49 & 93.96 & \textbf{97.82} & 97.79 & 97.79\\
+       & 5 & 0.00  & \textbf{89.51} & 88.94 & 88.94 & 81.30 & \textbf{94.70} & 94.66 & 94.66 & 86.72 & \textbf{95.25} & 95.22 & 95.22\\
+       & 7 & 0.00  & 0.00  & \textbf{62.66} & 58.16 & 27.58 & \textbf{89.64} & 89.56 & 89.56 & 66.16 & \textbf{90.69} & 90.67 & 90.67\\
+\midrule
+\multicolumn{14}{l}{\textbf{Strict risk $\alpha{=}1\%$ ($p{=}10\%$ and $p{=}50\%$, $K{=}3,5$; all $K{=}7$ settings return $0\%$ at $\alpha{=}1\%$)}} \\
+\midrule
+&&\multicolumn{4}{c}{$\alpha{=}1\%, p{=}10\%$ ($W$)}&\multicolumn{4}{c}{$\alpha{=}1\%, p{=}50\%$ ($W$)}&\multicolumn{4}{c}{Positive splits ($/20$ at $p{=}10\%$)}\\
+\midrule
+Mid v3 & 3 & 0.00  & 25.62 & \textbf{42.41} & 34.98 & 89.92 & \textbf{92.54} & 92.52 & 92.52 & 0/20 & 7/20 & 10/20 & 9/20\\
+       & 5 & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 3.30  & \textbf{8.67}  & 0/20 & 0/20 & 0/20 & 0/20\\
+ETH3D  & 3 & 0.00  & 0.00  & 0.00  & \textbf{21.15} & 54.63 & 58.11 & 91.94 & \textbf{95.06} & 0/20 & 0/20 & 0/20 & 11/20\\
+Mobile & 3 & 86.08 & \textbf{94.37} & 94.33 & 94.33 & 93.31 & \textbf{94.98} & \textbf{94.98} & \textbf{94.98} & 20/20 & 20/20 & 20/20 & 20/20\\
+       & 5 & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & \textbf{92.01} & 91.97 & 91.97 & 0/20 & 0/20 & 0/20 & 0/20\\
+Mid 06 & 3 & 0.00  & 4.85  & \textbf{32.17} & 31.33 & 93.96 & \textbf{97.82} & 97.79 & 97.79 & 0/20 & 1/20 & 7/20 & 7/20\\
+       & 5 & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 32.87 & \textbf{84.23} & 70.56 & 0/20 & 0/20 & 0/20 & 0/20\\
+\bottomrule
+\end{tabular}
+\end{table*}
+Table~\ref{tab:supp_odds_sweep} summarizes the audit-fraction sweep ($p\in\{5\%,20\%,50\%\}$ at $\alpha=10\%$) and strict-risk results ($\alpha=1\%$ at $p\in\{10\%,50\%\}$) across all four datasets and $K\in\{3,5,7\}$. Notice that at $\alpha=1\%$, the $J$-way menu multiplicity incurs a modest trade-off on Middlebury v3 $K=3, p=10\%$ ($W=34.98\%$ for Menu vs.\ $42.41\%$ for Direct Shared) while enabling positive coverage on ETH3D $K=3, p=10\%$ ($W=21.15\%$, $11/20$ positive vs.\ $0\%$ for Shared and Pooled).
+
+\paragraph{Per-pair heterogeneity and reproducibility.}
+Pool-level certificates average over eligible queries of a pool and do not bind per image: on the original SG slot-wise rule ($p=50\%$), $2/15$ Middlebury pairs (\textit{Recycle} $12.05\%$, \textit{Piano} $12.02\%$) and $9/27$ ETH3D pairs (up to $40.25\%$ on \textit{forest\_2s}, which has only $99$ eligible misses) exceed $10\%$ miss acceptance, and four-fold cross-scene transfer reaches $11.09\%$ miss acceptance on Middlebury. Under $K=3$ S$^2$M$^2$-S ($p=10\%$), moving from \emph{Pooled} to \emph{Cell Separate} lowers depth yield on $15/15$ Middlebury, $27/27$ ETH3D, and $24/24$ Mobile pairs, whereas two-stage \emph{lex} equals or improves upon \emph{Cell Separate} across $27/27$ ETH3D pairs. All experiments and figures regenerate deterministically via \texttt{review/REPRODUCE.md}.

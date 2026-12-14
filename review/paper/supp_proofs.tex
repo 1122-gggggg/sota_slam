@@ -1,0 +1,103 @@
+\section{Complete Mathematical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Proposition~1 and Empty-Cell Diagnostic}
+Recall $c_i=\prob_i(J\ne\bot)$, $f_i=\prob_i(J=i)$, $W=\min_{i\le K} f_i$, $C=\min_{i\le K} c_i$, and $\xi=\alpha/(1-\alpha)$ for $0<\alpha<1$. Requiring $c_i - f_i \le \xi f_i$ gives $W \le C \le W/(1-\alpha)$, so $C>0$ iff $W>0$. For each prediction $j\in\{1,\ldots,K\}$ and threshold $t\in\calT$, $D_j(t)$ is the unnormalized correct mass and $B_{ij}(t)$ is the wrong mass from true slot $i$ to prediction $j$ in comparable row-wise units (for an inner LP, $D_j^-(t)$ and $B_{ij}^+(t)$). If $D_j(t)=0$ for all $t\in\calT$ at some $j$, then any policy has $f_j=0$ and thus $W=C=0$. Assume every $j$ has at least one cut with $D_j(t)>0$ and define $b^j(t)\in\bbR_{\ge 0}^K$ with $b^j_j(t)=0$ and $b^j_i(t)=B_{ij}(t)/D_j(t)$ for $i\ne j$.
+
+\paragraph{Necessity.}
+Suppose mixture weights $\{w_{jt}\}_{t\in\calT}$ achieve $W>0$ under risk $\alpha$. Then $F_j = \sum_t w_{jt} D_j(t) > 0$ for every $j$. Dropping zero-diagonal cuts ($D_j(t)=0$) can only decrease wrong mass and preserve positivity of $F_j$. Form the convex column averages
+\begin{equation}
+ \bar b^j = \sum_{t:D_j(t)>0} \frac{w_{jt} D_j(t)}{F_j}\, b^j(t), \qquad
+ \bar B = [\bar b^1\ \cdots\ \bar b^K].
+\end{equation}
+The risk constraints $c_i - f_i \le \xi f_i$ read $\bar B F \le \xi F$ entrywise. Because $\bar B \ge 0$ and $F>0$, the Perron--Frobenius theorem yields $\rho(\bar B)\le \xi$. Fix $\epsilon>0$ and let $y>0$ be a left Perron eigenvector of the strictly positive matrix $\bar B + \epsilon\one\one^\top$, so $y^\top(\bar B+\epsilon\one\one^\top)=\rho(\bar B+\epsilon\one\one^\top)y^\top$. For each $j$, select a cut $t_j$ minimizing $y^\top b^j(t)$ among cuts with $D_j(t)>0$, and let $B=[b^1(t_1)\ \cdots\ b^K(t_K)]$. Because $\bar b^j$ is a convex combination of $\{b^j(t):D_j(t)>0\}$,
+\begin{equation}
+ y^\top B \le y^\top \bar B \le y^\top (\bar B + \epsilon\one\one^\top) = \rho(\bar B + \epsilon\one\one^\top) y^\top.
+\end{equation}
+Since $y>0$, $\rho(B) \le \rho(\bar B + \epsilon\one\one^\top)$. Taking $\epsilon\downarrow 0$ and using continuity of eigenvalues gives $\pf \le \rho(B) \le \rho(\bar B) \le \xi$, hence $\alpha \ge \pf/(1+\pf)$.
+
+\paragraph{Sufficiency.}
+Let $B=[b^1(t_1)\ \cdots\ b^K(t_K)]$ attain $\pf=\rho(B)$ (by finiteness of $\calT$). If $\xi > \pf$, the nonnegative matrix $B/\xi$ has spectral radius $\pf/\xi < 1$, so the Neumann series converges:
+\begin{equation}
+ F = (\xi I - B)^{-1}\one = \xi^{-1}\sum_{r=0}^\infty (\xi^{-1}B)^r \one \ge \xi^{-1}\one > 0,
+\end{equation}
+and satisfies $B F = \xi F - \one \le \xi F$. Setting mixture weight $w_{j,t_j} = s F_j / D_j(t_j)$ and $1 - w_{j,t_j}$ on $t=+\infty$ (deferral) yields $F_j$ proportional to $s F$ and satisfies every risk constraint with slack; choosing $s>0$ sufficiently small makes all weights $\le 1$ and satisfies the miss cap $c_\varnothing \le \beta$ whenever the miss budget permits small common thinning (as when $\beta>0$ and the miss denominator is positive). At equality $\xi=\pf$, an irreducible minimizer $B$ admits a strictly positive right Perron eigenvector $F>0$ with $BF=\pf F$; a reducible minimizer requires checking whether a positive right eigenvector (or $\bar B F \le \pf F$ with $F>0$) exists.
+
+\paragraph{Primal--dual verification and empty-cell diagnostic.}
+For any chosen column tuple $(t_1,\ldots,t_K)$, $\rho(B)/(1+\rho(B))$ upper-bounds $\alpha_{\inf}$; for any nonzero $y\ge 0$, $\min_{j:y_j>0,t} (y^\top b^j(t))/y_j$ lower-bounds $\pf$ by the subeigenvector inequality. Our implementation (\texttt{ambiguity.py}) uses greedy Perron updates~\cite{cvetkovic} and checks agreement between lower and upper brackets to $10^{-9}$. Finally, if every finite-cut error upper bound satisfies $B_{ij}^+(t)\ge u>0$ ($i\ne j$) and $D_j^-(t)\le d_j$, let $s_j = \sum_{t<\infty} w_{jt}$ and $S=\sum_{j=1}^K s_j>0$. Then row $i$ requires $u(S - s_i) \le \xi d_i s_i$, i.e., $u/(u+\xi d_i) \le s_i/S$; summing over $i=1,\ldots,K$ gives $\sum_{j=1}^K \frac{u}{u+\xi d_j} \le 1$.
+
+\subsection{Proof of Proposition~2 (Nearest-Site Gaussian Collapse)}
+Consider $Y = i + U$, $U\sim\calN(0,\sigma^2)$, $i\in\{-L,\ldots,L\}$, with nearest-site predictor $j\in\{-L,\ldots,L\}$ and confidence $q = \min(1,\min_{l\ne j}|Y - (j+l)/2|)$.
+On an interior prediction $j\in\{-(L-1),\ldots,L-1\}$, the decision cell is $[j-1/2,j+1/2]$ and a threshold $t\in(0,1/2]$ keeps the symmetric band $|Y-j|\le r = 1/2 - t$. Pairing $u$ with $-u$ inside $[-r,r]$ gives, for $d=|i-j|>0$,
+\begin{align}
+ \frac{\prob_i(|Y-j|\le r)}{\prob_j(|Y-j|\le r)}
+ &= \frac{\int_{-r}^r \exp\big(-(u-d)^2/(2\sigma^2)\big)\,du}{\int_{-r}^r \exp\big(-u^2/(2\sigma^2)\big)\,du} \nonumber\\
+ &= g_d\,\ex\big[\cosh(dU/\sigma^2)\given |U|\le r\big] > g_d,
+\end{align}
+strictly decreasing to $g_d = e^{-d^2/(2\sigma^2)}$ as $r\downarrow 0$. At endpoint $j=+L$, the cell is $[L-1/2,\infty)$ and the confidence is $q = \min(1, Y - (L-1/2))$, so threshold $t\in[0,1]$ accepts $[L-1/2+t,\infty)$ and attains the cap at $t=1$, i.e., $[L+1/2,\infty)$. For $i<L$ ($d=L-i\ge 1$), the Gaussian likelihood ratio $\phi_\sigma(y-i)/\phi_\sigma(y-L)=\exp(-(L-i)(2y-i-L)/(2\sigma^2))$ decreases strictly in $y$, so the ratio of tail probabilities $\prob_i(Y\ge L-1/2+t)/\prob_L(Y\ge L-1/2+t)$ decreases strictly in $t\in[0,1]$ and achieves its exact minimum $Q_\sigma(d+1/2)/Q_\sigma(1/2)$ at $t=1$ (by symmetry the same holds at $j=-L$).
+
+Let $B_L$ contain these limiting ratios off diagonal and zeros on diagonal. Any nondecreasing randomized acceptance policy per prediction $j$ is a probability mixture of level sets $\{q\ge t\}$ (plus possible randomization on $q=1$); because $B_L$ has strictly positive off-diagonal entries, its left Perron vector is strictly positive and strict interior inequalities prevent exact attainment at any positive interior mixture, giving $\alpha_{\inf}(L) = \rho(B_L)/(1+\rho(B_L))$ by Proposition~1 of the main paper. For $L\ge 2$, restricting to two adjacent interior states (say $j=0,1$) gives $2\times 2$ submatrix $\left[\begin{smallmatrix}0&g_1\\ g_1&0\end{smallmatrix}\right]$ with spectral radius $g_1$, forcing $\xi \ge g_1$ and $\alpha \ge (1 + e^{1/(2\sigma^2)})^{-1}$.
+
+\paragraph{Asymptotic regimes as $L\to\infty$.}
+Let $\alpha_* = 1 - 1/T(1)$ where $T(1)=\sum_{d\in\bbZ} g_d$. For the interior principal submatrix of $B_L$, applying the Rayleigh quotient to $\one$ shows its spectral radius approaches $\sum_{d\ne 0} g_d = T(1)-1$ by summability. Meanwhile, each exterior column entry $Q_\sigma(d+1/2)/Q_\sigma(1/2)$ is strictly less than $g_d$ (since $Q_\sigma(d+1/2) = \int_{1/2}^\infty \phi_\sigma(z+d)\,dz < e^{-d^2/(2\sigma^2)} \int_{1/2}^\infty \phi_\sigma(z)\,dz$ for $d\ge 1$), so every row sum of $B_L$ is bounded by $T(1)-1$. Hence for $\alpha<\alpha_*$ ($\xi < T(1)-1$), $\rho(B_L) > \xi$ for all sufficiently large $L$, making $C=0$. For $\alpha > \alpha_*$ ($\xi > T(1)-1$), choosing a fixed small interior radius $r>0$ and the endpoint cap $q=1$, dominated convergence gives row sums $\le \sum_{d\ne 0} g_d e^{dr/\sigma^2} < \xi$ for small $r$, permitting identical positive correct mass across all sites and hence $C=\Theta(1)$.
+
+At criticality $\alpha = \alpha_*$ ($\xi = T(1)-1$), the upper bound $O(L^{-1})$ follows from Theorem~1 of the main paper in dimension $m=1$. For the lower bound, take interior band radius $r = \epsilon/L$ and endpoint cap $q=1$, and set weights $w_j = 1 - j^2/(4L^2) \in [3/4,1]$ with target correct masses $f_j = c w_j/L$ (feasible for small fixed $c>0$ since interior correct mass is $\Theta(\epsilon/L)$ and endpoint tail mass is constant). For every $|i|\le L$, the untruncated polynomial identity gives
+\begin{equation}
+ \sum_{d\ne 0} g_d w_{i+d} = \xi w_i - \frac{1}{4L^2}\sum_{d\ne 0} d^2 g_d,
+\end{equation}
+since $\sum_{d\ne 0} d g_d = 0$ by symmetry. Truncating the sum to $|i+d|\le L$ drops terms with $|i+d|>L$; any omitted negative term requires $|i+d|>2L$ and thus $|d|>L$, which is exponentially small in $L^2$. Moreover, $\cosh(dU/\sigma^2) \le \exp(d^2 \epsilon^2/(2\sigma^4 L^2))$, so for small $\epsilon>0$ the interior ratio excess over $g_d$ contributes $O(\epsilon^2/L^2)$ uniformly by $e^u-1\le u e^u$ and summability of $d^2 g_d$, while endpoint ratios satisfy $Q_\sigma(d+1/2)/Q_\sigma(1/2) < g_d$. Choosing $\epsilon>0$ small enough absorbs this $O(\epsilon^2/L^2)$ excess inside the strict slack $\frac{1}{4L^2}\sum_{d\ne 0} d^2 g_d$, satisfying every risk cap and yielding $C = \Theta(L^{-1})$. \hfill$\square$
+
+\subsection{Proof of Theorem~1 (Unrestricted Finite-Range Law) and Theorem~2}
+We summarize the full proof of Theorem~1 of the main paper (adapted from the original derivation). Let $d>0$ be the shortest nonzero length of $\Lambda\subset\bbR^m$, $\omega_m$ the unit-ball volume in $\bbR^m$, and $\phi$ the standard $m$-dimensional Gaussian density. For a randomized rule with conditional output probabilities $p_l(x)$ ($\sum_l p_l(x)\le 1$), $P_k(l)=\int p_l(x)\phi(x-k)\,dx$, $f_k=P_k(k)$, and $c_k=\sum_l P_k(l)$, with constraints $b f_k \ge c_k$ ($b=(1-\alpha)^{-1}$).
+
+\paragraph{Construction.}
+For $a\ge 1$ and $2r < ad$, place disjoint decision balls of radius $r_l = r \exp\{\frac{a(a-1)}{2m}(\norm{l}^2-R^2)\}$ centered at $al$. With $U_l$ uniform on the radius-$r_l$ ball about $0$, let $H_{kl} = \ex\exp\{-(al-k)\cdot U_l - \norm{U_l}^2/2\}$. Integrating gives $P_k(l) = \omega_m r_l^m \phi(al-k) H_{kl}$, so completing the square yields
+\begin{align}
+ \frac{P_k(l)}{P_k(k)} &= e^{-a\norm{l-k}^2/2}\frac{H_{kl}}{H_{kk}}, \nonumber\\
+ f_k &= \omega_m r^m \phi(0) H_{kk}\exp\!\left\{\frac{a-1}{2}(\norm{k}^2-aR^2)\right\}.
+ \label{eq:supp_correct}
+\end{align}
+For any finite $R$, choosing $a>1$ with $T(a)<b$ and letting $r\downarrow 0$ sends $H_{kl}\to 1$ uniformly on $K_R$, establishing feasibility and $V(R,\alpha)>0$. For $\alpha<\alpha_*$, fix $a>a_*$ and set $r=R^{-2}$; since $\norm{al-k}\le (a+1)R$, $\log H_{kl} = O(1/R)$ uniformly, yielding feasibility for large $R$ and $\limsup_{R\to\infty}(-\log V)/R^2 \le a(a-1)/2$; sending $a\downarrow a_*$ proves the upper bound on the rate. For $\alpha>\alpha_*$, take $a=1$; since $H_{kl}/H_{kk}\le \exp(\norm{l-k}r + r^2/2)$ is dominated by a summable Gaussian lattice weight for $0<r<\min(1,d/2)$, dominated convergence gives a fixed feasible $r>0$ and $V=\Theta(1)$. At criticality $\alpha=\alpha_*$, set $a=1+R^{-2}$, $r=\epsilon/R$ with $\epsilon^2(2+1/(2d^2))<1/2$; for $v=l-k\ne 0$ and large $R$, $\norm{al-k}\le 2\norm{v}$, so symmetry of $U_l$ and $\cosh z\le e^{z^2/2}$ give $H_{kl}\le \exp(2r^2\norm{v}^2)$ and $H_{kk}\ge \exp(-r^2/2)$, ensuring $P_k(l)/P_k(k)\le e^{-\norm{v}^2/2}$ and $\min_k f_k \gtrsim R^{-m}$ via~\eqref{eq:supp_correct}.
+
+\paragraph{Converse.}
+For nonnegative weights $w_k$, let $G(x)=\sum_k w_k\phi(x-k)$. Feasibility gives
+\begin{equation}
+ 0 \le \sum_k w_k(bf_k - c_k) = \int \sum_l p_l(x)[b w_l\phi(x-l)-G(x)]\,dx.
+ \label{eq:supp_dual}
+\end{equation}
+For $\alpha<\alpha_*$, pick $1<a<a_*$ and $w_k = \exp(-(a-1)\norm{k}^2/2)$, and fix $h$ so $T_h(a)=\sum_{v\in\Lambda:\norm{v}\le h} e^{-a\norm{v}^2/2} > b$. For $\norm{l}\le R-h$, symmetric pairing gives $G(x)/(w_l\phi(x-l))\ge T_h(a)$, so $l=0$ contributes at most $-(T_h(a)-b)f_0$. Completing the square gives $w_l\phi(x-l) = \phi(0)\exp(-\frac{a-1}{2a}\norm{x}^2)\exp(-\frac{a}{2}\norm{l-x/a}^2)$. Letting $\rho_\Lambda$ be a covering radius of $\Lambda$, whenever $\norm{x}\le a(R-h-\rho_\Lambda)$ the maximizing weighted site lies in $K_{R-h}$, making every bracket in~\eqref{eq:supp_dual} nonpositive. Outside this ball the positive integrand is bounded by $b\phi(0)e^{-(a-1)\norm{x}^2/(2a)}$, yielding $V \le \frac{b^2}{T_h(a)-b}(\frac{a}{a-1})^{m/2}\prob(\chi_m \ge \sqrt{a(a-1)}(R-h-\rho_\Lambda))$, whose log tail gives rate $\ge a(a-1)/2$; sending $a\uparrow a_*$ completes Eq.~(4) of the main paper.
+
+At $\alpha=\alpha_*$ ($b=T(1)$), set $\eta=R^{-2}$ and $w_l=(1-\norm{l}^2/R^2)_+^{m+2}$, with $Q_l(u)=G(l+u)/(w_l\phi(u))$ and $I_l=\int\phi(u)[b+\eta-Q_l(u)]_+\,du$, so $\frac{\eta}{b}(\min_k c_k)\sum_k w_k \le \sum_{l:w_l>0} w_l I_l$. Writing $s=R-\norm{l}$ and $g_l=\nabla\log w(l)$, on the radius-$s/2$ ball around $l$ the Hessian of $\log w$ has norm $\le 2A/s^2$, giving $Q_l(u)\ge \sum_{\norm{v}\le s/2} e^{-\norm{v}^2/2-A\norm{v}^2/s^2}\cosh(v\cdot(u+g_l))\ge b - B/s^2 + D\norm{u+g_l}^2$ for constants $B,D>0$ and $s\ge s_0$. Since $\eta\le s^{-2}$, $I_l=O(s^{-m-2})$ while $w_l\le (2s/R)^{m+2}$, so $w_l I_l = O(R^{-m-2})$ for $s\ge s_0$ (and also for $0<s<s_0$ via $I_l\le b+\eta$). Summing over $O(R^m)$ points and dividing by $\eta\sum_k w_k \asymp R^{m-2}$ yields $\min_k c_k = O(R^{-m})$.
+
+\paragraph{Theorem~2 (Cell-wise Audit Certificate).}
+On the event of Lemma~1 of the main paper, $C_{ijt}^- \le C_{ijt} \le C_{ijt}^+$ and $N_i^- \le N_i \le N_i^+$. Since policy weights $w_{jt}\ge 0$, $D_{ij}^-(w) \le D_{ij}(C,w) \le D_{ij}^+(w)$. Thus every inner LP feasible $(w,v^-)$ satisfies $(1-\alpha)\sum_{j\ne i} D_{ij} \le (1-\alpha)\sum_{j\ne i} D_{ij}^+ \le \alpha D_{ii}^- \le \alpha D_{ii}$, $\sum_j D_{\varnothing j} \le \sum_j D_{\varnothing j}^+ \le \beta N_\varnothing^- \le \beta N_\varnothing$, and $\sum_j D_{ij}/N_i \ge \sum_j D_{ij}^-/N_i^+ \ge v^-$. Conversely, any true LP feasible $(w,V_\calT)$ is outer LP feasible, giving $v^- \le V_\calT \le v^+$ simultaneously across budgets and shared/separate mixtures. \hfill$\square$
+
+\subsection{Proof of Proposition~3 (Finite-Audit Converse)}
+Labeling is unknown outside an independent $\operatorname{Bernoulli}(p)$ audit, and any valid procedure must have risk violation probability $\le \delta$ for \emph{every} fixed labeling. On the clean tied-score pool with $n$ rare predictions and $N$ donor predictions, let $m=\lfloor \xi n/w\rfloor + 1 \le N$ and fix any subset $S$ of $m$ donor queries. Consider the alternative labeling obtained by relabeling every query in $S$ as true rare while leaving all predictions and scores unchanged. Whenever none of the $m$ queries in $S$ is audited, the observed audited data are identical to the clean pool, so the procedure outputs the exact same action probabilities $(x_i,x_j)$; on the event $A_w = \{x_i>0,\ x_j \ge w x_i\}$, the alternative pool suffers wrong accepted rare mass at least $m x_j > \xi n x_i$, violating the selective risk constraint. Hence $\prob_{\mathrm{clean}}(A_w \cap \{\text{all }m\text{ in }S\text{ unaudited}\}) \le \delta$. Averaging over all $\binom{N}{m}$ donor subsets $S$ and conditioning on the audit mask having $R$ unaudited donor queries gives $\ex_{\mathrm{clean}}[\one_{A_w}\binom{R}{m}/\binom{N}{m}] \le \delta$. Restricting the expectation to $\{R\ge r\}$ and adding $\prob(R<r)=\prob(\operatorname{Bin}(N,1-p)<r)$ yields Eq.~(6) of the main paper.
+
+Evaluating Eq.~(6) of the main paper on illustrative counts $n=187$, $N=42{,}121$, $p=\alpha=0.10$, $\delta=0.05/48$ (stored in \texttt{converse.json}) gives upper bounds on $\prob_{\mathrm{clean}}(A_w)$ of $1.093\%$ at $w=1.0$ ($m=21, r=37{,}678$), $10.82\%$ at $w=0.5$ ($m=42, r=37{,}734$), $18.50\%$ at $w=0.45$ ($m=47, r=37{,}749$), and $31.50\%$ at $w=0.4$ ($m=52, r=37{,}765$). \hfill$\square$
+
+\subsection{Pooled Two-Ratio Lemma and Proof of Proposition~4}
+\paragraph{Two-ratio characterization (\emph{top2}).}
+With simultaneous bounds $U(E_i)$ and $L(D_i)>0$ ordered so $r_1 \ge r_2 \ge \cdots \ge r_K$ where $r_i = U(E_i)/L(D_i)$ (relabeling states in decreasing ratio order), the pooled sufficient inequalities $r_i \le \xi x_i / \max_{j\ne i} x_j$ hold for some $x\in(0,1]^K$ iff $r_1 r_2 \le \xi^2$. For necessity, multiplying the first two constraints yields $r_1 r_2 \le \xi^2 (x_1/\max_{j\ne 1}x_j)(x_2/\max_{j\ne 2}x_j) \le \xi^2$, since $\max_{j\ne 1} x_j \ge x_2$ and $\max_{j\ne 2} x_j \ge x_1$. For sufficiency when $r_1 r_2 \le \xi^2$, set $x_1=1$ and $x_j = \min(1, \xi/r_1)$ for $j>1$ (using $1$ if $r_1=0$). Then $\max_{j\ne 1}x_j = \min(1,\xi/r_1)\le \xi/r_1$, so state $1$ holds; for $i>1$, $\max_{j\ne i}x_j = 1$ (since $x_1=1$), and $r_i \le r_2 \le \xi^2/r_1 \le \xi x_i$ (as $x_i\le 1$ and $r_i \le \xi$ if $\xi/r_1\ge 1$). Moreover, any feasible profile normalized so $\max_j x_j = 1$ must have $x_j \le \xi x_1/r_1 \le \xi/r_1$ for all $j>1$, showing this profile is componentwise greatest.
+
+\paragraph{Proof of Proposition~4.}
+Fix $J$ profiles, predictions, score ranks, $\alpha$, and the labelled population before drawing independent $\operatorname{Bernoulli}(p)$ audit coins. For a fixed true state $i$ and profile with $\theta = \theta_i$, order the eligible queries in state $i$ by decreasing score $q$ (with tied-score groups ordered arbitrarily before auditing; only full tie-group prefixes are tested). At step $m$ in the sequence, let $Y_m\in\{0,1\}$ indicate a correct prediction ($Y_m=1$ contributes to $D_i$; $Y_m=0$ contributes to $E_i$), and let $I_m\sim\operatorname{Bernoulli}(p)$ be the independent audit coin. For $h>0$, define $g=-\log(1-p+pe^{-h})>0$ and $b=\log([1-(1-p)e^{-g\theta}]/p)$. Note that $1-p+pe^{-h}\in(1-p,1)$, so $e^{-g\theta}<1$ and $b>0$. Define the one-step factor
+\begin{equation}
+ M^{(h)}_m =
+ \begin{cases}
+  e^{g - h I_m} & \text{if } Y_m = 0 \text{ (error)},\\
+  e^{-g\theta(1-I_m) + b I_m} & \text{if } Y_m = 1 \text{ (correct)}.
+ \end{cases}
+\end{equation}
+Taking expectation over $I_m\sim\operatorname{Bernoulli}(p)$ given the fixed sequence:
+\begin{align}
+ \ex[M^{(h)}_m \mid Y_m=0] &= (1-p)e^g + p e^{g-h}\nonumber\\
+  &= e^g(1-p+pe^{-h}) = 1,\\
+ \ex[M^{(h)}_m \mid Y_m=1] &= (1-p)e^{-g\theta} + p e^b = 1,
+\end{align}
+and for $h=\infty$ ($e^{-h}=0$, $g=-\log(1-p)$), $\ex[M^{(\infty)}_m\mid Y_m=0] = (1-p)e^g + p\cdot 0 = 1$, where the first audited error zeroes that component. Let $n$ index any prefix with total correct/error counts $(D, E)$ and audited counts $(A_D, A_E)$, so unaudited remainder counts are $D_i = D - A_D$ and $E_i = E - A_E$. The product $\prod_{m=1}^n M^{(h)}_m$ equals
+\begin{equation}
+ \exp\big\{g(E_i - \theta D_i) + b A_D - (h-g)A_E\big\}
+\end{equation}
+(with $0$ when $h=\infty$ and $A_E>0$), which is a nonnegative martingale with initial value $1$ across $n$. Mixing across $h$ with weights $\pi_h\ge 0$, $\sum_h\pi_h=1$, preserves the nonnegative mean-one martingale property. Whenever $E_i > \theta D_i$ holds on a prefix, $g(E_i - \theta D_i) > 0$ for every $h$, so the unobserved mixture martingale strictly exceeds the observable statistic $Z = \sum_h \pi_h \exp\{b_h A_D - (h-g_h)A_E\}$. By Ville's inequality, for each of the $KJ$ state--profile pairs, $\prob(\exists\text{ prefix}: E_i > \theta D_i\text{ and } Z \ge KJ/\delta_1) \le \delta_1/(KJ)$; a union bound over all $KJ$ pairs finishes Proposition~4. Finally, allocating $0.35\delta$ across $K$ lower diagonal prefix envelopes, $1$ upper miss prefix envelope, and $K+1$ one-sided Clopper--Pearson total bounds certifies $W \ge \min_i s x_i L(D_i)/U(N_i)$ and $M_t \le \beta L(N_\varnothing) \le \beta N_\varnothing$ simultaneously with probability at least $1-\delta$. \hfill$\square$

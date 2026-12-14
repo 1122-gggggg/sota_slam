@@ -1,0 +1,50 @@
+\begin{abstract}
+A stereo matcher can defer on every query even when its candidate list contains many reliable matches. We study the minimum probability of retaining a correct match across true candidate positions, subject to position-wise selective error and a separate cap on acceptance when no candidate is correct. We characterize the infimum risk budget for positive coverage in a finite family of score thresholds. In a Gaussian offset model, expanding the list from three to five positions can make positive coverage impossible at one percent risk for a fixed confidence score. On image data, bounding errors separately by prediction can also force complete deferral despite a strong full-label oracle. We pool error counts before calibration and derive a direct test of error odds on the unaudited remainder. On 21 Middlebury 2006 pairs with five candidates and a ten percent audit, pooled counts raise measured worst-position correct recall from 57.29 to 93.36 percent relative to the original cell-wise optimizer. Prediction-dependent retention helps in some highly imbalanced pools and ties a shared direct test on this comparison. Guarantees apply to fixed eligible queries and average over policy randomization.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig/teaser.pdf}
+\caption{Separating abstention mechanisms and geometry trade-offs. (a--b) On ETH3D \textit{terrains\_2s} ($K{=}5$, $p{=}10\%$ audit, $\alpha{=}\beta{=}10\%$, S$^2$M$^2$-S nearest-NCC proposals), cell-wise LP and pooled shared rules defer on all queries ($W{=}0\%$) because rare slot~5 has only 684 pool queries, whereas a direct error-odds menu keeps 1,159/4,485 held-out queries including 204/208 in slot~5 (pool $W{=}45.34\%$). (c) On Middlebury \textit{Motorcycle} ($K{=}3$, SG), unguarded cell-wise LP raises $C$ ($21.17\%\to29.43\%$) by shedding common slot-1 depth points ($-647$) to gain slot-3 points ($+146$), lowering usable $\le 5\%$ depth yield ($31.61\%\to23.35\%$). (d) As $K$ grows on Middlebury v3, cell-wise LP collapses to $0\%$ despite a $92.80\%$ oracle, while direct error-odds retains $W{=}78.15\%$.}
+\label{fig:teaser}
+\end{figure*}
+
+\section{Introduction}
+A stereo matcher equipped with strong disparity proposals and high-confidence scores can still be forced to abstain on every pixel when asked to certify worst-case reliability across depth orderings. Suppose each pixel query produces $K$ disparity proposals $d_1 < \cdots < d_K$ sorted from far to near, and a selective policy either commits to one proposal or defers. Global risk--coverage curves can look encouraging even when the matcher abandons almost every query whose true match lies in an unfavorable ordering slot---for instance, a background occlusion edge or a foreground thin structure. Requiring a selective error cap for \emph{every} in-list true slot while maximizing the smallest retention rate prevents any geometric regime from disappearing.
+
+Yet enforcing this per-position guarantee exposes a striking failure mode: when the candidate list expands or when a stronger matcher such as ICCV~2025 S$^2$M$^2$-S~\cite{s2m2} replaces a classical tree scorer, certified retention can paradoxically drop to \emph{zero} (Fig.~\ref{fig:teaser}a,d). Distinguishing \emph{why} abstention occurs is essential because each cause demands a different remedy:
+\begin{enumerate}
+ \item \textbf{Score compression.} Replacing full evidence by a fixed scalar confidence destroys cross-slot separation. In a Gaussian offset model at $1\%$ risk, expanding $K$ from $3$ to $5$ drives the population optimum of a fixed nearest-site confidence from $30.83\%$ to $0\%$, even though unrestricted observations retain positive coverage at every finite $K$.
+ \item \textbf{Certificate fragmentation.} Bounding all $K(K-1)$ off-diagonal confusion cells separately before optimizing an LP spends the error budget quadratically in $K$. On real images with $K\in\{5,7\}$, cell-wise LPs routinely collapse to $0\%$ even when the full-label oracle exceeds $92\%$.
+ \item \textbf{Finite-audit sample barriers.} Even on a noiseless pool with tied scores, Bernoulli auditing at rate $p$ cannot distinguish a rare true slot from relabeled common predictions when rare counts fall below $\sim 200$.
+\end{enumerate}
+
+Moreover, optimizing worst-slot gross acceptance $C$ alone can backfire geometrically. On Middlebury v3, ETH3D, and Mobile~2021, cell-wise slot-dependent cutoffs improve $C$ on SG at the cost of usable $\le 5\%$ depth-point yield in 29 of 30 scene groups (Fig.~\ref{fig:teaser}c) and actually \emph{reduce} $C$ across all three pools when paired with S$^2$M$^2$-S unless refined by a second-stage tie-breaker.
+
+\paragraph{Contributions.}
+We make four contributions toward diagnosing and resolving worst-position stereo abstention:
+\begin{itemize}
+ \item \textbf{Feasibility and score-compression theory.} Proposition~\ref{prop:spectral} characterizes the exact infimum risk budget $\alpha_{\inf}=\pf/(1+\pf)$ for positive worst-slot coverage via column-wise Perron spectral optimization~\cite{cvetkovic}. Theorem~\ref{thm:law} and Proposition~\ref{prop:nearest} separate full-observation Gaussian limits from fixed-score collapse ($K{=}3\to5$), and Proposition~\ref{prop:converse} establishes a finite-audit converse on imbalanced pools.
+ \item \textbf{Controlled statistical baselines.} Re-evaluating the prefix-martingale LP on identical SG splits shows that same-LP exact Clopper--Pearson inversion matches or slightly outperforms the original prefix envelope ($23.47\%$ vs.\ $22.81\%$ on Middlebury $p{=}10\%$), correcting prior label-efficiency claims and isolating where prefix indexing helps.
+ \item \textbf{Pooled calibration and direct error-odds testing.} We pool off-diagonal error and miss streams before bounding and derive a direct nonnegative martingale test of $E_i \le \theta_i D_i$ over a pre-audit profile menu (Proposition~\ref{prop:odds}), alongside a two-stage lexicographic LP (\emph{lex}) that recovers S$^2$M$^2$-S depth yield without held-out labels.
+ \item \textbf{Four-benchmark validation.} Across Middlebury v3 Q, ETH3D, Mobile~2021, and a frozen Middlebury~2006 check (76,759 queries at $K{=}5, p{=}10\%$), pooled counts raise worst-slot correct recall $W$ from $57.29\%$ to $93.36\%$, while direct error-odds rescues severe rare-slot deferral on ETH3D $K{=}5$ ($0\% \to 45.34\%$, $98/100$ fresh seeds positive).
+\end{itemize}
+
+\section{Problem Setup and Related Work}
+Consider a fixed finite pool of stereo queries. For each query, a frozen candidate generator and scorer output $K$ disparity proposals sorted $d_1 < \cdots < d_K$, a predicted slot $j \in \{1,\ldots,K\}$, and a confidence $q \in [0,1]$. Conditional on eligibility (valid ground-truth disparity), the latent true state $i$ belongs to $\{1,\ldots,K\}\cup\{\varnothing\}$, where $i \le K$ indexes the unique proposal within $1\text{ px}$ of ground truth and $i=\varnothing$ denotes a miss. A randomized selection rule outputs $J \in \{1,\ldots,K,\bot\}$, where $J=\bot$ defers.
+
+For each state $i$, let $\prob_i$ denote the empirical uniform distribution over unaudited eligible queries in state $i$ together with any policy coins. Define state acceptance and correct recall
+\begin{equation}
+ c_i = \prob_i(J \ne \bot), \qquad f_i = \prob_i(J = i).
+\end{equation}
+Given selective risk budget $\alpha \in (0,1)$ with $\xi = \alpha/(1-\alpha)$ and miss budget $\beta \in (0,1)$, we seek
+\begin{equation}
+ V = \sup_{\text{rules}} \min_{i\in\{1,\ldots,K\}} c_i
+ \quad\text{s.t.}\quad
+ c_i - f_i \le \xi f_i\ (i\le K),\ \ c_\varnothing \le \beta.
+ \label{eq:goal}
+\end{equation}
+Whenever $c_i>0$, the first constraint is equivalent to conditional selective error $1 - f_i/c_i \le \alpha$; when $c_i=0$ it holds vacuously (undefined ratio, reported separately alongside deferral counts). Because gross acceptance $C = \min_{i\le K} c_i$ counts wrong acceptances up to $\alpha c_i$, we also evaluate worst-slot correct recall $W = \min_{i\le K} f_i$, which satisfies $W \le C \le W/(1-\alpha)$. To track downstream utility, we report \emph{usable depth yield} (fraction of all eligible held-out queries---including misses---that are accepted with relative depth error $|d-\hat d|/(\hat d+d_{\mathrm{offs}})\le 5\%$) and \emph{1-px correct yield} ($\sum_{i=1}^K N_i f_i / \sum_{i\in\{1..K,\varnothing\}} N_i$).
+
+\paragraph{Related work.}
+Classical and learned stereo confidence estimators~\cite{hu,poggi,chen} rank pixel disparities from matching volumes, SGM~\cite{sgm}, or deep matchers such as HITNet~\cite{hit} and S$^2$M$^2$~\cite{s2m2}; we take these frozen scores as input and study how policy constraints govern retention across positions. In selective classification, optimal reject rules~\cite{franc} target aggregate risk, which can amplify group disparities~\cite{jones}, while class-conditional abstention~\cite{kalan} bounds unconditional error mass rather than the post-acceptance error ratio ($c_i-f_i \le \xi f_i$) studied here and in postselected discrimination~\cite{regula,gupta}. Our Gaussian lattice model builds on integer-aperture GNSS ambiguity resolution~\cite{teunissen,kondo}, while our spectral feasibility criterion connects to greedy Perron optimization~\cite{cvetkovic}. For finite-pool calibration, Learn-then-Test~\cite{learn} and Clopper--Pearson~\cite{clopper} with Holm correction~\cite{holm} calibrate threshold grids, and nonnegative supermartingales~\cite{howard,waudby} enable time-uniform bounds; we adapt prefix martingales to direct error-odds testing across pooled streams.

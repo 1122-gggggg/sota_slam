@@ -1,0 +1,175 @@
+\section{Re-assessing Baselines and Modern Matchers}
+\label{sec:exp_baselines}
+
+\subsection{Same-LP exact binomial control vs.\ external baselines}
+\label{sec:controls}
+We first re-evaluate the original Middlebury v3 Q and ETH3D SG splits (seeds 41100--41119, eligible-only auditing, $\alpha{=}\beta{=}10\%$, $\delta{=}0.05/48$). Table~\ref{tab:controls} and Fig.~\ref{fig:controls_tradeoff}a compare 3D CP-Holm ($201^3$)~\cite{clopper,holm}, WSR-PPR~\cite{waudby}, the original Prefix+LP, and Same-LP Exact CP (inverting exact binomial tails per cell--cut before calling the identical LP). Same-LP Exact CP slightly \emph{exceeds} Prefix+LP in certified $v^-$ at both $p=10\%$ ($23.47\%$ vs.\ $22.81\%$ on Middlebury; $45.99\%$ vs.\ $45.07\%$ on ETH3D) and $p=50\%$ ($29.71\%$ vs.\ $29.23\%$; $52.80\%$ vs.\ $52.11\%$). Thus, the previously reported $1.75\times\text{--}2.33\times$ label advantage over WSR-PPR and 3D CP-Holm reflects multiplicity across $201^3$ strategies rather than a unique property of prefix martingales; prefix indexing mainly prevents multiplicity collapse across single-cut menus (Sec.~\ref{sec:direct}).
+
+Checking split-level attainment of the original targets ($25\%$ on Middlebury, $49.5\%$ on ETH3D) shows Prefix+LP meets the target on $14/20$ splits at Middlebury $p=15\%$ ($v^-=25.38\%$) and $12/20$ at ETH3D $p=20\%$ ($v^-=49.5045\%$), whereas Same-LP Exact CP reaches $20/20$ ($26.14\%$) and $18/20$ ($50.29\%$) at the same audit fractions. Incorporating known unlabelled column margins (\emph{+margins}) raises $v^-$ further ($25.35\%, 48.96\%$ at $p=10\%$), but requires advance knowledge of remaining eligible counts per predicted slot and is valid only when eligibility masks are known prior to auditing. Finally, LTT-FST~\cite{learn} halts at $t=1$ simply because all SG scores are $<1$, and Kalan-CC~\cite{kalan} targets unconditional class-conditional mass rather than post-acceptance ratios (incurring $82.10\%$ selective error at $p=10\%$); we treat them as ordering and objective ablations rather than direct competitors.
+
+\begin{table}[!t]
+\centering
+\caption{Original SG eligible-audit splits ($\alpha{=}\beta{=}10\%$, $\delta{=}0.05/48$, 20 splits; \%). Same-LP Exact CP matches or outperforms Prefix+LP. $^*$Margins require known eligible column totals.}
+\label{tab:controls}
+\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & M $v^-_{.1}$ & E $v^-_{.1}$ & M $v^-_{.5}$ ($C$) & E $v^-_{.5}$ ($C$)\\
+\midrule
+CP-Holm ($201^3$)~\cite{clopper,holm} & 0.00 & 0.00 & 28.04 (32.60) & 50.57 (55.00)\\
+WSR-PPR~\cite{waudby} & 19.25 & 35.07 & 27.12 (32.25) & 50.26 (55.14)\\
+Original Prefix + LP & 22.81 & 45.07 & 29.23 (34.00) & 52.11 (57.01)\\
+Exact CP + Same LP & \textbf{23.47} & \textbf{45.99} & \textbf{29.71} (34.09) & \textbf{52.80} (57.27)\\
+\midrule
+Exact CP + Marg.$^*$ & 25.35 & 48.96 & 31.13 (33.76) & 54.91 (57.63)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{fig/controls_tradeoff.pdf}
+\caption{(a) Certified $v^-$ across audit probabilities on original SG splits: Exact CP + Same LP matches or exceeds Prefix+LP across $p\ge10\%$. (b) On full-grid $K{=}3$ pools ($p{=}10\%$), moving from Pooled Shared (open) to Cell-wise Separate (filled) drops usable $\le5\%$ depth yield in $29/30$ scene groups and hurts S$^2$M$^2$-S $W$ across all pools; two-stage lexicographic refinement (\emph{lex}, stars) restores ETH3D S$^2$M$^2$-S from $W{=}72.73\%$ to $94.64\%$ and depth yield from $38.99\%$ to $45.88\%$.}
+\label{fig:controls_tradeoff}
+\end{figure*}
+
+\subsection{New pools, \texorpdfstring{S$^2$M$^2$-S}{S2M2-S}, and usable depth yield}
+\label{sec:pools}
+We expand to four public datasets under full-grid $\operatorname{Bernoulli}(p)$ auditing (seeds 76100--76119): \textbf{Middlebury v3 Q}~\cite{mid} (15 pairs / 12 scene groups; 118,400 grid / 104,678 eligible), \textbf{ETH3D}~\cite{eth} (27 / 7; 250,823 / 149,881), \textbf{Mobile 2021}~\cite{mid2021} (24 / 11 half-resolution pairs, finite left ground truth; 313,998 / 291,869), and a frozen follow-up on \textbf{Middlebury 2006} ThirdSize~\cite{mid2006} (21 pairs, views 1 and 5; 76,759 / 74,286). Alongside SG (trained on Middlebury+ETH3D for Mobile), we test frozen ICCV~2025 \textbf{S$^2$M$^2$-S}~\cite{s2m2} (\texttt{CH128NTR1.pth}, pretraining overlap unknown). For NCC proposals, S$^2$M$^2$-S selects the peak nearest its prediction, scored by clipped confidence divided by $1+|d_j-\hat d|$.
+
+\begin{table*}[t]
+\centering
+\caption{Three-candidate full-grid evaluation at $p{=}10\%$ ($\alpha{=}\beta{=}10\%$, 20 splits; \%). Each entry gives certified $v^-$ / measured $C$ / measured $W$ / usable $\le5\%$ depth yield. Cell-wise LP (\emph{Separate}) raises SG $C$ on Middlebury and ETH3D at the expense of depth yield, and degrades S$^2$M$^2$-S across all three pools; two-stage \emph{Lex} recovers S$^2$M$^2$-S retention and depth yield on ETH3D without held-out labels.}
+\label{tab:proposals}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{llccc}
+\toprule
+Scorer & Policy & Middlebury v3 (11.9k/10.5k) & ETH3D (25.2k/15.0k) & Mobile 2021 (31.5k/29.3k) \\
+\midrule
+SG & Pooled Shared & 14.32 / 21.17 / 20.98 / \textbf{31.61} & 41.71 / 48.88 / 48.73 / \textbf{35.80} & 52.67 / \textbf{61.35} / \textbf{61.09} / \textbf{37.49} \\
+SG & Matched & 19.98 / 27.09 / 26.95 / 25.12 & 44.12 / 51.64 / 51.58 / 33.88 & 50.24 / 57.91 / 57.68 / 35.40 \\
+SG & Cell Separate & \textbf{22.53} / \textbf{29.43} / \textbf{29.23} / 23.35 & \textbf{45.08} / \textbf{52.69} / \textbf{52.63} / 32.99 & 50.24 / 57.92 / 57.68 / 35.40 \\
+\midrule
+S$^2$M$^2$-S & Pooled Shared & \textbf{70.32} / \textbf{89.86} / \textbf{89.77} / \textbf{69.59} & 61.21 / 96.45 / 96.39 / \textbf{46.20} & 80.19 / \textbf{94.48} / \textbf{94.37} / \textbf{57.12} \\
+S$^2$M$^2$-S & Matched & 67.14 / 82.76 / 82.69 / 64.15 & 62.17 / \textbf{97.10} / \textbf{97.06} / 46.09 & 79.88 / 92.79 / 92.69 / 56.10 \\
+S$^2$M$^2$-S & Cell Separate & 67.87 / 82.21 / 82.14 / 63.85 & \textbf{63.38} / 72.73 / 72.73 / 38.99 & \textbf{80.56} / 91.16 / 91.05 / 55.88 \\
+S$^2$M$^2$-S & Two-Stage Lex & 67.87 / 82.21 / 82.14 / 63.85 & \textbf{63.38} / 94.69 / 94.64 / 45.88 & \textbf{80.56} / 91.16 / 91.05 / 55.88 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:proposals} and Fig.~\ref{fig:controls_tradeoff}b reveal two empirical findings at $p=10\%$ ($11{,}906$, $25{,}159$, and $31{,}512$ attempted audits yielding $10{,}506$, $15{,}038$, and $29{,}292$ valid labels): (1) relative to pooled-error shared thresholding, cell-wise SG raises $C$ by $+8.26{\pm}1.21$ and $+3.80{\pm}0.36$ points on Middlebury and ETH3D, but \emph{lowers} $C$ by $-3.43{\pm}0.47$ on Mobile~2021 and cuts depth yield in $12/12$, $6/7$, and $11/11$ scene groups; (2) on S$^2$M$^2$-S, cell-wise separate LP raises $v^-$ on ETH3D and Mobile yet \emph{reduces} held-out $C$ on all three pools ($89.86\to82.21$, $96.45\to72.73$, $94.48\to91.16$) and lowers depth yield across all $30$ groups. Second-stage \emph{lex} jumps ETH3D $C$ from $72.73\%$ to $94.69\%$ (depth yield $38.99\%\to45.88\%$) at identical $v^-=63.38\%$. Conversely, a guarded three-cut control requiring certified $W$ gain without depth-point loss fell back to the shared anchor on all $480/480$ splits despite full-pool oracle headroom (Appendix~B.4).
+
+\paragraph{Native continuous \texorpdfstring{S$^2$M$^2$-S}{S2M2-S} disparities.}
+Partitioning S$^2$M$^2$-S predictions into per-image far/medium/near tertile bands ($\alpha{=}5\%$ relative depth error $>5\%$, no miss state) gives $100\%$ acceptance on Middlebury and Mobile ($99.12\%$ and $97.83\%$ depth yield), but $0\%$ measured and $0\%$ oracle coverage on ETH3D because $61.42\%$ of clipped confidences tie at $1.0$ and the far band has $19.30\%$ unfiltered error. Adding exploratory cross-scale consistency raises ETH3D $C$ to $30.94\%$ (shared) and $32.19\%$ (separate), while mean coverage drops from $41.39\%$ to $34.66\%$ (Appendix~B.3).
+
+\section{Candidate Expansion and Mechanism Isolation}
+\label{sec:exp_expansion}
+
+\subsection{Separating oracle feasibility from certificate collapse}
+\label{sec:ambiguity}
+We extract $K\in\{3,5,7\}$ NCC peaks on the common $x\ge50$ grid across all four datasets with S$^2$M$^2$-S nearest-peak scoring. (Changing $K$ jointly alters miss rates, slot definitions, and rarity, so cross-$K$ shifts are not single-factor causal effects.) Table~\ref{tab:ambiguity} applies Proposition~\ref{prop:spectral} at $\alpha=\beta=10\%$ ($20$ splits). On Middlebury $K=7$ ($p=10\%$), ETH3D $K=5$ ($p=10\%$), and ETH3D $K=7$ ($p\in\{10\%,50\%\}$), cell-wise inner $\alpha_{\inf}$ exceeds $10\%$ ($13.15\%$--$61.87\%$), forcing $0/20$ positive certificates and $C=0\%$, whereas the held-out oracle achieves $\alpha_{\inf}=0.00\%$ and $C=92.80\%$--$98.58\%$. The failure is therefore purely statistical fragmentation, not score compression.
+
+\begin{table}[!t]
+\centering
+\caption{Certificate collapse vs.\ full-label oracle on $x\ge 50$ S$^2$M$^2$-S pools ($\alpha{=}\beta{=}10\%$, 20 splits). Cell-wise inner $\alpha_{\inf}>10\%$ forces complete deferral ($C{=}0\%$) despite ${>}92\%$ oracle coverage (oracle $\alpha_{\inf}{=}0\%$).}
+\label{tab:ambiguity}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Pool, $K$, audit $p$ & $\min_i N_i$ & Inner $\alpha_{\inf}$ & Cell $C$ & Oracle $C$\\
+\midrule
+Mid v3, $K{=}7$, $p{=}10\%$ & 3,013 & 13.15\% & 0 & 92.80\%\\
+ETH3D, $K{=}5$, $p{=}10\%$  & 684   & 16.79\% & 0 & 98.58\%\\
+ETH3D, $K{=}7$, $p{=}10\%$  & 187   & 61.87\% & 0 & 98.15\%\\
+ETH3D, $K{=}7$, $p{=}50\%$  & 187   & 21.56\% & 0 & 98.13\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pooled calibration, direct odds, and 2006 check}
+\label{sec:odds}
+Table~\ref{tab:odds} and Fig.~\ref{fig:candidates} evaluate \emph{Cell LP} (optimizing $C$) against \emph{Pooled} error/miss counts, \emph{Direct Shared}, and \emph{Direct Menu} (all three optimizing $W$) across all four pools and $K\in\{3,5,7\}$ at $p=10\%$, $\alpha=\beta=10\%$. Every method records $0/20$ risk or lower-bound violations across all splits.
+
+\begin{table*}[t]
+\centering
+\caption{Candidate expansion across four datasets at $p{=}10\%$, $\alpha{=}\beta{=}10\%$ (20 splits; \%). Cell LP optimizes $C$; Pooled, Direct Shared, and Direct Menu optimize $W$. Last three columns give Menu certified lower bound $v_W^-$, 1-px correct yield over all eligible held-out queries, and positive splits ($/20$). Zero risk or lower-bound failures occurred in all settings.}
+\label{tab:odds}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{lr@{\hspace{12pt}}rrrr@{\hspace{12pt}}rrr}
+\toprule
+Pool & $K$ & Cell LP $W$ & Pooled $W$ & Direct Shared $W$ & Direct Menu $W$ & Menu $v_W^-$ & Menu 1-px yield & Pos.\\
+\midrule
+Middlebury v3 & 3 & 81.76 & \textbf{90.02} & 89.87 & 89.87 & 71.47 & 68.39 & 20\\
+              & 5 & 58.11 & \textbf{84.28} & 84.02 & 84.02 & 56.98 & 67.75 & 20\\
+              & 7 & 0.00  & 76.80 & \textbf{78.15} & \textbf{78.15} & 42.11 & 65.91 & 20\\
+\midrule
+ETH3D         & 3 & 72.61 & \textbf{96.50} & 96.47 & 96.47 & 63.51 & 68.05 & 20\\
+              & 5 & 0.00  & 0.00  & 0.00  & \textbf{45.34} & 25.49 & 33.38 & 19\\
+              & 7 & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0.00  & 0\\
+\midrule
+Mobile 2021   & 3 & 90.83 & \textbf{94.37} & 94.33 & 94.33 & 81.45 & 54.82 & 20\\
+              & 5 & 84.12 & \textbf{90.94} & 90.88 & 90.88 & 71.34 & 56.29 & 20\\
+              & 7 & 53.22 & \textbf{87.14} & 87.04 & 87.04 & 59.33 & 56.93 & 20\\
+\midrule
+Middlebury 2006 & 3 & 89.43 & \textbf{96.96} & 96.92 & 96.92 & 75.37 & 78.35 & 20\\
+(frozen check)  & 5 & 57.29 & \textbf{93.36} & 93.24 & 93.24 & 60.66 & 78.39 & 20\\
+                & 7 & 0.00  & 82.02 & \textbf{87.30} & \textbf{87.30} & 44.36 & 77.90 & 20\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.78\textwidth]{fig/candidates.pdf}
+\caption{Worst-slot correct recall $W$ across candidate counts and audit fractions ($\alpha{=}\beta{=}10\%$). Top row ($p{=}10\%$): pooling errors and misses resolves Cell LP collapse on Middlebury v3 ($K{=}7$) and 2006 ($K{=}7$), while the Direct Odds Menu rescues rare-slot deferral on ETH3D ($K{=}5$: $0\%\to45.34\%$). Bottom row: audit sweeps across $p\in[2\%,50\%]$ show that all methods still abstain when ETH3D $K{=}5$ drops to $p\le 5\%$.}
+\label{fig:candidates}
+\end{figure*}
+
+\paragraph{Frozen Middlebury 2006 check and counterexamples.}
+Before opening Middlebury~2006 labels, we froze all six methods. On the primary $K=5, p=10\%$ comparison ($7{,}720$ attempted / $7{,}465$ valid labels), Direct Menu and Direct Shared tie at $W=93.24\%$, slightly below Pooled ($93.36\%$) and far above Cell LP ($57.29\%$), with $1$-px correct yield $78.39\%$ (Menu) and $78.50\%$ (Pooled) vs.\ $51.71\%$ (Cell LP). Across all 63 settings on the first three pools at $\alpha=10\%$ ($p\in\{2,5,10,15,20,35,50\}\%$), Direct Menu vs.\ Direct Shared records 5 wins, 3 losses, and 55 ties ($10^{-7}$ tolerance), and 11 wins, 41 losses, 11 ties vs.\ Pooled. Thus, Pooled is the strongest default; the menu's distinct value is rescuing severe rare-slot imbalance such as ETH3D $K=5$ ($0\% \to 45.34\%$, $19/20$ splits positive), while ETH3D $K=7, p=10\%$ ($n=187$) stays at $0\%$ for every method (Proposition~\ref{prop:converse}).
+
+\paragraph{Stream-aggregation isolation and 100-seed audit.}
+Table~\ref{tab:isolation_fresh}a isolates which pooled streams drive recovery under a fixed shared cut, common thinning, $W$ objective, and fixed $\delta$-allocation: pooling only misses never gives positive coverage when cells are fragmented, pooling only errors partially recovers ($37.52\%$, $79.32\%$, $63.31\%$), and pooling both yields super-additive gains ($65.17\%$, $86.77\%$, $92.77\%$), yet still leaves ETH3D $K=5$ at $0\%$. Table~\ref{tab:isolation_fresh}b confirms robustness on 100 fresh audit masks (seeds 88200--88299): Direct Menu achieves $W=47.26\%$ ($98/100$ positive) on ETH3D $K=5, p=10\%$ and $43.25\%$ ($87/100$) on ETH3D $K=7, p=50\%$ where Direct Shared stays at $0\%$, while slightly trailing Shared on Middlebury $K=7, p=5\%$ ($60.87\%$ vs.\ $61.57\%$).
+
+\begin{table*}[!t]
+\centering
+\caption{(a) Post-hoc stream aggregation isolation ($p{=}10\%$, measured $W$ in \%): pooling errors and misses acts super-additively yet still fails on ETH3D $K{=}5$. (b) 100-mask audit sensitivity (88200--88299): Menu rescues ETH3D $K{=}5$ ($p{=}10\%$) and $K{=}7$ ($p{=}50\%$).}
+\label{tab:isolation_fresh}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llrrrr}
+\multicolumn{6}{l}{\textbf{(a) Aggregation isolation (fixed shared cut, $p{=}10\%$)}} \\
+\toprule
+Pool & $K$ & Neither & Errors only & Misses only & Both\\
+\midrule
+Mid v3 & 7 & 0.00 & 37.52 & 0.00 & \textbf{65.17}\\
+ETH3D  & 5 & 0.00 & 0.00  & 0.00 & 0.00\\
+Mobile & 7 & 0.00 & 79.32 & 0.00 & \textbf{86.77}\\
+Mid 2006 & 5 & 0.00 & 63.31 & 0.00 & \textbf{92.77}\\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}{llrrrr}
+\multicolumn{6}{l}{\textbf{(b) 100-seed fresh audit (Direct Shared vs.\ Direct Menu)}} \\
+\toprule
+Pool, $K$, $p$ & Shared $W$ & Menu $W$ & Menu $v_W^-$ & Pos. & Yield\\
+\midrule
+ETH3D, 5, 10\% & 0.00 & \textbf{47.26} & 26.29 & 98/100 & 34.78\\
+ETH3D, 7, 50\% & 0.00 & \textbf{43.25} & 20.01 & 87/100 & 32.72\\
+ETH3D, 7, 10\% & 0.00 & 0.00  & 0.00  & 0/100  & 0.00\\
+Mid v3, 7, 5\% & \textbf{61.57} & 60.87 & 26.78 & 94/100 & 51.31\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+When a stereo matcher abstains across all candidates despite accurate proposals, our analysis separates three remedies: (1) check spectral feasibility $\alpha_{\inf}$ (Proposition~\ref{prop:spectral}) on the score table to detect score compression; (2) pool off-diagonal error and miss streams before calibration (\emph{Pooled}) as a strong default with \emph{lex} tie-breaking; and (3) deploy a pre-audit profile menu with direct error-odds testing (Proposition~\ref{prop:odds}) when rare-slot imbalance causes complete deferral, recognizing that extreme rarity ($<200$ labels at $p=10\%$) hits a finite-audit barrier (Proposition~\ref{prop:converse}).
+
+\paragraph{Limitations.}
+Guarantees hold in expectation over policy coins on eligible unaudited queries of a fixed pool, not per image: under primary SG, $2/15$ Middlebury and $9/27$ ETH3D pairs exceed $10\%$ miss acceptance (up to $40.25\%$ on \textit{forest\_2s}), and four-fold transfer reaches $11.09\%$ on Middlebury (Appendix~B.5). Full-grid audits expend queries on unlabelled pixels ($11{,}906$ attempts for $10{,}506$ labels on Middlebury v3), public S$^2$M$^2$-S pretraining overlap is unknown, and our metrics measure candidate retention and depth-point proxy yield rather than multi-view 3D surface fusion or SLAM trajectory accuracy.

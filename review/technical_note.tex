@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=19mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\definecolor{ink}{HTML}{132942}
+\definecolor{dim}{HTML}{435D76}
+\definecolor{teal}{HTML}{007563}
+\definecolor{rust}{HTML}{B64A22}
+\definecolor{ice}{HTML}{EAF4F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When stereo selection fails}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{empty}
+\newcommand{\head}[2]{\noindent{\small\sffamily\bfseries\color{teal}STEREO MATCHING\enspace / \enspace TECHNICAL NOTE\hfill #1}\par
+\vspace{4pt}{\color{teal}\hrule height 1.2pt}\vspace{11pt}
+{\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\foot}[1]{\par\vfill{\color{dim}\hrule}\vspace{4pt}
+{\small\sffamily\color{dim}#1\hfill \textbf{\thepage}\enspace / \enspace 5}\newpage}
+\newcommand{\takeaway}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-16pt\relax}{\sffamily #1}}\endgroup\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pf}{\rho_*}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\plotpanel}[5]{%
+\begin{scope}[xshift=#1cm]
+\node[font=\sffamily\small\bfseries] at (1.52,3.03) {#2};
+\foreach \y in {0,1.23,2.46} \draw[dim!28] (0,\y)--(3.09,\y);
+\foreach \label/\x/\a/\b/\c in {3/0.5/#3,5/1.54/#4,7/2.58/#5}{
+\foreach \shift/\val/\col in {-0.285/\a/dim,0/\b/teal,.285/\c/rust}{
+\fill[\col] (\x+\shift-.12,0) rectangle (\x+\shift+.12,{.0246*\val});
+\ifdim\val pt<0.01pt\fill[\col] (\x+\shift,0) circle[radius=1.2pt];\fi}
+\node[font=\sffamily\small] at (\x,-.29) {\label};}
+\end{scope}}
+\begin{document}
+\color{ink}
+\head{01 \enspace EVIDENCE}{When stereo selection fails}
+\textbf{Why can a matcher with good proposals defer everywhere?}
+One obstacle is the information lost when observations become a score. A second is the uncertainty left by a small audit. A third is the cost of bounding each possible error destination separately. These mechanisms have different remedies.
+
+\sub{What changes as the candidate list grows?}
+The plot shows measured worst-slot correct recall $W$ (\%) at $K=3,5,7$ candidates. Each bar averages 20 audit masks, including zeros. Dots on the axis mark zeros.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\v in {0/0,1.23/50,2.46/100}
+  \node[anchor=east,font=\sffamily\footnotesize,text=dim] at (-.06,\y) {\v};
+\plotpanel{0}{Middlebury v3}{81.765/90.023/89.865}{58.113/84.279/84.016}{0/76.800/78.149}
+\plotpanel{3.77}{ETH3D}{72.612/96.496/96.466}{0/0/45.335}{0/0/0}
+\plotpanel{7.54}{Mobile 2021}{90.832/94.375/94.328}{84.123/90.944/90.882}{53.219/87.140/87.044}
+\plotpanel{11.31}{Middlebury 2006}{89.434/96.957/96.917}{57.295/93.360/93.240}{0/82.019/87.297}
+\end{tikzpicture}
+
+{\small\sffamily \textcolor{dim}{$\blacksquare$ Original cell LP}\quad
+\textcolor{teal}{$\blacksquare$ Pooled counts, shared cut}\quad
+\textcolor{rust}{$\blacksquare$ Direct odds, profile menu}}
+\end{center}
+\vspace{-5pt}
+Use the NCC peak closest to frozen \href{https://github.com/junhong-3dv/s2m2}{S$^2$M$^2$-S} disparity and divide clipped confidence by one plus the distance. Keep $x\ge50$ pixels for all $K$. Each eligible query has one true slot within one pixel or is a miss. Draw audits on the full grid at $p=.10$. Both risk budgets are $.10$. All guarantees refer to eligible unaudited queries, in expectation over policy coins. New methods optimize a lower bound on $W$. The original LP targets total acceptance $C$.
+
+\sub{Isolating aggregation}
+Hold fixed a shared cut, common thinning, the $W$ objective, the original tail cost and all diagonal and total bounds. Change only which streams are summed \emph{before} bounding. Columns give measured $W$ in percent. This post-hoc control uses a different allocation from the plot.
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Pool & $K$ & Neither & Errors only & Misses only & Both\\
+\midrule
+Middlebury v3 & 7 & 0.00 & 37.52 & 0.00 & 65.17\\
+ETH3D         & 5 & 0.00 & 0.00 & 0.00 & 0.00\\
+Mobile 2021   & 7 & 0.00 & 79.32 & 0.00 & 86.77\\
+Middlebury 2006 & 5 & 0.00 & 63.31 & 0.00 & 92.77\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{A separate check.} The six methods were fixed locally before inspecting 2006 labels. Its primary comparison at $K=5$ gave $93.24\%$ for both the direct shared and menu tests. A simpler pooled bound gave $93.36\%$. Pretraining overlap is unknown. This public follow-up offers no evidence of a general advantage for profiles.
+\takeaway{\textbf{Reading the results.} Test whether a weak score limits the oracle first. If the oracle succeeds, check which part of the certificate fails. A larger policy class may require substantially more evidence.}
+\foot{Exploratory research draft \enspace / \enspace 14 December 2026}
+\head{02 \enspace FEASIBILITY}{A risk threshold for any finite score table}
+For each true slot $i\in\{1,\ldots,K\}$, let $c_i$ be its conditional acceptance probability and $f_i$ its conditional correct decision probability. Write $C=\min_i c_i$, $W=\min_i f_i$, and $\xi=\alpha/(1-\alpha)$ for $0<\alpha<1$. Requiring $c_i-f_i\le\xi f_i$ gives $W\le C\le W/(1-\alpha)$. At zero acceptance the risk ratio is undefined.
+
+\sub{A column for each predicted slot}
+The unnormalized correct mass at cut $t$ for prediction $j$ is $D_j(t)$. The wrong mass from true $i$ to prediction $j$ is $B_{ij}(t)$. Use comparable units within each true row. For an inner certificate substitute lower diagonal and upper error counts. Allow arbitrary threshold mixtures independently for each prediction, including deferral. All state denominators must be finite and positive. Any miss cap must permit sufficiently small common thinning, as when $\beta>0$ and the lower miss total is positive.
+
+For each $j$, require at least one cut with $D_j(t)>0$. Otherwise positive minimum coverage is impossible. For positive cuts define a column $b^j(t)$ with zero at $j$ and entries $B_{ij}(t)/D_j(t)$ elsewhere. Let $\rho$ denote spectral radius.
+\takeaway{\textbf{Proposition 1.} The infimum selective risk budget for a positive minimum is
+\[
+ \alpha_{\inf}=\frac{\pf}{1+\pf},\qquad
+ \pf=\min_{t_1,\ldots,t_K}\rho\big([b^1(t_1)\ \cdots\ b^K(t_K)]\big).
+\]
+For the inner LP, the same formula characterizes a positive certified minimum.}
+
+\textbf{Necessity.} Let $w_{jt}$ be mixture weights. Positive coverage and the risk constraints force $F_j=\sum_t w_{jt}D_j(t)>0$. Discard zero-diagonal terms, which can only remove errors. Form
+\[
+\bar b^j=\sum_{t:D_j(t)>0} w_{jt}D_j(t)b^j(t)/F_j,\qquad \bar B F\le\xi F.
+\]
+Thus $\rho(\bar B)\le\xi$. Let $y>0$ be a left Perron vector of $\bar B+\epsilon\one\one^\top$. For each $j$ choose a cut minimizing $y^\top b^j(t)$. Its matrix $B$ satisfies $y^\top B\le\rho(\bar B+\epsilon\one\one^\top)y^\top$. Take $\epsilon\downarrow0$ and use continuity. This proves $\pf\le\xi$.
+
+\textbf{Sufficiency.} For a minimizing matrix $B$ and $\xi>\pf$, let $F=(\xi I-B)^{-1}\one>0$ by the nonnegative Neumann series. Use the chosen cut with probability $s F_j/D_j(t_j)$ and defer otherwise. Small $s>0$ makes all probabilities feasible and respects the miss cap. At equality a positive Perron vector suffices. A reducible minimizer may require a separate feasibility check. \sq
+
+\sub{A diagnostic for empty error cells}
+If every finite-cut wrong upper bound is at least $u>0$ and $D_j(t)\le d_j$, then a necessary condition is
+\[
+             \sum_j\frac{u}{u+\xi d_j}\le1.
+\]
+Indeed, with finite-cut weights $s_j$ and $S=\sum s_j$, each row needs $u(S-s_i)\le\xi d_i s_i$. Sum after rearranging. Equal $d_j=d$ require $\xi d\ge(K-1)u$, even with no observed errors. This is a limitation of that certificate.
+\textbf{Numerical check.} Each selected matrix gives an upper bound on $\pf$. For any nonzero $y\ge0$, $\min_{j:y_j>0,t} y^\top b^j(t)/y_j$ gives a lower bound by the transposed subeigenvector inequality. Floating-point agreement checks the implementation. The proof concerns positivity, which can be far weaker than useful coverage.
+\foot{Code \enspace / \enspace ambiguity.py \qquad Spectral optimization follows \href{https://doi.org/10.1007/s10107-020-01585-z}{Cvetkovi\'c \& Protasov}}
+\head{03 \enspace INFORMATION LOSS}{Why three candidates can mislead}
+Let $Y=i+U$, $U\sim\mathcal N(0,\sigma^2)$, $-L\le i\le L$. Predict the nearest allowed integer and score by distance to the closest admissible half-integer boundary, capped at one. Allow a separate nondecreasing acceptance function for each prediction.
+
+\sub{The exact population obstruction}
+At an interior prediction $j$ a positive threshold region has radius $0<r\le1/2$ about $j$. With $d=|i-j|>0$, its wrong to correct mass ratio is
+\[
+ g_d\,\E[\cosh(dU/\sigma^2)\mid |U|\le r],\qquad
+ g_d=\exp[-d^2/(2\sigma^2)].
+\]
+This follows by pairing $u,-u$ in the Gaussian density ratio. It strictly exceeds $g_d$ and decreases to $g_d$ as $r\downarrow0$. At an endpoint, the likelihood ratio decreases outwards. Its smallest threshold average occurs at the cap $q=1$ and equals $Q_\sigma(d+1/2)/Q_\sigma(1/2)$, with $Q_\sigma(x)=\pr(U\ge x)$.
+
+Let $B_L$ have these infima off diagonal and zeros on diagonal. By Proposition 1 and approximation by shrinking bands the infimum is $\rho(B_L)/(1+\rho(B_L))$. Every nondecreasing acceptance is a mixture of level sets up to null boundaries, retaining the atom at the cap. Since the off-diagonal entries are positive, the left Perron vector is positive. The strict interior inequalities rule out equality. On the $.005$ grid use $r=.005$ in place of the interior limit. The minimum is then attained.
+\begin{center}
+\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+$\sigma=.34$ & 3 slots & 5 slots & 7 slots & 11 slots\\
+\midrule
+Continuous risk infimum (\%) & 0.1383 & 1.8391 & 2.2409 & 2.4549\\
+Grid $C$ at 1\% risk (\%) & 30.8311 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $L\ge2$, two adjacent interior slots alone imply $\xi\ge g_1$ by multiplying their inequalities. Thus $\alpha\ge1/(1+\exp(1/(2\sigma^2)))=1.3057\%$ at $\sigma=.34$. The zero at 1\% follows analytically. The unrestricted observation model retains positive coverage at every finite $L$ by Theorem 1 of the manuscript.
+
+\sub{A constructive way to change the score}
+For subcritical $\alpha$, define $T(a)=\sum_{d\in\mathbb Z}g_d^a$ and $T(a_*)=1+\xi$. Pick $a>a_*>1$ and $0<2r<a-a_*$. Change prediction and scoring together. Propose $j$ inside $|Y-aj|\le r$, otherwise defer. Bands are disjoint. Write $P_j$ for the correct probability of band $j$. Thin each band so its correct mass is
+\[
+ f_j=c_L e^{(a-1)j^2/(2\sigma^2)},\qquad c_L=\min_j P_j e^{-(a-1)j^2/(2\sigma^2)} .
+\]
+The likelihood ratio on band $j$ times $f_j/f_i$ is at most $g_d^a e^{r d/\sigma^2}\le g_d^{a-2r}$. Summing proves feasibility. Gaussian bounds at both ends of each band yield $-\log c_L/L^2\to a(a-1)/(2\sigma^2)$. Taking the infimum over designs recovers the unrestricted rate. This existence result can require extremely small thinning probabilities.
+\takeaway{\textbf{Scale check.} With $L=2$, $\sigma=.34$, $a=1.35$ and $r=.05$, the shifted construction has maximum selective error $0.6098\%$ and $C=0.00336\%$. This tiny feasible value illustrates why an oracle coverage curve should accompany every positivity result.}
+\foot{Code \enspace / \enspace score\_limit.py \qquad Gaussian integrals and an independent grid LP}
+\head{04 \enspace LIMITS}{What more data can and cannot resolve}
+\sub{Large ranges with a fixed nearest-site score}
+\textbf{Proposition 2.} For the continuous score on page 3, let $\alpha_*=1-1/T(1)$. As $L$ grows the optimal $C$ is eventually zero below $\alpha_*$, is $\Theta(L^{-1})$ at $\alpha_*$, and is $\Theta(1)$ above it.
+
+\textbf{Proof.} The interior principal submatrix of $B_L$ is symmetric. Its Rayleigh quotient on the all-ones vector tends to $\sum_{d\ne0}g_d$ by summability. The same sum upper-bounds the largest row sum of $B_L$ since each exterior ratio is at most $g_d$. This proves the subcritical statement. Above criticality a fixed sufficiently small interior radius and the endpoint tails suffice. Thin to identical positive correct mass. Dominated convergence applies since the interior ratios are bounded by $g_d\exp(d r/\sigma^2)$.
+
+At equality the upper bound follows from the manuscript's unrestricted Theorem 1. For the lower bound take $r=\epsilon/L$ on interior slots and the endpoint tails. Set $w_j=1-j^2/(4L^2)$ and thin to correct masses $f_j=c w_j/L$, feasible for small fixed $c>0$ since $3/4\le w_j\le1$ on the list. For $|i|\le L$ the full polynomial convolution satisfies
+\[
+ \sum_{d\ne0}g_d w_{i+d}
+  =\xi w_i-\frac{1}{4L^2}\sum_{d\ne0}d^2g_d .
+\]
+Truncating to $|i+d|\le L$ can only increase this by an exponentially small amount. Negative omitted terms require $|i+d|>2L$, hence $|d|>L$. The interior ratio exceeds $g_d$ by at most $g_d[\exp(d^2\epsilon^2/(2\sigma^4L^2))-1]$ since $\cosh x\le e^{x^2/2}$. Its summed contribution is $O(\epsilon^2/L^2)$ uniformly for sufficiently small $\epsilon$, by bounding $e^u-1\le u e^u$ and summing a Gaussian second moment. Choose $\epsilon$ so this fits inside the strict slack. Thus every risk cap holds. \sq
+
+\sub{A finite-audit obstruction even on a perfect table}
+\textbf{Proposition 3.} Suppose labels are unknown outside an independent Bernoulli-$p$ audit. Require probability of a risk violation at most $\delta$ for \emph{every} fixed labeling. Consider a perfect pool with tied scores, $n$ rare predictions and $N$ donor predictions. Policies give common probabilities $x_i,x_j$ within these two slots. Let $A_w=\{x_i>0,\ x_j\ge w x_i\}$, $w>0$. For $m=\lfloor\xi n/w\rfloor+1\le N$ and $m\le r\le N$,
+\[
+ \pr_{\rm clean}(A_w)\le
+ \pr\{\operatorname{Bin}(N,1-p)<r\}
+ +\delta\binom{N}{m}\big/\binom{r}{m}.
+\]
+\textbf{Proof.} Relabel any $m$ donors as rare, fixing predictions and scores. If none is audited, the observations coincide and $A_w$ implies $m x_j>\xi n x_i$ on the alternative. Hence $\pr_{\rm clean}(A_w,\text{ all }m\text{ unaudited})\le\delta$. Average over donor subsets. Conditional on the complete audit mask, the hidden fraction is $\binom{R}{m}/\binom{N}{m}$ for $R$ remaining donors. Restrict to $R\ge r$ and rearrange. \sq
+
+With $n=187,N=42121,p=\alpha=.1,\delta=.05/48,w=1$, taking $r=37678$ yields $1.093\%$ as an upper bound on positive shared action. This is a constructed tied-score example. ETH3D supplied only the two illustrative sizes.
+\foot{Code \enspace / \enspace review\_isolation.py \qquad Converse assumes no advance knowledge of true totals}
+\head{05 \enspace AUDIT DESIGN}{Test the error ratio on score prefixes}
+For a fixed cut $t$ let $D_i,E_i$ count correct and wrong predictions on the eligible unaudited prefix of true slot $i$. Use retention $s x_j$ when the predicted slot is $j$ and the score reaches $t$, with $0<x_j\le1$, $0\le s\le1$. Define $\bar x_i=\max_{j\ne i}x_j$ and $\theta_i=\xi x_i/\bar x_i$. A sufficient condition is $E_i\le\theta_i D_i$, since wrong accepted mass is at most $s\bar x_i E_i$ and correct mass is $s x_iD_i$.
+
+\sub{Two controls using pooled error counts}
+With simultaneous bounds let $r_i=U(E_i)/L(D_i)$, requiring positive denominators. Order the ratios $r_1\ge r_2\ge\cdots$. The shared profile needs $r_1\le\xi$. Some positive profile meets the sufficient inequalities iff $r_1r_2\le\xi^2$. Necessity follows by multiplying the first pair of constraints. For sufficiency use $x_1=1$ and $x_j=\min(1,\xi/r_1)$ for $j>1$, using one if $r_1=0$. The first constraint caps all other components by this value, so the profile is componentwise greatest under these inequalities.
+
+\sub{A direct test with a fixed menu of profiles}
+\textbf{Proposition 4.} Fix $J$ profiles, ranks, predictions, target $\alpha$ and the labelled population before drawing independent audit coins. Implementations may use the entire unlabelled prediction table to set profiles. For a true slot and profile, abbreviate $\theta_i$ by $\theta$. For $h>0$ set
+\[
+ g=-\log(1-p+p e^{-h}),\qquad
+ b=\log\left(\frac{1-(1-p)e^{-g\theta}}{p}\right).
+\]
+Process its true-slot prefix in decreasing score order. Multiply wealth by $e^g$ on each unaudited error and by $e^{g-h}$ on each audited error. For correct predictions use $e^{-g\theta}$ and $e^b$, respectively. Both pairs have conditional mean one. At $h=\infty$, one audited error sets that component to zero. With audit counts $A_D,A_E$ the log product is
+\[
+             g(E_i-\theta D_i)+bA_D-(h-g)A_E.
+\]
+Mix the products with fixed weights $\pi_h$ summing to one. If the desired inequality fails, the resulting nonnegative martingale is at least the observable statistic
+\[
+ Z=\sum_h\pi_h\exp\{b_h A_D-(h-g_h) A_E\}.
+\]
+By Ville's inequality and a union bound, except with probability $\delta_1$, every profile and prefix passing $Z\ge KJ/\delta_1$ in every state satisfies the target. The computation requires only audited labels. Tied groups are kept whole. \sq
+
+\textbf{Selection and scope.} Use $\delta_1=.65\delta$ and $h=(.25,1,4,\infty)$ with weights $(.15,.20,.25,.40)$. Split $.35\delta$ equally across $K$ lower diagonal prefix bounds, one upper miss prefix bound and $K+1$ one-sided total bounds. Set $s=\min(1,\beta L(N_\emptyset)/U(M_t))$ for miss prefix $M_t$, using one for a zero upper bound. Maximize $\min_i s x_iL(D_i)/U(N_i)$ over passing choices or defer. This certifies $W$ for one frozen experiment. Changing the target or selecting among experiments requires its own accounting.
+\textbf{Profiles in the experiment.} On the full grid count predictions per slot with $q\ge.5$, adding one to each count. With $u$ the square root of the ratio of the two smallest counts in increasing order, keep the least frequent prediction at one. Set all other entries jointly to $1,u$ or $\sqrt u$. Deduplicate profiles before auditing. The shared control uses only ones.
+\foot{Code \enspace / \enspace pooled\_odds.py \qquad Full settings and negative results in ICCV\_REVIEW.md}
+\end{document}

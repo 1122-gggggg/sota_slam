@@ -1,0 +1,91 @@
+\section{Score Limits and Sample Barriers}
+\label{sec:theory}
+
+\subsection{Spectral feasibility for finite score tables}
+\label{sec:spectral}
+Fix a finite threshold grid $\calT$ containing $0$ and $+\infty$. Consider policies that independently select or mix thresholds for each predicted slot $j \in \{1,\ldots,K\}$ (with deferral allowed). Let $D_j(t)$ denote the unnormalized correct mass at cut $t$ for prediction $j$, and $B_{ij}(t)$ the wrong mass from true slot $i$ to prediction $j$, expressed in comparable units within each true row $i$ (e.g., exact remainder counts for an oracle, or lower diagonal bounds $D_j^-(t)$ and upper error bounds $B_{ij}^+(t)$ for an inner LP). Assume all true-state denominators are finite and positive, and the miss constraint permits arbitrarily small common thinning (e.g., $\beta>0$ with positive lower miss denominator).
+
+For each prediction $j$, require at least one cut with $D_j(t)>0$; otherwise positive worst-slot coverage is impossible. For each positive cut, define a $K$-vector $b^j(t)$ with $b^j_j(t)=0$ and $b^j_i(t)=B_{ij}(t)/D_j(t)$ for $i\ne j$. Let $\rho(\cdot)$ denote spectral radius.
+
+\begin{proposition}[Spectral feasibility criterion]
+\label{prop:spectral}
+For any finite table $(D_j(t), B_{ij}(t))$ as above, the infimum selective risk budget admitting strictly positive worst-slot coverage ($W>0$, hence $C>0$) is
+\begin{equation}
+ \alpha_{\inf} = \frac{\pf}{1+\pf},\qquad
+ \pf = \min_{t_1,\ldots,t_K} \rho\big([b^1(t_1)\ \cdots\ b^K(t_K)]\big),
+ \label{eq:alpha_inf}
+\end{equation}
+where the minimum runs over cuts with $D_j(t_j)>0$. For conservative inner bounds, the same formula characterizes a positive certified lower bound.
+\end{proposition}
+\noindent\textit{Proof sketch.}
+Any feasible mixture with $W>0$ must place positive correct mass $F_j = \sum_t w_{jt} D_j(t) > 0$ on every prediction $j$, yielding convex column averages $\bar b^j$ such that $\bar B F \le \xi F$ and hence $\rho(\bar B) \le \xi$. Applying the left Perron vector of $\bar B + \epsilon\one\one^\top$ and letting $\epsilon\downarrow 0$ yields $\pf \le \xi$. Conversely, for $\xi > \pf$ and a minimizing matrix $B$, $F = (\xi I - B)^{-1}\one > 0$ via the nonnegative Neumann series; assigning probability $s F_j / D_j(t_j)$ to cut $t_j$ satisfies all risk constraints and respects the miss cap for small $s>0$. Complete details (including equality and reducible minimizers) appear in Appendix~A.1, and optimization follows Cvetkovi\'c and Protasov~\cite{cvetkovic} with primal--dual eigen-brackets verified numerically. \hfill$\square$
+
+Proposition~\ref{prop:spectral} also explains why sparse finite-audit bounds collapse even with zero observed errors: if every finite-cut upper error bound is at least $u>0$ and diagonal lower bounds satisfy $D_j(t) \le d_j$, summing the rearranged row constraints $u(S-s_i)\le \xi d_i s_i$ yields the necessary condition $\sum_{j=1}^K \frac{u}{u+\xi d_j} \le 1$. For equal diagonal bounds $d_j=d$, this forces $\xi d \ge (K-1)u$ regardless of how clean the underlying data are.
+
+\subsection{Score compression vs.\ full observations}
+\label{sec:gaussian}
+Before turning to finite audits, we examine whether the true score distribution itself prevents positive coverage. Consider first an unrestricted idealized repetitive-pattern model with whitened Gaussian offset observation $X \sim \calN(k, I_m)$ for lattice states $k \in K_R = \{l \in \Lambda : \norm{l} \le R\}$ on a full-rank lattice $\Lambda \subset \bbR^m$ (no miss state). Define the lattice sum $T(a) = \sum_{v\in\Lambda} e^{-a\norm{v}^2/2}$ and transition budget $\alpha_* = 1 - 1/T(1)$.
+
+\begin{theorem}[Unrestricted finite-range law]
+\label{thm:law}
+If all measurable randomized rules over $X$ are permitted, then $V(R,\alpha)>0$ for every finite $R\ge 0$ and $\alpha \in (0,1)$. As $R\to\infty$, $V(R,\alpha) = \Theta(1)$ for $\alpha>\alpha_*$, $V(R,\alpha)=\Theta(R^{-m})$ for $\alpha=\alpha_*$, and for $0<\alpha<\alpha_*$ with $T(a_*)=b$,
+\begin{equation}
+ \lim_{R\to\infty}\frac{-\log V(R,\alpha)}{R^2} = \frac{a_*(a_*-1)}{2}.
+ \label{eq:rate}
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:law} (proved in Appendix~A.3 via shifted decision balls centered at $al$ with exponentially balanced radii and a weighted dual converse) guarantees positivity for every finite $K$ when full observation precision is available.
+
+Now restrict to a scalar 1D lattice $Y = i + U$, $U \sim \calN(0,\sigma^2)$, $i \in \{-L,\ldots,L\}$ ($K=2L+1$ slots), where the matcher predicts the nearest allowed integer $j$ and outputs the standard clipped distance to the nearest admissible half-integer boundary as confidence $q \in [0,1]$, while allowing separate monotone acceptance functions per prediction $j$. At an interior prediction $j$, any positive cut level corresponds to a symmetric band $|U|\le r$ ($0<r\le 1/2$), whose wrong-to-correct mass ratio for $d=|i-j|>0$ is
+\begin{equation}
+ g_d\,\ex[\cosh(dU/\sigma^2)\given |U|\le r] > g_d = \exp\!\big[-d^2/(2\sigma^2)\big],
+\end{equation}
+decreasing to $g_d$ as $r\downarrow 0$; at endpoints $j=\pm L$, the likelihood ratio decreases outwards and attains its smallest threshold ratio $Q_\sigma(d+1/2)/Q_\sigma(1/2)$ at $q=1$, where $Q_\sigma(x)=\prob(U\ge x)$.
+
+\begin{table}[t]
+\centering
+\caption{Nearest-site confidence limits at $\sigma=0.34$ ($\alpha_*=2.5778\%$). Expanding from $3$ to $5$ slots drives $1\%$-risk grid coverage from $30.8311\%$ to $0\%$, whereas unrestricted observations remain positive at every finite $K$ (Theorem~\ref{thm:law}).}
+\label{tab:score_limit}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+$\sigma=0.34$ & $K{=}3$ & $K{=}5$ & $K{=}7$ & $K{=}11$\\
+\midrule
+Continuous $\alpha_{\inf}$ (\%) & 0.1383 & 1.8391 & 2.2409 & 2.4549\\
+$0.005$-grid $C$ at $\alpha{=}1\%$ (\%) & 30.8311 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{fig/score_limit.pdf}
+\caption{Score compression vs.\ unrestricted observations at $\sigma=0.34$. (a) Under nearest-site distance confidence, the infimum risk budget $\alpha_{\inf}$ jumps above $\alpha=1\%$ as soon as $K\ge 5$ (driven by adjacent interior slots forcing $\alpha \ge 1.3057\%$) and approaches $\alpha_*=2.5778\%$. (b) With unrestricted observations, shifted decision balls achieve positive coverage at $\alpha=1\%$ with exact asymptotic exponent $a_*(a_*-1)/(2\sigma^2)=1.17742$ as $L$ grows.}
+\label{fig:score_limit}
+\end{figure*}
+
+\begin{proposition}[Nearest-site score collapse]
+\label{prop:nearest}
+For the fixed nearest-site confidence with $K=2L+1$ slots and $\alpha_* = 1 - 1/T(1)$, Proposition~\ref{prop:spectral} gives the exact continuous infimum $\alpha_{\inf}(L) = \rho(B_L)/(1+\rho(B_L))$. For any $L\ge 2$, two adjacent interior slots alone require $\xi \ge g_1$, so $\alpha_{\inf}(L) \ge (1+e^{1/(2\sigma^2)})^{-1}$. As $L\to\infty$, optimal $C$ is eventually $0$ for $\alpha < \alpha_*$, $\Theta(L^{-1})$ at $\alpha=\alpha_*$, and $\Theta(1)$ for $\alpha > \alpha_*$.
+\end{proposition}
+
+At $\sigma=0.34$, $\alpha_*=2.5778\%$, and for $L\ge 2$ the two-interior-slot floor is $1.3057\% > 1\%$. Consequently, at $\alpha=1\%$, the $0.005$-grid LP gives $C=30.8311\%$ at $K=3$ (matching the unrestricted three-state optimum $30.8374\%$) but collapses to $C=0\%$ for all $K\ge 5$ (Table~\ref{tab:score_limit}, Fig.~\ref{fig:score_limit}a). Changing prediction and scoring jointly---proposing $j$ on dilated bands $|Y-aj|\le r$ ($a>a_*$) and thinning exterior slots by $e^{(a-1)j^2/(2\sigma^2)}$---recovers the unrestricted exponent (Fig.~\ref{fig:score_limit}b), though at tiny operational coverage ($C=0.00336\%$ at $L=2, a=1.35, r=0.05$). This shows why an oracle coverage curve must accompany any positivity test, and why Gaussian phase boundaries illustrate mechanisms rather than predicting real image numbers.
+
+\subsection{Finite-audit barrier on imbalanced pools}
+\label{sec:converse}
+Even if an oracle table has $\alpha_{\inf}=0$, finite Bernoulli auditing limits what any policy can certify when a true slot is rare.
+
+\begin{proposition}[Finite-audit converse]
+\label{prop:converse}
+Audit labels independently with probability $p$, requiring risk-violation probability $\le\delta$ for every fixed labeling. Consider a noiseless pool with tied scores containing $n$ rare predictions and $N$ donor predictions, where a policy assigns common retention probabilities $x_i,x_j$ within these two slots. For $w>0$, let $A_w = \{x_i>0,\ x_j \ge w x_i\}$, $m = \lfloor \xi n/w \rfloor + 1 \le N$, and any integer $r \in [m, N]$. Then on the clean pool,
+\begin{equation}
+ \prob_{\mathrm{clean}}(A_w) \le \prob\{\operatorname{Bin}(N,1-p)<r\} + \delta \binom{N}{m}\Big/\binom{r}{m}.
+ \label{eq:converse}
+\end{equation}
+\end{proposition}
+\noindent\textit{Proof sketch.}
+Relabeling $m$ donor queries as rare leaves observations identical if none of the $m$ is audited, yet $A_w$ yields $m x_j > \xi n x_i$ and violates risk on the alternative; averaging over donor subsets of size $m$ and conditioning on at least $r$ remaining donors yields~\eqref{eq:converse} (Appendix~A.4). \hfill$\square$
+
+Plugging in illustrative sizes from ETH3D $K=7$ ($n=187$, $N=42{,}121$) at $p=\alpha=0.10$, $\delta=0.05/48$, and $r=37{,}678$ bounds any shared action ($w=1$) above zero to at most $1.093\%$ probability, whereas relaxing donor retention to $w=0.5$ raises the bound to $10.82\%$. This motivates asymmetric retention profiles alongside pooled error certification.

@@ -1,0 +1,47 @@
+\section{Finite-Pool Risk Control}
+\label{sec:methods}
+We audit a fixed grid of queries by drawing an independent $\operatorname{Bernoulli}(p)$ coin on every grid location \emph{before} checking ground-truth availability; thus attempted audits include pixels with missing or occluded references, while certification and evaluation condition on eligible unaudited queries. All models, proposals, and scores are frozen prior to auditing.
+
+\subsection{Cell-wise LPs, exact CP, and lexicographic refinement}
+\label{sec:cell_lp}
+Let $N_i$ count eligible unaudited queries in state $i\in\{1,\ldots,K,\varnothing\}$, and let $C_{ijt}$ count those with predicted slot $j$ and score $q\ge t$ ($t\in\calT$). A slot-wise randomized threshold mixture $w_{jt}$ yields expected cell decisions $D_{ij}(C,w)=\sum_{t\in\calT} w_{jt} C_{ijt}$. Ordering each of the $S=(K+1)^2$ state--prediction streams and true-state totals by decreasing $q$ (with fixed tie breaking) defines nested score prefixes whose audited counts $A_n$ yield simultaneous lower and upper remainder bounds $[L(A_n), U(A_n)]$ via nonnegative exponential martingales across slopes $\calH$:
+
+\begin{lemma}[Simultaneous remainder bounds]
+\label{lem:count}
+With $B=\log(S|\calH|/\delta)$, $\psi_p(\lambda)=\log(1-p+pe^\lambda)$, and $d_\lambda(a)=(\lambda a - B)/\psi_p(\lambda)-a$, every prefix of all $S$ streams satisfies $C_{ijt}\in[C_{ijt}^-,C_{ijt}^+]$ and $N_i\in[N_i^-,N_i^+]$ simultaneously with probability at least $1-\delta$.
+\end{lemma}
+
+Substituting $(C^\pm, N^\pm)$ into~\eqref{eq:goal} produces an inner LP (maximizing certified worst-slot acceptance $v^-$) and an outer LP (exchanging $\pm$ to bound $v^+$), certifying $v^- \le V_{\calT} \le v^+$ on the event of Lemma~\ref{lem:count} simultaneously over budget pairs $(\alpha,\beta)$ and shared/separate mixtures (\textbf{Theorem~2}, Appendix~A).
+
+\paragraph{Same-LP exact binomial control.}
+To isolate the contribution of prefix indexing vs.\ the LP itself, we also construct a cell-wise box $(C^\pm_{\mathrm{CP}}, N^\pm_{\mathrm{CP}})$ via exact Clopper--Pearson binomial tail inversion over the $(K+1)K$ cell streams $\times$ finite cuts plus $K+1$ totals (reused by all mixtures in the same LP). This keeps the identical LP and $\delta$-budget while removing multiplicity across candidate strategies.
+
+\paragraph{Two-stage lexicographic refinement (\emph{lex}).}
+Because minimax LPs can admit degenerate optima that discard high-volume common-slot matches, we introduce a second LP solved strictly on the same audited box $(C^\pm,N^\pm)$: fixing the certified worst-slot floor to $v^- - 10^{-9}$, we maximize the certified in-list decision count $\sum_{i=1}^K \sum_{j=1}^K D_{ij}^-(w)$ under the identical risk and miss constraints.
+
+\subsection{Pooling error streams before calibration}
+\label{sec:pooled}
+Cell-wise LPs pay a union bound and worst-case interval slack on each of the $K(K-1)$ off-diagonal error cells separately. We eliminate this fragmentation for single-cut policies that assign retention probability $s x_j \in (0,1]$ whenever predicted slot $j$ has $q \ge t$, with $0 < x_j \le 1$ and common thinning $0 \le s \le 1$. On true slot $i$ at cut $t$, let $D_i$ and $E_i$ denote the unaudited eligible correct and wrong counts, and $M_t$ the unaudited miss acceptances. Defining $\bar x_i = \max_{j\ne i} x_j$ and $\theta_i = \xi x_i / \bar x_i$, wrong accepted mass is at most $s \bar x_i E_i$ while correct accepted mass is $s x_i D_i$, so
+\begin{equation}
+ E_i \le \theta_i D_i \quad\text{and}\quad M_t \le \beta N_\varnothing
+ \label{eq:odds_suff}
+\end{equation}
+guarantee both selective risk and miss budgets.
+
+Pooling errors before bounding gives two fast controls from $K$ lower diagonal prefix streams $L(D_i)$, $K$ upper pooled-error prefix streams $U(E_i)$, one upper miss stream $U(M_t)$, and $K+1$ single-tail totals: sorting $r_i = U(E_i)/L(D_i)$ in decreasing order $r_1 \ge r_2 \ge \cdots$, a shared profile ($x\equiv\one$) is feasible whenever $r_1 \le \xi$ (\emph{pooled}), whereas some positive profile satisfies $U(E_i) \le \theta_i L(D_i)$ iff $r_1 r_2 \le \xi^2$ (\emph{top2}), attained componentwise maximally by $x_1 = 1$ and $x_{j>1}=\min(1,\xi/r_1)$ (Appendix~A.5).
+
+\subsection{Direct prefix-martingale test of error odds}
+\label{sec:direct}
+Even after pooling, bounding $E_i$ and $D_i$ separately sacrifices power on rare slots. We test $E_i \le \theta_i D_i$ directly using a frozen menu of $J$ retention profiles built solely from \emph{unlabelled} high-confidence ($q\ge 0.5$) prediction counts: letting $c_{(1)}\le c_{(2)}$ be the two smallest counts (with $+1$ smoothing) and $u = \sqrt{(c_{(1)}+1)/(c_{(2)}+1)}$, we pin the rarest predicted slot to $1$, set all other slots jointly to $1$, $u$, or $\sqrt{u}$, and deduplicate before auditing.
+
+\begin{proposition}[Direct error-odds prefix test]
+\label{prop:odds}
+Fix $J$ profiles, prediction rankings, $\alpha$, and the labelled population before drawing independent $\operatorname{Bernoulli}(p)$ audit coins (keeping tied-score groups whole). For true slot $i$ and profile $x$, abbreviate $\theta_i=\xi x_i/\bar x_i$ by $\theta$. For each $h>0$, set $g_h=-\log(1-p+pe^{-h})$ and $b_h=\log([1-(1-p)e^{-g_h\theta}]/p)$, with mixing weights $\pi_h\ge 0$, $\sum_h \pi_h=1$. On any prefix where $E_i > \theta D_i$ with audited counts $(A_D, A_E)$, the unobserved mean-one nonnegative martingale dominates
+\begin{equation}
+ Z = \sum_h \pi_h \exp\big\{b_h A_D - (h-g_h)A_E\big\}
+ \label{eq:wealth}
+\end{equation}
+(where $h=\infty$ zeroes its term after one audited error). By Ville's inequality and a union bound, rejecting whenever $Z < KJ/\delta_1$ certifies $E_i \le \theta_i D_i$ simultaneously across all $K$ states, $J$ profiles, and score prefixes with probability at least $1-\delta_1$.
+\end{proposition}
+
+We allocate $\delta_1 = 0.65\delta$ to~\eqref{eq:wealth} with $h=(0.25,1,4,\infty)$ and $\pi=(0.15,0.20,0.25,0.40)$, and split $0.35\delta$ across $K$ lower diagonal prefix bounds, one upper miss prefix bound, and $K+1$ one-sided Clopper--Pearson total bounds. Setting $s = \min(1, \beta L(N_\varnothing)/U(M_t))$ preserves~\eqref{eq:odds_suff} and maximizes certified worst-slot correct recall $v_W^- = \max_{(x,t)\text{ passing}} \min_i s x_i L(D_i)/U(N_i)$, breaking ties lexicographically by certified query-weighted correct counts $(x^\top L(D)) s$. All experiments use per-setting $\delta = 0.05/48$; changing $\alpha$, pools, or experiments requires separate accounting.
